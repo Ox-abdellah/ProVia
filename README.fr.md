@@ -1,0 +1,235 @@
+# ProVia
+
+[English](README.md) | [العربية](README.ar.md) | **Français**
+
+> Application Android de productivité pour les élèves, étudiants et apprenants autonomes : chronomètre circulaire, objectif quotidien, suivi honnête de la progression, notifications intelligentes et sauvegardes que vous maîtrisez.
+
+[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) · [Version v1.7.1](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.7.1) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+
+---
+
+## Introduction
+
+**ProVia** aide les élèves, étudiants et apprenants à mesurer leur temps réel de concentration au lieu de l'estimer. Un chronomètre circulaire natif, un objectif quotidien personnel, des graphiques clairs par semaine et par mois et un retour direct montrent ce qui a réellement été accompli — et ce qu'il reste possible de faire aujourd'hui.
+
+L'application se compose d'une **interface web locale** (`www/index.html`) intégrée dans une **coque Android native en Java**. Les données d'étude restent sur l'appareil. Les seules requêtes externes sont les sauvegardes et restaurations facultatives vers un bot Telegram ou un dossier local choisi par l'utilisateur.
+
+- **Version actuelle :** `1.7.1` (`versionCode` 10)
+- **Package :** `com.provia.app`
+- **Langues de l'interface :** français et darija marocaine
+- **Plateforme :** Android 8.0+ (API 26+)
+
+---
+
+## Fonctionnalités principales
+
+- **Chronomètre d'étude natif** — chronomètre circulaire avec démarrer, pause/reprendre et arrêter ; le temps écoulé reste visible dans une notification persistante et est restauré après un redémarrage. Compatible avec les **Live Updates** sur Android 16+ lorsque l'appareil le prend en charge.
+- **Objectif quotidien** — réglable de 30 minutes à 16 heures, avec anneau de progression, rappels d'objectif et état de fin de journée explicite.
+- **Historique hebdomadaire et mensuel** — navigation entre les mois, barres hebdomadaires animées, moyenne mensuelle, projection et retour rapide à aujourd'hui.
+- **Mon évolution** — évalue **la journée en cours** par rapport à hier, à la moyenne des 7 jours précédents et à l'objectif. Le retour est direct et réaliste (notamment à 0 min ou en forte baisse), accompagné d'un comparatif visuel, d'une courbe SVG, de statistiques globales et d'un score 50/50 expliqué.
+- **Notifications intelligentes** — rappels personnalisés, paliers 50 % / 75 %, objectif atteint, records et séries, bilan quotidien (par défaut `22:45`) et bilan hebdomadaire (dimanche, par défaut `20:30`). Heure de rappel, heure adaptative, heures calmes, son/vibration par canal, bouton de test et centre de notifications avec groupes, filtres et annulation.
+- **Sauvegarde et restauration** — trois moyens choisis par l'utilisateur : un bot Telegram (le jeton et la discussion restent sur l'appareil), un dossier local via le sélecteur SAF d'Android, ou un export/import JSON ponctuel. Les sauvegardes n'incluent jamais le jeton Telegram ni l'URI du dossier.
+- **Sauvegarde quotidienne automatique** — à minuit ou à une heure choisie, exécutée par l'alarme native Android même application fermée (sous réserve de l'autorisation système des alarmes exactes).
+- **Personnalisation** — thème clair/sombre avec transitions douces et quatre palettes : Terracotta (par défaut), Forêt, Océan et Prune.
+- **Premier lancement guidé** — choix entre un nouveau départ et la restauration de données existantes, puis guide de bienvenue illustré en darija ; le guide et le prénom restent modifiables depuis le menu.
+- **Maîtrise des données** — stockage local uniquement, aucun compte, aucune publicité, aucun outil d'analyse ; une réinitialisation d'usine protégée efface les données locales, arrête le chronomètre et annule les alarmes (les fichiers déjà envoyés sur Telegram ou enregistrés dans le dossier choisi ne sont pas supprimés).
+
+### Nouveautés de la 1.7.1
+
+- **Écran Sauvegarde réorganisé** en un parcours clair : vue d'ensemble → canaux de sauvegarde (Telegram puis dossier local) → automatisation → zone sensible. Les aides utilisent un `!` encadré et aligné avec leur champ.
+- **Mon évolution** évalue désormais la journée en cours face à hier, à la moyenne des 7 jours et à l'objectif, avec des messages directs en darija quand la journée est à zéro ou en forte baisse.
+- **Accueil / guide** rafraîchi avec des illustrations SVG fidèles aux étapes et des textes plus légers.
+- Inclut les apports de la 1.7.0 (toasts typés, centre de notifications, réglages avancés, quatre palettes, téléchargement Telegram natif, lien GitHub) et les bases de la 1.6.x (parcours d'entrée guidé, sauvegardes Telegram/dossier, sauvegarde quotidienne automatique, réinitialisation protégée, transitions de thème fluides).
+
+---
+
+## Captures d'écran
+
+Captures réelles de l'interface ProVia 1.7.1 en fonctionnement (données de démonstration uniquement, aucune information personnelle).
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="Accueil ProVia avec chronomètre circulaire, score du jour et graphique hebdomadaire"><br><sub><b>Accueil et chronomètre</b></sub></td>
+    <td align="center"><img src="docs/screenshots/02-evolution.png" width="270" alt="Écran Mon évolution avec l'évaluation du jour, les statistiques et la courbe"><br><sub><b>Mon évolution</b></sub></td>
+    <td align="center"><img src="docs/screenshots/03-backup.png" width="270" alt="Écran Sauvegarde avec vue d'ensemble, Telegram et dossier local"><br><sub><b>Sauvegarde et automatisation</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/04-notifications.png" width="270" alt="Centre de notifications avec rappels groupés et cartes de bilan"><br><sub><b>Centre de notifications</b></sub></td>
+    <td align="center"><img src="docs/screenshots/05-notification-settings.png" width="270" alt="Réglages des notifications : rappels, bilans et heures calmes"><br><sub><b>Réglages des notifications</b></sub></td>
+    <td align="center"><img src="docs/screenshots/06-guide.png" width="270" alt="Guide de bienvenue illustré en darija avec trois étapes"><br><sub><b>Guide de bienvenue</b></sub></td>
+  </tr>
+</table>
+
+---
+
+## Technologies utilisées
+
+- **Interface web :** HTML, CSS et JavaScript natifs dans un seul fichier (`www/index.html`) ; aucun framework ni étape de build web. Polices locales Poppins et Outfit (WOFF2), graphiques SVG et `localStorage` pour les données.
+- **Coque Android :** Java natif (`android/app/src/main/java/com/provia/app/`), `WebView` servie depuis l'origine locale sécurisée `https://app.provia.local/`, `NotificationManager`, `AlarmManager`, `BroadcastReceiver`, SAF (`DocumentFile`) et `HttpURLConnection`.
+- **Intégrations natives :** notification chronomètre persistante, opérations du chronomètre en arrière-plan, alarmes de rappels intelligents et de bilans, sauvegarde planifiée exacte ou approximative, replanification au démarrage, sauvegarde dans un dossier, envoi/téléchargement Telegram Bot API et notifications promues Android 16+ optionnelles (appelées par réflexion pour la compatibilité).
+- **Système de build :** script Node.js (`android/build.mjs`) avec Android build-tools 35.0.1 (`aapt2`, `d8`, `zipalign`, `apksigner`), la plateforme `android-35` et JDK 17. **Aucun Gradle ni Android Studio nécessaire.** L'APK est signé avec les schémas v2 + v3.
+- **Niveaux SDK :** `minSdk 26`, `targetSdk 34`, `compileSdk 35`.
+
+---
+
+## Installation
+
+### Sur un téléphone Android
+
+1. Téléchargez [`ProVia-1.7.1.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) depuis la page de version.
+2. Ouvrez l'APK sur le téléphone. Si Android le demande, autorisez l'application utilisée (Fichiers, navigateur, messagerie…) à **installer des applications inconnues**.
+3. Installez puis ouvrez **ProVia**.
+4. Au premier lancement : choisissez **Je suis nouveau** (prénom, objectif quotidien) ou **J'ai déjà des données** (restauration depuis Telegram ou un fichier local).
+5. Autorisez les notifications sur Android 13+ et, pour une sauvegarde automatique à heure exacte, autorisez les alarmes exactes dans les réglages système lorsqu'Android le propose.
+
+**Mise à jour :** installez le nouvel APK par-dessus la version précédente. Le package et le certificat de signature sont inchangés : les données locales sont conservées. Un nouveau téléphone démarre vide — restaurez une sauvegarde ou conservez-en une avant de changer d'appareil.
+
+### Installation USB facultative (débogage USB activé)
+
+Avec la chaîne d'outils du projet installée et un appareil connecté :
+
+```powershell
+node android/build.mjs --install
+```
+
+---
+
+## Télécharger l'APK
+
+- **Fichier :** [`ProVia-1.7.1.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.7.1)
+- **Taille :** 908 263 octets (≈ 0,87 Mo)
+- **SHA-256 :** `30882261377203F13168557C0F6CF37D89D5D897C801C64B9F7398B7FD62B9DE`
+- **Version :** `1.7.1` · **versionCode :** `10` · **Package :** `com.provia.app`
+- **Empreinte SHA-256 du certificat :** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
+- **Signature :** APK Signature Scheme v2 + v3, vérifiée avec `apksigner`
+
+La release GitHub fournit également les archives **Source code (zip / tar.gz)** générées automatiquement. Aucun keystore, aucune sauvegarde, aucune chaîne d'outils et aucun ancien APK ne sont inclus dans le dépôt ou dans les fichiers de la release.
+
+---
+
+## Comment compiler
+
+### Prérequis
+
+- **Windows avec PowerShell** (l'assistant de chaîne d'outils et le script de build ciblent Windows).
+- **Node.js 18+** et **Git**.
+- Accès Internet au premier lancement pour télécharger la chaîne d'outils portable.
+- **Python 3 + Pillow** (`pip install pillow`) uniquement pour régénérer les icônes avec `android/make-icons.py`.
+
+### 1. Cloner le code et installer la chaîne d'outils portable
+
+```powershell
+git clone https://github.com/Ox-abdellah/ProVia.git
+cd ProVia
+powershell -ExecutionPolicy Bypass -File android/setup-toolchain.ps1
+```
+
+`setup-toolchain.ps1` télécharge un **JDK 17** portable, les **Android build-tools 35.0.1**, la **plateforme Android 35** et `adb` dans le dossier ignoré `android/.toolchain/`. Aucun Android Studio ni droit administrateur n'est requis.
+
+### 2. Définir les variables de signature et compiler
+
+Définissez les deux variables d'environnement dans votre terminal. **N'écrivez jamais leurs valeurs dans le dépôt.** Le script s'arrête avec un message clair si l'une des deux manque.
+
+```powershell
+$env:PROVIA_KS_PASS = "<mot-de-passe-du-keystore>"
+$env:PROVIA_KEY_PASS = "<mot-de-passe-de-la-clé>"
+node android/build.mjs
+```
+
+- `PROVIA_KS_PASS` déverrouille le keystore (`-storepass` / `--ks-pass`).
+- `PROVIA_KEY_PASS` déverrouille la clé privée (`-keypass` / `--key-pass`).
+- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.7.1.apk` (ignorés par Git).
+- Le script copie `www/` dans les assets Android, compile les ressources et le Java, convertit en DEX, aligne, signe et vérifie l'APK.
+
+> **Clé de signature :** le keystore officiel `android/keystore/provia-release.jks` est **privé et non inclus** dans ce dépôt. S'il est absent, le script génère une nouvelle clé locale dans le dossier ignoré `android/keystore/`. Un APK signé avec une autre clé ne peut pas être installé comme mise à jour par-dessus l'application officielle — conservez votre keystore et sauvegardez-le en privé.
+
+### Autres commandes utiles
+
+```powershell
+# Compiler et installer sur un appareil Android connecté (débogage USB)
+node android/build.mjs --install
+
+# Régénérer les icônes Android et web depuis le PNG d'origine (Python + Pillow)
+python android/make-icons.py
+```
+
+### Aperçu dans le navigateur
+
+Ouvrez directement `www/index.html` dans un navigateur moderne pour tester l'interface. Les notifications et la planification ne fonctionnent alors que page ouverte ; l'APK Android les exécute en arrière-plan.
+
+### Changer de version
+
+Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/index.html` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.7.1** (`versionCode` 10).
+
+---
+
+## Autorisations
+
+ProVia ne demande que les autorisations nécessaires à ses fonctionnalités. Aucun compte, aucune publicité, aucun outil d'analyse.
+
+| Autorisation | Utilité |
+| --- | --- |
+| `INTERNET` | Requêtes vers l'API Telegram Bot, uniquement pour les sauvegardes/restaurations configurées et déclenchées par l'utilisateur (manuellement ou par la planification quotidienne activée). |
+| `POST_NOTIFICATIONS` | Rappels, alertes d'objectif et de record, bilans quotidien et hebdomadaire, notification continue du chronomètre sur Android 13+. |
+| `POST_PROMOTED_NOTIFICATIONS` | Live Updates facultatifs sur Android 16+ ; ignorée sur les versions antérieures. |
+| `RECEIVE_BOOT_COMPLETED` | Restaurer la notification du chronomètre et replanifier les alarmes de rappels et de sauvegarde après un redémarrage, une mise à jour ou un changement d'heure/fuseau. |
+| `SCHEDULE_EXACT_ALARM` | Exécuter la sauvegarde quotidienne automatique et les rappels à l'heure choisie ; sans cet accès spécial, Android utilise une alarme approximative. |
+
+- **Aucune autorisation de stockage externe :** le dossier de sauvegarde local est choisi via le sélecteur système Android (SAF), qui n'accorde l'accès qu'à ce dossier.
+- **Aucune autorisation de localisation, contacts, caméra ou microphone.**
+- Le jeton du bot Telegram, l'identifiant de discussion et l'URI du dossier local sont stockés uniquement dans les données locales de l'application sur l'appareil et sont retirés de toute sauvegarde.
+- **La réinitialisation d'usine** efface les données locales, le thème, le chronomètre et les alarmes. Les fichiers déjà envoyés sur Telegram ou enregistrés dans le dossier choisi ne sont pas supprimés.
+
+---
+
+## Structure du projet
+
+```text
+ProVia/
+├─ README.md                    Documentation anglaise (principale)
+├─ README.ar.md                 Documentation arabe
+├─ README.fr.md                 Documentation française
+├─ LICENSE                      Licence MIT
+├─ .gitignore                   Exclut secrets, keystore, sauvegardes, sorties de build et chaîne d'outils
+├─ docs/
+│  └─ screenshots/              Captures réelles utilisées dans les README
+├─ www/
+│  ├─ index.html                Code source complet de l'application web (HTML/CSS/JS)
+│  ├─ icon.png, icon-512.png    Icônes de l'application
+│  └─ fonts/                    Polices locales Poppins + Outfit (WOFF2)
+├─ android/
+│  ├─ build.mjs                 Compilation, alignement, signature (v2/v3), vérification et installation USB
+│  ├─ setup-toolchain.ps1       Télécharge JDK 17 + build-tools et plateforme Android portables
+│  ├─ make-icons.py             Régénère les icônes depuis le PNG d'origine
+│  └─ app/src/main/
+│     ├─ AndroidManifest.xml    Package, autorisations, activités et receivers
+│     ├─ java/com/provia/app/   Coque Java native, chronomètre, notifications et sauvegardes
+│     └─ res/                   Icônes, thème, textes et ressources Android
+└─ b3f1b7d9-dbb1-4709-9758-e02bbdff7505.png   Image source utilisée par make-icons.py
+```
+
+**Généré localement et ignoré par Git :** `android/keystore/` (clé de signature), `android/.toolchain/`, `android/build/`, `android/app/src/main/assets/www/` (copie de `www/` pendant le build), `dist/` et `*.apk`.
+
+**Non inclus :** clés de signature, mots de passe, chaîne d'outils portable, fichiers de build temporaires, sauvegardes locales et anciennes versions de l'APK.
+
+---
+
+## Licence
+
+Ce projet est distribué sous **licence MIT**. Voir [LICENSE](LICENSE) pour le texte complet.
+
+```text
+MIT License — Copyright (c) 2026 Ox-abdellah
+```
+
+---
+
+## Développeur / Auteur
+
+**0x.abdellah**
+
+- GitHub : [@Ox-abdellah](https://github.com/Ox-abdellah)
+- Dépôt : [Ox-abdellah/ProVia](https://github.com/Ox-abdellah/ProVia)
+- Tickets et suggestions : [GitHub Issues](https://github.com/Ox-abdellah/ProVia/issues)
+
+Développé avec soin pour les étudiants qui veulent travailler plus intelligemment, pas seulement plus longtemps.

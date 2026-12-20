@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Secrets, signing keys and local credentials — never commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+android/keystore/
+local.properties
+.npmrc
+.netrc
+secrets.json
+secrets.*
+credentials.json
+credentials.*
+*.secret
+*.secrets
+
+# ---------------------------------------------------------------------------
+# Local backups and historical snapshots
+# ---------------------------------------------------------------------------
+_backup/
+*.bak
+*.orig
+
+# ---------------------------------------------------------------------------
+# Build output, generated assets and temporary files
+# ---------------------------------------------------------------------------
+android/build/
+android/app/src/main/assets/www/
+android/.toolchain/
+android/.gradle/
+**/build/
+**/.gradle/
+dist/
+*.apk
+*.aab
+*.apk.idsig
+*.class
+*.dex
+*.log
+*.tmp
+
+# ---------------------------------------------------------------------------
+# Dependencies and caches
+# ---------------------------------------------------------------------------
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+.pytest_cache/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

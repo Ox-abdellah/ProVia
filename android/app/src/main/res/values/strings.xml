@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProVia</string>
+    <string name="channel_reminders_name">Rappels intelligents</string>
+    <string name="channel_reminders_desc">Rappels personnalisés pour atteindre ton objectif du jour</string>
+    <string name="channel_progress_name">Objectifs &amp; records</string>
+    <string name="channel_progress_desc">Objectif atteint, étapes, records et séries</string>
+    <string name="channel_summaries_name">Bilans</string>
+    <string name="channel_summaries_desc">Bilan quotidien et hebdomadaire de ta productivité</string>
+    <string name="channel_timer_name">Chrono en cours</string>
+    <string name="channel_timer_desc">Minuteur du chrono ProVia affiché dans la barre d\'état et sur l\'écran de verrouillage</string>
+    <string name="timer_title_running">Chrono en cours</string>
+    <string name="timer_title_paused">Chrono en pause</string>
+    <string name="timer_text_running">Aujourd\'hui : %1$s sur %2$s</string>
+    <string name="timer_text_paused">Aujourd\'hui : %1$s sur %2$s · Reprendre ?</string>
+    <string name="timer_action_pause">Pause</string>
+    <string name="timer_action_resume">Reprendre</string>
+    <string name="timer_action_stop">Arrêter</string>
+</resources>
