@@ -6,7 +6,7 @@
 <title>ProVia</title>
 <meta name="theme-color" content="#FBF6EE">
 <meta name="description" content="ProVia — suivi de productivité personnel : chronomètre intelligent qui se coupe à minuit, objectif quotidien, statistiques par semaine et par mois, rappels et notifications intelligentes.">
-<script>try{var _pt=localStorage.getItem("prod_theme");if(_pt==="dark"||_pt==="light")document.documentElement.dataset.theme=_pt;var _pp=localStorage.getItem("prod_palette");if(_pp==="foret"||_pp==="ocean"||_pp==="prune"||_pp==="terracotta")document.documentElement.dataset.palette=_pp;else document.documentElement.dataset.palette="terracotta"}catch(e){}</script>
+<script>try{var _pt=localStorage.getItem("prod_theme");if(_pt==="dark"||_pt==="light")document.documentElement.dataset.theme=_pt;var _pals=["terracotta","foret","ocean","prune","sauge","sable","lavande","ardoise"];var _pp=localStorage.getItem("prod_palette");if(_pp==="auto"){var _last=localStorage.getItem("prod_auto_palette");var _pool=_pals.filter(function(x){return x!==_last});var _pick=_pool[Math.floor(Math.random()*_pool.length)]||_pals[0];try{localStorage.setItem("prod_auto_palette",_pick)}catch(e){}document.documentElement.dataset.palette=_pick}else if(_pals.indexOf(_pp)>=0)document.documentElement.dataset.palette=_pp;else document.documentElement.dataset.palette="terracotta"}catch(e){document.documentElement.dataset.palette="terracotta"}</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -293,7 +293,23 @@ h1{font-family:var(--fh);font-size:27px;margin:0;font-weight:700;letter-spacing:
 .evo-chart-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px}
 .evo-chart-card>b{display:flex;align-items:center;gap:7px;font-family:var(--fb);font-size:13px;font-weight:600;margin:0 4px 6px;color:var(--ink)}
 .evo-chart-card>b svg{color:var(--acc)}
-.evo-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.evo-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 8px}
+.evo-chart-head>b{display:flex;align-items:center;gap:7px;font-family:var(--fb);font-size:13px;font-weight:600;margin:0;color:var(--ink)}
+.evo-chart-head>b svg{color:var(--acc);flex:none}
+.evo-range{display:inline-flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.evo-range button{border:0;background:transparent;color:var(--mute);border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.evo-range button.on{background:var(--acc);color:#fff}
+.evo-chart svg{width:100%;height:auto;display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.evo-point-info{min-height:17px;text-align:center;font-size:11px;font-weight:600;color:var(--mute);margin-top:4px;line-height:1.4}
+@keyframes evoDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes evoFade{from{opacity:0}to{opacity:1}}
+@keyframes evoPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+ .evo-svg.animate .evo-line{stroke-dasharray:1;stroke-dashoffset:1;animation:evoDraw .9s cubic-bezier(.22,1,.36,1) forwards}
+ .evo-svg.animate .evo-area{opacity:0;animation:evoFade .8s ease .1s forwards}
+ .evo-svg.animate .evo-point,.evo-svg.animate .evo-last{transform-box:fill-box;transform-origin:center;animation:evoPop .42s cubic-bezier(.34,1.4,.64,1) .55s both}
+ .evo-svg.animate .evo-tip{animation:evoFade .25s ease both}
+}
 .evo-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;font-size:11px;color:var(--mute)}
 .evo-legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--acc);vertical-align:middle;margin-right:4px}
 .evo-legend i.dash{border-top:1.5px dashed var(--ok)}
@@ -471,17 +487,29 @@ h1{font-family:var(--fh);font-size:27px;margin:0;font-weight:700;letter-spacing:
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.46s;animation-timing-function:cubic-bezier(.4,0,.2,1);mix-blend-mode:normal}
 html.theme-fading body,html.theme-fading .top,html.theme-fading .sub,html.theme-fading .card,html.theme-fading .menu,html.theme-fading .sheet,html.theme-fading .overlay,html.theme-fading .btn,html.theme-fading .tbtn,html.theme-fading .iconbtn,html.theme-fading .bak-card,html.theme-fading .bakbtn,html.theme-fading .bak-folder,html.theme-fading .bak-toggle,html.theme-fading .guide-card,html.theme-fading .evo-goal,html.theme-fading .evo-hero,html.theme-fading .evo-stats div,html.theme-fading .evo-chart-card,html.theme-fading .restore-box,html.theme-fading .entry-choice,html.theme-fading .nitem,html.theme-fading .set,html.theme-fading .nextbox,html.theme-fading .stats div,html.theme-fading .grid,html.theme-fading .day,html.theme-fading input,html.theme-fading .sw,html.theme-fading .msw{transition:background-color .46s ease,color .46s ease,border-color .46s ease,box-shadow .46s ease!important}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}html.theme-fading *{transition:none!important}}
-/* ---------- Palettes de couleurs (3 alternatives + Terracotta par défaut) ---------- */
+/* ---------- Palettes de couleurs (8 palettes + Auto ; Terracotta par défaut) ---------- */
 :root[data-palette="foret"]{--bg:#F4F7F0;--card:#E7EFE1;--ink:#26332A;--mute:#687A69;--acc:#4F7D5C;--acc2:#8FB58C;--line:#D3E0CD;--ok:#5C8A5E;--ok2:#A4C79F;color-scheme:light}
 :root[data-palette="ocean"]{--bg:#F3F7FB;--card:#E5EEF7;--ink:#1E2E3D;--mute:#62778A;--acc:#2F6FA3;--acc2:#7FAED4;--line:#CFDEEA;--ok:#3B8C88;--ok2:#8AC4BF;color-scheme:light}
 :root[data-palette="prune"]{--bg:#F8F3FA;--card:#EDE4F2;--ink:#32263B;--mute:#7D6D88;--acc:#7B5A9E;--acc2:#B195CC;--line:#DED0E8;--ok:#6E9A76;--ok2:#A7C9AB;color-scheme:light}
+:root[data-palette="sauge"]{--bg:#F2F6EF;--card:#E4ECE0;--ink:#24332A;--mute:#566B5B;--acc:#46704F;--acc2:#7FA88B;--line:#D0DDCC;--ok:#4C7A55;--ok2:#91B59A;color-scheme:light}
+:root[data-palette="sable"]{--bg:#F8F2E8;--card:#EDE3D2;--ink:#372E25;--mute:#6F6252;--acc:#8E5F36;--acc2:#CDA577;--line:#E0D3BC;--ok:#567549;--ok2:#A5BF94;color-scheme:light}
+:root[data-palette="lavande"]{--bg:#F6F3FA;--card:#EAE3F2;--ink:#2F2839;--mute:#6A5E77;--acc:#6B5094;--acc2:#A68CC6;--line:#D9CEE4;--ok:#4F7559;--ok2:#9BBBA2;color-scheme:light}
+:root[data-palette="ardoise"]{--bg:#F0F4F8;--card:#E1E9F0;--ink:#22313D;--mute:#566B7C;--acc:#42637F;--acc2:#84A2BA;--line:#CCDAE5;--ok:#3F7772;--ok2:#8AB8B3;color-scheme:light}
 :root[data-palette="foret"][data-theme="dark"]{--bg:#141C17;--card:#1E2A22;--ink:#E8F0E4;--mute:#99AD9B;--acc:#78B88C;--acc2:#A7D3AF;--line:#2E4034;--ok:#86C69A;--ok2:#B2DDBD;color-scheme:dark}
 :root[data-palette="ocean"][data-theme="dark"]{--bg:#121B24;--card:#1B2936;--ink:#E6F0F8;--mute:#94A9BC;--acc:#6AA9DD;--acc2:#9BC8EC;--line:#2B3F52;--ok:#6DC4BE;--ok2:#A1DEDA;color-scheme:dark}
 :root[data-palette="prune"][data-theme="dark"]{--bg:#1B1520;--card:#271F2E;--ink:#F0E7F5;--mute:#AC9BB8;--acc:#B08BD9;--acc2:#D1B6ED;--line:#3B3045;--ok:#91C09A;--ok2:#BADBBF;color-scheme:dark}
+:root[data-palette="sauge"][data-theme="dark"]{--bg:#121A15;--card:#1C2820;--ink:#E8F1E4;--mute:#9BB1A0;--acc:#86C29B;--acc2:#B1DABD;--line:#2E4034;--ok:#8DCBA1;--ok2:#B9E2C5;color-scheme:dark}
+:root[data-palette="sable"][data-theme="dark"]{--bg:#1B1711;--card:#282119;--ink:#F2E9DB;--mute:#B7A791;--acc:#D8A46A;--acc2:#ECC898;--line:#3D3328;--ok:#A3C18F;--ok2:#C6DEB6;color-scheme:dark}
+:root[data-palette="lavande"][data-theme="dark"]{--bg:#17131E;--card:#231D2C;--ink:#EEE7F4;--mute:#B1A4BC;--acc:#B497DC;--acc2:#D3BDEE;--line:#372E43;--ok:#93BE9E;--ok2:#BBDDC4;color-scheme:dark}
+:root[data-palette="ardoise"][data-theme="dark"]{--bg:#121920;--card:#1C2832;--ink:#E7EFF5;--mute:#99ADBD;--acc:#7FA8C7;--acc2:#A8C8DE;--line:#2C3D4B;--ok:#78BCB5;--ok2:#A8D8D3;color-scheme:dark}
 @media (prefers-color-scheme:dark){
  :root:not([data-theme="light"])[data-palette="foret"]{--bg:#141C17;--card:#1E2A22;--ink:#E8F0E4;--mute:#99AD9B;--acc:#78B88C;--acc2:#A7D3AF;--line:#2E4034;--ok:#86C69A;--ok2:#B2DDBD;color-scheme:dark}
  :root:not([data-theme="light"])[data-palette="ocean"]{--bg:#121B24;--card:#1B2936;--ink:#E6F0F8;--mute:#94A9BC;--acc:#6AA9DD;--acc2:#9BC8EC;--line:#2B3F52;--ok:#6DC4BE;--ok2:#A1DEDA;color-scheme:dark}
  :root:not([data-theme="light"])[data-palette="prune"]{--bg:#1B1520;--card:#271F2E;--ink:#F0E7F5;--mute:#AC9BB8;--acc:#B08BD9;--acc2:#D1B6ED;--line:#3B3045;--ok:#91C09A;--ok2:#BADBBF;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="sauge"]{--bg:#121A15;--card:#1C2820;--ink:#E8F1E4;--mute:#9BB1A0;--acc:#86C29B;--acc2:#B1DABD;--line:#2E4034;--ok:#8DCBA1;--ok2:#B9E2C5;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="sable"]{--bg:#1B1711;--card:#282119;--ink:#F2E9DB;--mute:#B7A791;--acc:#D8A46A;--acc2:#ECC898;--line:#3D3328;--ok:#A3C18F;--ok2:#C6DEB6;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="lavande"]{--bg:#17131E;--card:#231D2C;--ink:#EEE7F4;--mute:#B1A4BC;--acc:#B497DC;--acc2:#D3BDEE;--line:#372E43;--ok:#93BE9E;--ok2:#BBDDC4;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="ardoise"]{--bg:#121920;--card:#1C2832;--ink:#E7EFF5;--mute:#99ADBD;--acc:#7FA8C7;--acc2:#A8C8DE;--line:#2C3D4B;--ok:#78BCB5;--ok2:#A8D8D3;color-scheme:dark}
 }
 /* ---------- Toast (bannière en haut, typée, empilée en file) ---------- */
 #toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-130%);width:min(92vw,420px);z-index:70;pointer-events:none;opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s;touch-action:none}
@@ -541,7 +569,8 @@ html.theme-fading body,html.theme-fading .top,html.theme-fading .sub,html.theme-
 .mtheme-row{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;border-radius:14px;padding:9px 6px;cursor:pointer;transition:background .2s}
 .mtheme-row:hover,.mtheme-row:active{background:var(--card)}
 .mtheme-row .mtxt small{display:block}
-.pal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 6px 6px}
+#miFocus[hidden]{display:none!important}
+.pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 6px 6px}
 .pal-btn{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 3px 5px;font-size:10px;font-weight:500;cursor:pointer;transition:border-color .2s,transform .15s,background .2s;text-align:center!important}
 .pal-btn:active{transform:scale(.95)}
 .pal-btn[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,var(--bg));font-weight:600}
@@ -646,16 +675,26 @@ html.theme-fading body,html.theme-fading .top,html.theme-fading .sub,html.theme-
           <span class="mtxt"><b>Sauvegarde</b><small id="miBackupSub">Telegram &amp; dossier local</small></span>
           <span class="mchev" data-ic="right" data-s="15"></span>
         </button>
+        <div class="mitem mtheme-row" id="miFocus" role="menuitemcheckbox" aria-checked="false" tabindex="0" hidden>
+          <span class="mic" data-ic="shield" data-s="18"></span>
+          <span class="mtxt"><b>Mode concentration</b><small id="focusVal">Désactivé</small></span>
+          <span class="sw msw" id="focusSw" role="switch" aria-checked="false"></span>
+        </div>
         <div class="mitem mtheme-row" id="miTheme" role="menuitemcheckbox" aria-checked="false" tabindex="0">
           <span class="mic" data-ic="moon" data-s="18"></span>
           <span class="mtxt"><b>Thème</b><small id="themeVal">Clair</small></span>
           <span class="sw msw" id="themeSw" role="switch" aria-checked="false"></span>
         </div>
         <div class="pal-grid" role="group" aria-label="Palette de couleurs">
+          <button type="button" class="pal-btn" data-palette-btn="auto" aria-pressed="false"><i class="pal-dot" style="background:conic-gradient(from 210deg,#C8734A,#D7A35F,#7E9A6B,#5F86A8,#8B6BB3,#C8734A)"></i>Auto</button>
           <button type="button" class="pal-btn" data-palette-btn="terracotta" aria-pressed="true"><i class="pal-dot" style="background:linear-gradient(135deg,#C8734A,#F3E9DA)"></i>Terracotta</button>
           <button type="button" class="pal-btn" data-palette-btn="foret" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#4F7D5C,#E7EFE1)"></i>Forêt</button>
           <button type="button" class="pal-btn" data-palette-btn="ocean" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#2F6FA3,#E5EEF7)"></i>Océan</button>
           <button type="button" class="pal-btn" data-palette-btn="prune" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#7B5A9E,#EDE4F2)"></i>Prune</button>
+          <button type="button" class="pal-btn" data-palette-btn="sauge" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#46704F,#DCEBDD)"></i>Sauge</button>
+          <button type="button" class="pal-btn" data-palette-btn="sable" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#8E5F36,#F1E3CC)"></i>Sable</button>
+          <button type="button" class="pal-btn" data-palette-btn="lavande" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#6B5094,#E8DDF3)"></i>Lavande</button>
+          <button type="button" class="pal-btn" data-palette-btn="ardoise" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#42637F,#DCE8F1)"></i>Ardoise</button>
         </div>
         <div class="msep"></div>
         <button class="mitem" id="miGuide" role="menuitem" type="button">
@@ -746,7 +785,7 @@ html.theme-fading body,html.theme-fading .top,html.theme-fading .sub,html.theme-
   <div class="sheet about-sheet">
     <img class="about-logo" src="icon.png" alt="ProVia">
     <h2>ProVia</h2>
-    <span class="about-ver" id="aboutVer">Version 1.7.1</span>
+    <span class="about-ver" id="aboutVer">Version 1.8.0</span>
     <p>Ton chronomètre intelligent, tes objectifs, tes bilans et des rappels personnalisés — même application fermée. Tes données restent sur ton appareil.</p>
     <div class="about-dev">Développé par 0x.abdellah<small>Concept, design &amp; développement</small></div>
     <button type="button" class="about-github" id="githubLink" aria-label="Ouvrir le GitHub de 0x.abdellah"><span data-ic="github" data-s="17"></span> github.com/Ox-abdellah</button>
@@ -837,7 +876,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* ================= Configuration =================
    Sauvegarde : bot Telegram personnel (API Bot) et dossier local choisi (SAF Android).
    Planification automatique quotidienne native indépendante des modes actifs. */
-const APP_VERSION = "1.7.1";
+const APP_VERSION = "1.8.0";
 const BACKUP_FILE = "provia-backup.json";
 
 /* ================= État ================= */
@@ -927,6 +966,7 @@ let inForeground=true, nativeInfo=null;
 function updateNativeInfo(){
   if(!NATIVE)return null;
   try{nativeInfo=JSON.parse(NATIVE.getInfo()||"{}")}catch(e){nativeInfo=null}
+  try{renderFocusUI()}catch(e){}
   return nativeInfo;
 }
 function sysPost(id,channel,title,body,opts){
@@ -1779,11 +1819,50 @@ const PALETTES={
   terracotta:{name:"Terracotta",light:"#FBF6EE",dark:"#1F1915"},
   foret:{name:"Forêt",light:"#F4F7F0",dark:"#141C17"},
   ocean:{name:"Océan",light:"#F3F7FB",dark:"#121B24"},
-  prune:{name:"Prune",light:"#F8F3FA",dark:"#1B1520"}
+  prune:{name:"Prune",light:"#F8F3FA",dark:"#1B1520"},
+  sauge:{name:"Sauge",light:"#F2F6EF",dark:"#121A15"},
+  sable:{name:"Sable",light:"#F8F2E8",dark:"#1B1711"},
+  lavande:{name:"Lavande",light:"#F6F3FA",dark:"#17131E"},
+  ardoise:{name:"Ardoise",light:"#F0F4F8",dark:"#121920"}
 };
-function currentPalette(){const p=root.dataset.palette;return PALETTES[p]?p:"terracotta"}
+const PALETTE_IDS=Object.keys(PALETTES);
+const isPaletteId=p=>typeof p==="string"&&Object.prototype.hasOwnProperty.call(PALETTES,p);
+let paletteAuto=false,paletteBgSince=0;
+function pickAutoPalette(exclude){
+  const pool=PALETTE_IDS.filter(p=>p!==exclude);
+  const arr=pool.length?pool:PALETTE_IDS;
+  return arr[Math.floor(Math.random()*arr.length)]||"terracotta";
+}
+function currentPalette(){const p=root.dataset.palette;return isPaletteId(p)?p:"terracotta"}
 function paletteBg(p,dark){const x=PALETTES[p]||PALETTES.terracotta;return dark?x.dark:x.light}
-try{const p=localStorage.getItem("prod_palette");root.dataset.palette=PALETTES[p]?p:"terracotta"}catch(e){if(!root.dataset.palette)root.dataset.palette="terracotta"}
+try{
+  const p=localStorage.getItem("prod_palette");
+  if(p==="auto"){
+    paletteAuto=true;
+    let chosen=root.dataset.palette;
+    if(!isPaletteId(chosen)){
+      chosen=pickAutoPalette(localStorage.getItem("prod_auto_palette"));
+      try{localStorage.setItem("prod_auto_palette",chosen)}catch(e){}
+    }
+    root.dataset.palette=chosen;
+  }else{
+    paletteAuto=false;
+    root.dataset.palette=isPaletteId(p)?p:"terracotta";
+  }
+}catch(e){
+  paletteAuto=false;
+  if(!isPaletteId(root.dataset.palette))root.dataset.palette="terracotta";
+}
+function notePaletteBackground(){
+  if(paletteAuto&&!paletteBgSince)paletteBgSince=Date.now();
+}
+function maybeAutoPaletteAfterBackground(){
+  if(!paletteAuto){paletteBgSince=0;return}
+  if(!paletteBgSince)return;
+  const elapsed=Date.now()-paletteBgSince;
+  paletteBgSince=0;
+  if(elapsed>60000)applyPalette(pickAutoPalette(currentPalette()),{auto:true});
+}
 function applyNativeTheme(dark){
   if(dark===undefined)dark=isDark();
   if(NATIVE){try{NATIVE.setTheme(dark)}catch(e){}}
@@ -1793,7 +1872,8 @@ function applyNativeTheme(dark){
 function themeUI(dark){
   if(dark===undefined)dark=isDark();
   const tv=$("themeVal"),sw=$("themeSw"),mi=$("miTheme");
-  if(tv)tv.textContent=(dark?"Sombre":"Clair")+" · "+(PALETTES[currentPalette()]||PALETTES.terracotta).name;
+  const pname=(PALETTES[currentPalette()]||PALETTES.terracotta).name;
+  if(tv)tv.textContent=(dark?"Sombre":"Clair")+" · "+(paletteAuto?"Auto · "+pname:pname);
   if(sw)sw.setAttribute("aria-checked",String(dark));
   if(mi)mi.setAttribute("aria-checked",String(dark));
   const mic=mi&&mi.querySelector(".mic");
@@ -1801,15 +1881,29 @@ function themeUI(dark){
     const icon=dark?"sun":"moon";
     if(mic.dataset.themeIcon!==icon){mic.innerHTML=svg(icon,18);mic.dataset.themeIcon=icon}
   }
-  document.querySelectorAll("[data-palette-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.paletteBtn===currentPalette())));
+  document.querySelectorAll("[data-palette-btn]").forEach(b=>{
+    const id=b.dataset.paletteBtn;
+    const pressed=id==="auto"?paletteAuto:(!paletteAuto&&id===currentPalette());
+    b.setAttribute("aria-pressed",String(pressed));
+  });
 }
-function applyPalette(p){
-  if(!PALETTES[p])p="terracotta";
-  if(p===currentPalette()){themeUI();return}
+function applyPalette(p,opts){
+  opts=opts||{};
+  if(opts.auto){
+    if(!isPaletteId(p))p=pickAutoPalette(currentPalette());
+    paletteAuto=true;
+    paletteBgSince=0;
+    try{localStorage.setItem("prod_palette","auto");localStorage.setItem("prod_auto_palette",p)}catch(e){}
+  }else{
+    if(!isPaletteId(p))p="terracotta";
+    paletteAuto=false;
+    paletteBgSince=0;
+    try{localStorage.setItem("prod_palette",p)}catch(e){}
+  }
+  if(p===currentPalette()){themeUI();applyNativeTheme();return}
   const reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   const commit=()=>{
     root.dataset.palette=p;
-    try{localStorage.setItem("prod_palette",p)}catch(e){}
     themeUI();applyNativeTheme();
   };
   if(!reduce&&typeof document.startViewTransition==="function"){
@@ -1848,12 +1942,47 @@ function toggleTheme(){
 }
 document.querySelectorAll("[data-palette-btn]").forEach(b=>{
   b.addEventListener("click",()=>{
-    applyPalette(b.dataset.paletteBtn);
+    const id=b.dataset.paletteBtn;
+    if(id==="auto")applyPalette(pickAutoPalette(currentPalette()),{auto:true});
+    else applyPalette(id);
     if(NATIVE){try{NATIVE.vibrate(8)}catch(e){}}
   });
 });
 $("miTheme").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleTheme()}});
 themeUI();applyNativeTheme();
+
+/* ================= Mode concentration (DND automatique, natif Android) ================= */
+function focusState(){
+  const i=nativeInfo||{};
+  const access=!!i.focusAccessGranted;
+  const enabled=!!i.focusEnabled;
+  return {access,enabled,on:enabled&&access,applied:!!i.focusApplied,pending:!!i.focusPending};
+}
+function renderFocusUI(){
+  const mi=$("miFocus");if(!mi)return;
+  if(!NATIVE){mi.hidden=true;return}
+  mi.hidden=false;
+  const st=focusState(),sw=$("focusSw"),val=$("focusVal");
+  if(sw)sw.setAttribute("aria-checked",String(st.on));
+  mi.setAttribute("aria-checked",String(st.on));
+  if(val)val.textContent=st.on?"Activé":(st.access?"Désactivé":"Autorisation requise");
+}
+function toggleFocusMode(){
+  if(!NATIVE)return;
+  const st=focusState();
+  try{NATIVE.setFocusMode(!st.on)}catch(e){}
+  setTimeout(()=>{if(NATIVE)updateNativeInfo()},180);
+}
+if($("miFocus")){
+  $("miFocus").addEventListener("click",()=>{
+    toggleFocusMode();
+    if(NATIVE){try{NATIVE.vibrate(8)}catch(e){}}
+  });
+  $("miFocus").addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleFocusMode();}
+  });
+}
+window.__nativeFocusChanged=function(){updateNativeInfo();renderFocusUI();};
 
 /* ================= Prénom, guide & parcours d'entrée ================= */
 const onboardEl=$("onboard"),obPanel=$("obPanel");
@@ -2186,6 +2315,8 @@ $("miAbout").onclick=()=>{closeMenu();openAbout()};
 
 /* ================= Mon évolution ================= */
 let evomOpen=false;const evoModal=$("evoModal");
+const EVO_CHART={W:320,H:196,L:36,R:12,T:16,B:34};
+let evoRange="7",evoState=null,evoSelected=null;
 function shortDate(k){const d=new Date(k+"T00:00:00");return d.getDate()+" "+MONTHS[d.getMonth()].slice(0,4).toLowerCase()+"."}
 function longDate(k){const d=new Date(k+"T00:00:00");return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear()}
 function formatDateTime(ts){const d=new Date(ts);return d.getDate()+" "+MONTHS[d.getMonth()].toLowerCase()+" "+d.getFullYear()+" à "+pad(d.getHours())+":"+pad(d.getMinutes())}
@@ -2219,66 +2350,181 @@ function evolutionStats(now){
   const recentAvg=recent.length?recent.reduce((a,d)=>a+d.ms,0)/recent.length:0;
   const recentActive=recent.filter(d=>d.ms>0).length;
   const hasPrevData=prev.some(d=>d.ms>0);
-  const check=evolutionCheck(todayMs,yesterdayMs,recentAvg,hasPrevData);
+  const check=evolutionCheck(todayMs,yesterdayMs,recentAvg,hasPrevData,now);
   return{days,elapsedDays:elapsed,active,success,total,best,bestKey,consistency,successRate,score,rating,todayMs,yesterdayMs,recentAvg,recentActive,hasPrevData,todayPct:Math.min(100,Math.round(todayMs/GOAL*100)),check,first,today};
 }
-function evolutionCheck(todayMs,yesterdayMs,recentAvg,hasPrevData){
-  const goalTxt=fh(S.goal),todayTxt=fmtDur(todayMs),yTxt=fmtDur(yesterdayMs);
-  if(todayMs>=GOAL){
-    return{tone:"good",rating:"Objectif tkemmel",msg:yesterdayMs>0
-      ?`lyoum ${todayTxt} w lbare7 ${yTxt} : l-objectif ${goalTxt} tkemmel. 3afak 3la had l-rythme !`
-      :`lyoum ${todayTxt} : l-objectif ${goalTxt} tkemmel. Bda mzyan, 3afak 3la had l-rythme !`};
+function evolutionCheck(todayMs,yesterdayMs,recentAvg,hasPrevData,nowMs){
+  const now=nowMs===undefined?Date.now():(nowMs instanceof Date?nowMs.getTime():Number(nowMs));
+  const ts=isFinite(now)?now:Date.now();
+  const d=new Date(ts);
+  const hourNow=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
+  const beforeNoon=hourNow<12;
+  const today=Math.max(0,Number(todayMs)||0);
+  const goal=GOAL||S.goal*36e5||6*36e5;
+  const remaining=Math.max(0,goal-today);
+  const goalTxt=fh(S.goal),todayTxt=fmtDur(today),remTxt=fmtDur(remaining);
+  // Seuls les totaux quotidiens sont stockés : on compare donc à la progression attendue
+  // dans la fenêtre d'étude 08:00–23:00 (0 avant 08:00, 100 % après 23:00).
+  const fraction=hourNow<=8?0:hourNow>=23?1:(hourNow-8)/15;
+  const expected=goal*fraction;
+  const expectedTxt=fmtDur(expected);
+  const meta={hour:Math.round(hourNow*100)/100,expectedMs:expected,remainingMs:remaining,beforeNoon};
+
+  if(today>=goal){
+    return Object.assign({tone:"good",level:"goal",rating:"Objectif atteint",msg:`L-objectif ${goalTxt} tkemmel (bqa lik 0 min). 3afak 3la had l-rythme !`},meta);
   }
-  if(todayMs<=0){
-    if(yesterdayMs>0)return{tone:"bad",rating:"Khasra kbira",msg:`lyoum 0 min w lbare7 ${yTxt} : khasra kbira. L-objectif ${goalTxt} mazal ba3id. Ch3el chrono daba w rje3 l-trek.`};
-    if(recentAvg>0)return{tone:"bad",rating:"Khasra kbira",msg:`lyoum 0 min, w l-moyenne dyalek f 7 iyam l-akhirin ${fmtDur(Math.round(recentAvg))} : khasra kbira. L-objectif ${goalTxt} ba3id. Ch3el chrono daba.`};
-    if(hasPrevData)return{tone:"bad",rating:"Wa9fa 3la 0",msg:`lyoum 0 min w l-objectif ${goalTxt} mazal ba3id. Ch3el chrono daba w rje3 l-rythme, ma tkhallich l-youm yfout.`};
-    return{tone:"warn",rating:"Bda daba",msg:`lyoum mazal 0 min, w l-objectif ${goalTxt}. Ma tsenach l-ghodwa : ch3el chrono w bda b chwiya daba.`};
+  if(expected<=0){
+    if(today>0)return Object.assign({tone:"good",level:"ahead",rating:"En avance",msg:`Bdaya mzyana: ${todayTxt} qbel 8h. Bqa lik ${remTxt} bach tkemmel l-objectif.`},meta);
+    return Object.assign({tone:"neutral",level:"on_track",rating:"Dans les temps",msg:`Mazal l-wa9t: bqa lik ${remTxt} l-objectif. Bda mlli tkoun jahez.`},meta);
   }
-  const baseline=Math.max(yesterdayMs,recentAvg);
-  if(hasPrevData&&baseline>=10*60000&&todayMs<baseline*0.5&&todayMs<GOAL*0.75){
-    if(yesterdayMs>=recentAvg&&yesterdayMs>0)return{tone:"bad",rating:"Wa9e3 kbir",msg:`lyoum ${todayTxt} w lbare7 ${yTxt} : wa9e3 kbir, w l-objectif ${goalTxt} mazal ba3id. Ch3el chrono w rje3 l-rythme.`};
-    return{tone:"bad",rating:"Wa9e3 kbir",msg:`lyoum ${todayTxt} w l-moyenne dyalek ${fmtDur(Math.round(recentAvg))} : wa9e3 kbir, w l-objectif ${goalTxt} ba3id. Ch3el chrono w rje3 l-rythme.`};
+
+  const ratio=today/expected;
+  if(ratio>=1.10){
+    return Object.assign({tone:"good",level:"ahead",rating:"En avance",msg:`Nta sabe9: ${todayTxt} daba, w l-objectif f had l-wa9t ${expectedTxt}. Bqa lik ${remTxt} bach tkemmel.`},meta);
   }
-  const pct=Math.round(todayMs/GOAL*100);
-  if(todayMs>=GOAL*0.75)return{tone:"warn",rating:"Kmi 3la l-objectif",msg:`lyoum ${todayTxt} men ${goalTxt} : bqa lik ghir ${fmtDur(GOAL-todayMs)}. Kemmel daba bach tsali nhar mzyan.`};
-  if(yesterdayMs>0&&todayMs>yesterdayMs)return{tone:"warn",rating:"T7sen",msg:`lyoum ${todayTxt} w lbare7 ${yTxt} : t7sen. Mazal l-objectif ${goalTxt} ba3id, kemmel b nfs l-7mas.`};
-  if(!hasPrevData)return{tone:"warn",rating:"Bda mzyan",msg:`lyoum ${todayTxt} men ${goalTxt} : bda mzyan. Bqa lik ${fmtDur(GOAL-todayMs)} bach tkemmel l-objectif.`};
-  if(yesterdayMs>0)return{tone:"warn",rating:"Mazal ba3id",msg:`lyoum ${todayTxt} men ${goalTxt} (${pct} %) w lbare7 ${yTxt}. Ch3el chrono w 9ra3 m3a l-objectif.`};
-  if(recentAvg>0)return{tone:"warn",rating:"Mazal ba3id",msg:`lyoum ${todayTxt} men ${goalTxt} (${pct} %) w l-moyenne dyalek ${fmtDur(Math.round(recentAvg))}. Ch3el chrono w 9ra3 m3a l-objectif.`};
-  return{tone:"warn",rating:"Mazal ba3id",msg:`lyoum ${todayTxt} men ${goalTxt} (${pct} %). Ch3el chrono w kemmel l-objectif.`};
+  if(ratio>=0.85){
+    return Object.assign({tone:"neutral",level:"on_track",rating:"Dans les temps",msg:`Rak f l-trek: ${todayTxt} daba, w l-objectif f had l-wa9t ${expectedTxt}. Bqa lik ${remTxt} bach tkemmel.`},meta);
+  }
+  if(ratio>=0.55){
+    return Object.assign({tone:"warn",level:"slightly_behind",rating:"Un peu en retard",msg:`Chwiya m3etel: ${todayTxt} daba, w l-objectif f had l-wa9t ${expectedTxt}. Bqa lik ${remTxt}; dir session sghira daba.`},meta);
+  }
+  if(beforeNoon){
+    return Object.assign({tone:"warn",level:"far_behind",rating:"Loin derrière",msg:`Mazal bdar: ${todayTxt} daba, w l-objectif f had l-wa9t ${expectedTxt}. Bqa lik ${remTxt}; 3ndek l-wa9t bach tel7e9.`},meta);
+  }
+  return Object.assign({tone:"bad",level:"far_behind",rating:"Loin derrière",msg:`Rak m3etel bzaf: ${todayTxt} daba, w l-objectif f had l-wa9t ${expectedTxt}. Bqa lik ${remTxt}; yallah bda daba w 9ra3 chwiya.`},meta);
 }
-function buildEvoChart(st){
-  const W=340,H=190,L=40,R=12,T=14,B=28,pw=W-L-R,ph=H-T-B;
-  const yMax=Math.max(GOAL*1.2,st.best*1.08,3600000);
-  const rows=st.days,n=rows.length;
+function evoRangeRows(st){
+  const all=(st&&Array.isArray(st.days))?st.days:[];
+  if(evoRange==="all")return all;
+  return all.slice(-(evoRange==="30"?30:7));
+}
+function evoPointInfoText(rows,selectedKey){
+  const fallback="Touche un point de la courbe pour voir sa date et sa durée.";
+  if(!selectedKey)return fallback;
+  const row=(rows||[]).find(r=>r.k===selectedKey);
+  return row?`${longDate(row.k)} · ${fmtDur(row.ms)}`:fallback;
+}
+function buildEvoChart(st,rows,selectedKey,animate){
+  const G=EVO_CHART,W=G.W,H=G.H,L=G.L,R=G.R,T=G.T,B=G.B,pw=W-L-R,ph=H-T-B;
+  if(animate===undefined)animate=true;
+  const raw=Array.isArray(rows)?rows:(st&&Array.isArray(st.days)?st.days:[]);
+  rows=raw.map(r=>({k:r.k,ms:Math.max(0,Number(r.ms)||0)}));
+  const n=rows.length;
+  if(!n){
+    return `<svg class="evo-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aucune donnée d'évolution"><text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="11" fill="var(--mute)">Aucune donnée</text></svg>`;
+  }
+  const best=rows.reduce((m,r)=>Math.max(m,r.ms),0);
+  const yMax=Math.max(GOAL*1.25,best*1.12,3600000);
   const y=v=>T+ph*(1-Math.max(0,Math.min(1,v/yMax)));
   const x=i=>n<=1?L+pw/2:L+(i/(n-1))*pw;
-  const pts=rows.map((r,i)=>x(i).toFixed(1)+","+y(r.ms).toFixed(1)).join(" ");
-  const area=`M${x(0).toFixed(1)},${T+ph} L`+rows.map((r,i)=>x(i).toFixed(1)+","+y(r.ms).toFixed(1)).join(" L")+` L${x(n-1).toFixed(1)},${T+ph} Z`;
-  const gy=y(GOAL);
-  const dots=n<=45?rows.map((r,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(r.ms).toFixed(1)}" r="${r.ms>=GOAL?2.7:2}" fill="${r.ms>=GOAL?"var(--ok)":"var(--acc)"}"/>`).join(""):"";
-  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe d'évolution comparée à l'objectif quotidien">
-    <defs><linearGradient id="evoArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".3"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
-    <line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="var(--line)" stroke-width="1"/>
-    <line x1="${L}" y1="${gy.toFixed(1)}" x2="${W-R}" y2="${gy.toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <text x="${W-R}" y="${(gy-5).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--ok)">Objectif ${esc(fh(S.goal))}</text>
-    <text x="${L-6}" y="${T+ph+3}" text-anchor="end" font-size="8.5" fill="var(--mute)">0</text>
+  const pts=rows.map((r,i)=>({x:x(i),y:y(r.ms),ms:r.ms,k:r.k}));
+  const gy=y(GOAL),baseY=T+ph;
+
+  // Courbe cubique monotone (PCHIP / Fritsch-Carlson) : tangentes bornées aux extrema,
+  // la courbe ne dépasse donc jamais les valeurs réelles ni ne passe sous zéro.
+  let linePath="",areaPath="";
+  if(n>1){
+    const m=[];
+    for(let i=0;i<n-1;i++)m[i]=(pts[i+1].y-pts[i].y)/(pts[i+1].x-pts[i].x);
+    const t=new Array(n);
+    if(n===2){t[0]=m[0];t[1]=m[0];}
+    else{
+      for(let i=1;i<n-1;i++){
+        if(m[i-1]*m[i]<=0)t[i]=0;
+        else{
+          const h0=pts[i].x-pts[i-1].x,h1=pts[i+1].x-pts[i].x;
+          const w1=2*h1+h0,w2=h1+2*h0;
+          t[i]=(w1+w2)/(w1/m[i-1]+w2/m[i]);
+        }
+      }
+      const h0=pts[1].x-pts[0].x,h1=pts[2].x-pts[1].x;
+      let e0=((2*h0+h1)*m[0]-h0*m[1])/(h0+h1);
+      if(Math.sign(e0)!==Math.sign(m[0]))e0=0;
+      else if(Math.sign(m[0])!==Math.sign(m[1])&&Math.abs(e0)>3*Math.abs(m[0]))e0=3*m[0];
+      t[0]=e0;
+      const ha=pts[n-1].x-pts[n-2].x,hb=pts[n-2].x-pts[n-3].x;
+      let e1=((2*ha+hb)*m[n-2]-ha*m[n-3])/(ha+hb);
+      if(Math.sign(e1)!==Math.sign(m[n-2]))e1=0;
+      else if(Math.sign(m[n-2])!==Math.sign(m[n-3])&&Math.abs(e1)>3*Math.abs(m[n-2]))e1=3*m[n-2];
+      t[n-1]=e1;
+    }
+    let d=`M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    for(let i=0;i<n-1;i++){
+      const h=pts[i+1].x-pts[i].x;
+      const c1x=pts[i].x+h/3,c1y=pts[i].y+t[i]*h/3;
+      const c2x=pts[i+1].x-h/3,c2y=pts[i+1].y-t[i+1]*h/3;
+      d+=` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${pts[i+1].x.toFixed(1)},${pts[i+1].y.toFixed(1)}`;
+    }
+    linePath=d;
+    const by=baseY.toFixed(1);
+    areaPath=`${d} L${pts[n-1].x.toFixed(1)},${by} L${pts[0].x.toFixed(1)},${by} Z`;
+  }
+
+  const grid=[.25,.5,.75].map(f=>{
+    const yy=T+ph*(1-f);
+    return `<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W-R}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-opacity=".55"/>`;
+  }).join("");
+  const dots=n>1&&n<=31?pts.map(p=>`<circle class="evo-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.ms>=GOAL?2.6:2.2}" fill="${p.ms>=GOAL?"var(--ok)":"var(--acc)"}" opacity="${p.ms>=GOAL?".95":".85"}"/>`).join(""):"";
+  const last=n>1?`<circle class="evo-last" cx="${pts[n-1].x.toFixed(1)}" cy="${pts[n-1].y.toFixed(1)}" r="3.4" fill="var(--acc)" stroke="var(--bg)" stroke-width="1.6"/>`:"";
+  const single=n===1?`<circle class="evo-point" cx="${pts[0].x.toFixed(1)}" cy="${pts[0].y.toFixed(1)}" r="9" fill="var(--acc)" opacity=".14"/><circle class="evo-point" cx="${pts[0].x.toFixed(1)}" cy="${pts[0].y.toFixed(1)}" r="4.6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`:"";
+
+  const selIdx=selectedKey?rows.findIndex(r=>r.k===selectedKey):-1;
+  const sel=selIdx>=0?pts[selIdx]:null;
+  let selMarkup="";
+  if(sel){
+    const tw=112,th=36;
+    let tx=Math.max(L,Math.min(W-R-tw,sel.x-tw/2));
+    let ty=sel.y-th-10;
+    if(ty<T-2)ty=sel.y+12;
+    if(ty+th>H-2)ty=H-2-th;
+    const cx=(tx+tw/2).toFixed(1);
+    selMarkup=`<circle cx="${sel.x.toFixed(1)}" cy="${sel.y.toFixed(1)}" r="7" fill="var(--acc)" opacity=".18"/><circle cx="${sel.x.toFixed(1)}" cy="${sel.y.toFixed(1)}" r="4.2" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/><g class="evo-tip" pointer-events="none"><rect x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" width="${tw}" height="${th}" rx="9" fill="var(--card)" stroke="var(--line)" stroke-width="1"/><text x="${cx}" y="${(ty+14).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--mute)">${esc(shortDate(sel.k))}</text><text x="${cx}" y="${(ty+28).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${esc(fmtDur(sel.ms))}</text></g>`;
+  }
+
+  const lastLabel=rows[n-1].k===key(Date.now())?"Aujourd'hui":shortDate(rows[n-1].k);
+  const xLabels=n===1
+    ?`<text x="${(L+pw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${esc(shortDate(rows[0].k))}</text>`
+    :`<text x="${L}" y="${H-7}" font-size="9" fill="var(--mute)">${esc(shortDate(rows[0].k))}</text><text x="${W-R}" y="${H-7}" text-anchor="end" font-size="9" fill="var(--mute)">${esc(lastLabel)}</text>`;
+
+  return `<svg class="evo-svg${animate?" animate":""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe d'évolution quotidienne ; touche un point pour voir sa date et sa durée">
+    <defs><linearGradient id="evoArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}
+    <line x1="${L}" y1="${baseY.toFixed(1)}" x2="${W-R}" y2="${baseY.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>
+    <line x1="${L}" y1="${gy.toFixed(1)}" x2="${W-R}" y2="${gy.toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <text x="${W-R}" y="${Math.max(T+9,gy-6).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="var(--ok)">Objectif ${esc(fh(S.goal))}</text>
+    <text x="${L-6}" y="${(baseY+3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="var(--mute)">0</text>
     <text x="${L-6}" y="${(gy+3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="var(--ok)">${esc(fh(S.goal))}</text>
-    <path d="${area}" fill="url(#evoArea)"/>
-    <polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    ${dots}
-    <circle cx="${x(n-1).toFixed(1)}" cy="${y(rows[n-1].ms).toFixed(1)}" r="4" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>
-    <text x="${L}" y="${H-6}" font-size="9" fill="var(--mute)">${esc(shortDate(rows[0].k))}</text>
-    <text x="${W-R}" y="${H-6}" text-anchor="end" font-size="9" fill="var(--mute)">Aujourd'hui</text>
+    ${n>1?`<path class="evo-area" d="${areaPath}" fill="url(#evoArea)"/><path class="evo-line" pathLength="1" d="${linePath}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`:""}
+    ${dots}${last}${single}${selMarkup}${xLabels}
   </svg>`;
 }
-function renderEvo(){
-  const st=evolutionStats(Date.now()),N=pname(),c=st.check,goalTxt=esc(fh(S.goal));
+function updateEvoChartOnly(){
+  if(!evoState)return;
+  const rows=evoRangeRows(evoState);
+  const chart=$("evoChart");if(chart)chart.innerHTML=buildEvoChart(evoState,rows,evoSelected,false);
+  const info=$("evoPointInfo");if(info)info.textContent=evoPointInfoText(rows,evoSelected);
+}
+function pickEvoPoint(svg,clientX){
+  if(!evoState||!svg)return;
+  const rows=evoRangeRows(evoState);if(!rows.length)return;
+  const rect=svg.getBoundingClientRect();if(!rect.width)return;
+  const G=EVO_CHART,vx=(clientX-rect.left)/rect.width*G.W,pw=G.W-G.L-G.R;
+  let idx=rows.length<=1?0:Math.round((vx-G.L)/pw*(rows.length-1));
+  idx=Math.max(0,Math.min(rows.length-1,idx));
+  evoSelected=rows[idx].k;
+  updateEvoChartOnly();
+}
+function renderEvo(animate){
+  if(animate===undefined)animate=false;
+  const st=evolutionStats(Date.now());evoState=st;
+  const chartRows=evoRangeRows(st);
+  if(evoSelected&&!chartRows.some(r=>r.k===evoSelected))evoSelected=null;
+  const N=pname(),c=st.check,goalTxt=esc(fh(S.goal));
   const line=(N?N+", ":"")+c.msg;
   const pctGlobal=Math.round(st.score*100);
   const yTxt=st.yesterdayMs>0?fmtDur(st.yesterdayMs):"—";
   const avgTxt=st.recentAvg>0?fmtDur(Math.round(st.recentAvg)):"—";
+  const rangeBtns=[["7","7 jours"],["30","30 jours"],["all","Tout"]].map(([v,l])=>`<button type="button" data-evorange="${v}" class="${evoRange===v?"on":""}" aria-pressed="${evoRange===v}">${l}</button>`).join("");
   $("evoSub").textContent="Depuis le "+longDate(st.first)+" · "+st.elapsedDays+" jour"+(st.elapsedDays>1?"s":"");
   $("evoBody").innerHTML=`
     <div class="evo-goal">
@@ -2304,17 +2550,28 @@ function renderEvo(){
       <div><strong>${Math.round(st.successRate*100)} %</strong><span>Taux de réussite · ${st.success} objectif${st.success>1?"s":""} atteint${st.success>1?"s":""}</span></div>
     </div>
     <div class="evo-chart-card">
-      <b>${svg("trend",15)} Courbe d'évolution</b>
-      <div class="evo-chart">${buildEvoChart(st)}</div>
+      <div class="evo-chart-head"><b>${svg("trend",15)} Courbe d'évolution</b><div class="evo-range" role="group" aria-label="Période de la courbe">${rangeBtns}</div></div>
+      <div class="evo-chart" id="evoChart">${buildEvoChart(st,chartRows,evoSelected,!!animate)}</div>
+      <div class="evo-point-info" id="evoPointInfo" aria-live="polite">${esc(evoPointInfoText(chartRows,evoSelected))}</div>
       <div class="evo-legend"><span><i></i>Ta progression quotidienne</span><span><i class="dash"></i>Objectif quotidien (${goalTxt})</span></div>
     </div>
-    <div class="evo-note">Score global : ${pctGlobal} % · 50 % régularité (${st.active}/${st.elapsedDays} jours actifs) + 50 % objectifs atteints (${st.success}/${st.active||0}). Le statut ci-dessus évalue la journée en cours face à hier, aux 7 derniers jours et à l'objectif.</div>`;
+    <div class="evo-note">Score global : ${pctGlobal} % · 50 % régularité (${st.active}/${st.elapsedDays} jours actifs) + 50 % objectifs atteints (${st.success}/${st.active||0}). Le statut ci-dessus compare ta journée à la progression attendue à cette heure (fenêtre 08:00–23:00), avec un ton sans verdict rouge avant midi.</div>`;
 }
-function openEvo(){evomOpen=true;renderEvo();evoModal.classList.add("on");updateLock();const sh=evoModal.querySelector(".sheet");if(sh)sh.scrollTop=0}
+function openEvo(){evomOpen=true;renderEvo(true);evoModal.classList.add("on");updateLock();const sh=evoModal.querySelector(".sheet");if(sh)sh.scrollTop=0}
 function closeEvo(){evomOpen=false;evoModal.classList.remove("on");updateLock();}
 $("evoClose").onclick=closeEvo;
 evoModal.addEventListener("click",e=>{if(e.target===evoModal)closeEvo()});
-$("evoBody").addEventListener("click",e=>{if(e.target.closest('[data-evoact="editGoal"]'))openGoalEdit()});
+$("evoBody").addEventListener("click",e=>{
+  const rb=e.target.closest("[data-evorange]");
+  if(rb){
+    const r=rb.dataset.evorange;
+    if((r==="7"||r==="30"||r==="all")&&r!==evoRange){evoRange=r;evoSelected=null;renderEvo(true);}
+    return;
+  }
+  if(e.target.closest('[data-evoact="editGoal"]')){openGoalEdit();return}
+  const svg=e.target.closest(".evo-chart svg");
+  if(svg)pickEvoPoint(svg,e.clientX);
+});
 
 /* ================= Sauvegarde : Telegram, dossier local, planification & reset ================= */
 let bakOpen=false;const bakModal=$("bakModal");
@@ -3176,7 +3433,7 @@ function confirmFactoryReset(){
   backupSyncTimer=0;backupBrowserTimer=0;backupAutoBusy=false;backupAutoAttemptDay="";
   folderDirHandle=null;folderWriteWait=null;folderReadWait=null;
   entryImportPending=false;entryBusy=false;entryTgDraft=null;entryGoalDraft="";entryNotice={msg:"",err:false};
-  try{localStorage.removeItem("prod_v1");localStorage.removeItem("prod_theme");localStorage.removeItem("prod_palette");}catch(e){}
+  try{localStorage.removeItem("prod_v1");localStorage.removeItem("prod_theme");localStorage.removeItem("prod_palette");localStorage.removeItem("prod_auto_palette");}catch(e){}
   S={data:{},since:null,flags:{},goal:6,name:"",onboarded:false,entryDone:false,entryStage:"choice",guideSeen:false,backup:{}};
   S.backup=Object.assign({},DEF_BACKUP,{telegram:Object.assign({},DEF_TELEGRAM),folder:Object.assign({},DEF_FOLDER),schedule:Object.assign({},DEF_SCHEDULE)});
   S.notif=Object.assign({},DEF_NOTIF,{chSound:Object.assign({},DEF_NOTIF.chSound),chVib:Object.assign({},DEF_NOTIF.chVib)});S.nlog=[];S.timerOn=false;S.timerOp=0;
@@ -3187,6 +3444,7 @@ function confirmFactoryReset(){
   bakOpen=false;nshOpen=false;evomOpen=false;
   root.removeAttribute("data-theme");
   root.dataset.palette="terracotta";
+  paletteAuto=false;paletteBgSince=0;
   const d0=isDark();themeUI(d0);applyNativeTheme(d0);
   try{normFirstUse();save();}catch(e){}
   try{rebuildActive()}catch(e){}
@@ -3804,7 +4062,7 @@ function tick(force){
   maybeAutoBackup(now);
 }
 function onResumeUI(){
-  inForeground=true;lastMin=-1;lastDay=key(Date.now());
+  inForeground=true;maybeAutoPaletteAfterBackground();lastMin=-1;lastDay=key(Date.now());
   updateNativeInfo();
   pullNativeBackupState();
   syncBackupNativeConfig();
@@ -3820,11 +4078,11 @@ function onResumeUI(){
 window.__setForeground=function(fg){
   inForeground=!!fg;
   if(fg)onResumeUI();
-  else syncNotifications();
+  else{notePaletteBackground();syncNotifications()}
 };
 window.__onNativeResume=function(){onResumeUI()};
 document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){inForeground=false;syncNotifications()}
+  if(document.hidden){inForeground=false;notePaletteBackground();syncNotifications()}
   else onResumeUI();
 });
 /* ================= Démarrage ================= */

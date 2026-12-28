@@ -192,6 +192,7 @@ public final class TimerNotification {
                 return;
             }
         }
+        try { FocusMode.sync(ctx); } catch (Exception ignored) {}
         refresh(ctx);
     }
 
@@ -272,6 +273,7 @@ public final class TimerNotification {
                 event = true;
             }
         }
+        try { FocusMode.sync(ctx); } catch (Exception ignored) {}
         if (cancelled) {
             cancelNotification(ctx);
             cancelMidnight(ctx);
@@ -298,6 +300,7 @@ public final class TimerNotification {
             // pour que les actions de notification et l'application web repartent du même état.
             if (active) writeState(ctx, st);
         }
+        try { FocusMode.sync(ctx); } catch (Exception ignored) {}
         if (!active) {
             cancelNotification(ctx);
             cancelMidnight(ctx);
@@ -631,9 +634,12 @@ public final class TimerNotification {
         cancelMidnight(ctx);
         synchronized (LOCK) {
             try {
-                sp(ctx).edit().remove(KEY_STATE).remove(KEY_OPS).remove(KEY_SEQ).apply();
+                sp(ctx).edit().remove(KEY_STATE).remove(KEY_OPS).remove(KEY_SEQ).commit();
             } catch (Exception ignored) {}
         }
+        // Le chrono n'existe plus : FocusMode.sync restaure le mode concentration avant que
+        // MainActivity.factoryReset() ne vide les préférences natives.
+        try { FocusMode.sync(ctx); } catch (Exception ignored) {}
     }
 
     private static void cancelNotification(Context ctx) {

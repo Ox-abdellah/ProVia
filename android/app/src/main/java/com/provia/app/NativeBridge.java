@@ -24,7 +24,7 @@ public class NativeBridge {
     public String getInfo() {
         JSONObject o = new JSONObject();
         try {
-            o.put("version", "1.7.1");
+            o.put("version", "1.8.0");
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("firstName", NotificationHelper.firstName(activity));
             o.put("notificationsEnabled", NotificationHelper.canNotify(activity));
@@ -66,10 +66,39 @@ public class NativeBridge {
                 }
             }
             o.put("exactAlarmsAllowed", exact);
+            // Mode concentration (DND automatique) : le switch n'est affiché actif que si l'accès est accordé.
+            o.put("focusEnabled", FocusMode.isEnabled(activity));
+            o.put("focusAccessGranted", FocusMode.hasAccess(activity));
+            o.put("focusApplied", FocusMode.isApplied(activity));
+            o.put("focusPending", FocusMode.isPendingEnable(activity));
         } catch (Exception e) {
             // ignore
         }
         return o.toString();
+    }
+
+    @JavascriptInterface
+    public String getFocusMode() {
+        JSONObject o = new JSONObject();
+        try {
+            o.put("enabled", FocusMode.isEnabled(activity));
+            o.put("accessGranted", FocusMode.hasAccess(activity));
+            o.put("applied", FocusMode.isApplied(activity));
+            o.put("pending", FocusMode.isPendingEnable(activity));
+        } catch (Exception e) {
+            // ignore
+        }
+        return o.toString();
+    }
+
+    @JavascriptInterface
+    public void setFocusMode(boolean enabled) {
+        activity.setFocusMode(enabled);
+    }
+
+    @JavascriptInterface
+    public void openFocusAccessSettings() {
+        activity.openFocusAccessSettings();
     }
 
     @JavascriptInterface

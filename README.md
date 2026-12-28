@@ -4,7 +4,7 @@
 
 > An Android productivity app for students and self-learners: a circular study timer, a daily target, honest progress feedback, smart notifications, and backups you control.
 
-[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) · [Release v1.7.1](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.7.1) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) · [Release v1.8.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.8.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
@@ -14,7 +14,7 @@
 
 The app is built as a **local web interface** (`www/index.html`) wrapped in a **native Android Java shell**. Study data stays on the device. The only external requests are optional backup and restore operations to a Telegram bot or a local folder chosen by the user.
 
-- **Current version:** `1.7.1` (`versionCode` 10)
+- **Current version:** `1.8.0` (`versionCode` 11)
 - **Package:** `com.provia.app`
 - **Interface languages:** French and Moroccan Darija
 - **Platform:** Android 8.0+ (API 26+)
@@ -25,32 +25,34 @@ The app is built as a **local web interface** (`www/index.html`) wrapped in a **
 
 - **Native study timer** — a circular timer with start, pause/resume and stop; the elapsed time remains visible in a persistent notification and is restored after a reboot. Compatible with **Live Updates** on Android 16+ where supported by the device.
 - **Daily study target** — adjustable from 30 minutes to 16 hours, with a progress ring, goal reminders and a clear end-of-day state.
+- **Focus mode (Android)** — optional automatic Do Not Disturb: after granting Android's Do Not Disturb access, starting the timer mutes media sound and switches the phone to Do Not Disturb, then restores your previous settings when you pause or stop. The switch lives in the main menu.
 - **Weekly and monthly history** — pager for months, animated weekly bars, monthly average and projection, and a “back to today” shortcut.
-- **Mon évolution** — evaluates **today** against yesterday, the previous 7-day average and the daily target. Feedback is direct and realistic (for example when today is at 0 or drops sharply), with visual comparisons, an SVG progress curve, global statistics and an explained 50/50 score.
+- **Mon évolution** — evaluates **today** against the progress expected at the current time (08:00–23:00 study window) and compares it with yesterday, the previous 7-day average and the daily target. Feedback is direct and realistic, with visual comparisons, a smooth monotone SVG curve, **7-day / 30-day / all-time** ranges, tap-to-show point details, global statistics and an explained 50/50 score.
 - **Smart notifications** — personalised reminders, 50 % / 75 % / goal / record / streak milestones, a daily summary (default `22:45`) and a weekly summary (Sunday, default `20:30`). Configurable reminder time, smart timing, quiet hours, channel sound/vibration, a test button and a notification centre with groups, filters and undo.
 - **Backup and restore** — three user-controlled options: a Telegram bot (token and chat stay on the device), a local folder chosen through Android's SAF picker, or a one-off JSON export/import. Backups never include the Telegram token or folder URI.
 - **Scheduled daily backup** — automatic backup at midnight or a chosen time, executed by the native Android alarm even when the app is closed (subject to the system's exact-alarm permission).
-- **Customisation** — light/dark themes with smooth transitions and four colour palettes: Terracotta (default), Forest, Ocean and Plum.
+- **Customisation** — light/dark themes with smooth transitions and eight colour palettes: Terracotta (default), Forêt, Océan, Prune, Sauge, Sable, Lavande and Ardoise, plus **Auto** (varies the palette automatically on each launch).
 - **Guided first launch** — a choice between starting fresh or restoring existing data, followed by an illustrated welcome guide in Darija; the guide and profile name can be changed later from the menu.
 - **Data control** — local storage only, no account, no ads, no analytics; a protected factory reset clears local data, stops the timer and cancels alarms (files already sent to Telegram or saved in the chosen folder are not deleted).
 
-### What's new in 1.7.1
+### What's new in 1.8.0
 
-- **Backup screen reorganized** into a clear flow: overview → backup channels (Telegram, then local folder) → automation → sensitive zone. Help buttons use a framed `!` aligned with their fields.
-- **Mon évolution** now assesses the current day against yesterday, the 7-day average and the target, with direct Darija messages when the day is at zero or falling sharply.
-- **Welcome / guide** refreshed with step-accurate SVG illustrations and lighter texts.
-- Includes the 1.7.0 improvements (typed toasts, notification centre, advanced notification settings, four palettes, native Telegram download, GitHub link) and the 1.6.x foundation (guided entry, Telegram/folder backups, automatic daily backup, protected factory reset, smooth theme transitions).
+- **Mode concentration (Android)** — a new switch in the main menu. Once Android's Do Not Disturb access is granted, an active timer automatically enables Do Not Disturb and mutes media sound; pausing or stopping restores the saved settings without overwriting changes you made manually in the meantime. It works with notification timer actions and survives app restarts; factory reset cleans it up.
+- **Four new palettes + Auto** — Sauge, Sable, Lavande and Ardoise join Terracotta, Forêt, Océan and Prune (8 palettes in total), with an Auto mode that changes the palette automatically on each launch.
+- **Time-aware Mon évolution** — the daily status now compares your progress with the expected pace at the current time over an 08:00–23:00 study window, with direct Darija messages and a clear “Objectif atteint” state.
+- **Redesigned evolution curve** — smooth monotone cubic SVG curve, selectable **7 jours / 30 jours / Tout** ranges, and tap/click on a point to show its exact date and duration, while keeping the statistics and the explained 50/50 score.
+- Includes the 1.7.1 improvements (reorganized backup screen, refreshed welcome guide, notification centre and advanced notification settings) and the 1.6.x/1.7.0 foundation.
 
 ---
 
 ## Screenshots
 
-Real screenshots of the running ProVia 1.7.1 interface (sample data only, no personal information).
+Real screenshots of the running ProVia 1.8.0 interface (sample data only, no personal information).
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="ProVia home screen with circular study timer, daily score and weekly chart"><br><sub><b>Home &amp; circular timer</b></sub></td>
-    <td align="center"><img src="docs/screenshots/02-evolution.png" width="270" alt="Mon évolution screen with today's evaluation, statistics and progress curve"><br><sub><b>Mon évolution</b></sub></td>
+    <td align="center"><img src="docs/screenshots/02-evolution.png" width="270" alt="Mon évolution screen with time-aware evaluation, statistics, smooth progress curve, range selector and point details"><br><sub><b>Mon évolution</b></sub></td>
     <td align="center"><img src="docs/screenshots/03-backup.png" width="270" alt="Backup screen with overview, Telegram settings and local folder options"><br><sub><b>Backup &amp; automation</b></sub></td>
   </tr>
   <tr>
@@ -66,7 +68,7 @@ Real screenshots of the running ProVia 1.7.1 interface (sample data only, no per
 
 - **Web interface:** vanilla HTML, CSS and JavaScript in a single file (`www/index.html`); no framework and no web build step. Local Poppins and Outfit fonts (WOFF2), SVG charts and `localStorage` for app data.
 - **Android shell:** native Java (`android/app/src/main/java/com/provia/app/`), Android `WebView` served from the local secure origin `https://app.provia.local/`, `NotificationManager`, `AlarmManager`, `BroadcastReceiver`s, SAF (`DocumentFile`) and `HttpURLConnection`.
-- **Native integrations:** persistent chronometer notification, background timer operations, smart reminder and daily-summary alarms, exact-or-inexact scheduled backup, boot rescheduling, folder backup, Telegram Bot API upload/download and optional Android 16+ promoted notifications (called through reflection for backward compatibility).
+- **Native integrations:** persistent chronometer notification, background timer operations, automatic Do Not Disturb focus mode (`NotificationManager` interruption filter + `AudioManager`), smart reminder and daily-summary alarms, exact-or-inexact scheduled backup, boot rescheduling, folder backup, Telegram Bot API upload/download and optional Android 16+ promoted notifications (called through reflection for backward compatibility).
 - **Build system:** Node.js script (`android/build.mjs`) using Android build-tools 35.0.1 (`aapt2`, `d8`, `zipalign`, `apksigner`), platform `android-35` and JDK 17. **No Gradle and no Android Studio required.** The APK is signed with APK Signature Scheme v2 + v3.
 - **SDK levels:** `minSdk 26`, `targetSdk 34`, `compileSdk 35`.
 
@@ -76,11 +78,11 @@ Real screenshots of the running ProVia 1.7.1 interface (sample data only, no per
 
 ### On an Android phone
 
-1. Download [`ProVia-1.7.1.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) from the release page.
+1. Download [`ProVia-1.8.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) from the release page.
 2. Open the APK on the phone. If Android asks, allow the app you are using (Files, browser, messaging app…) to **install unknown apps**.
 3. Install and open **ProVia**.
 4. First launch: choose **I am new** (first name, daily target) or **I already have data** (restore from Telegram or a local file).
-5. Allow notifications on Android 13+ and, if you want automatic backup at an exact time, allow exact alarms in the system settings when prompted.
+5. Allow notifications on Android 13+ and, if you want automatic backup at an exact time, allow exact alarms in the system settings when prompted. If you enable **Mode concentration**, allow Do Not Disturb access when Android opens the dedicated settings screen.
 
 **Updating:** install the new APK over the previous version. The package name and release signing certificate are unchanged, so local data is preserved. A new phone starts empty — restore from a backup or keep one before switching devices.
 
@@ -96,10 +98,10 @@ node android/build.mjs --install
 
 ## Download APK
 
-- **File:** [`ProVia-1.7.1.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.7.1/ProVia-1.7.1.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.7.1)
-- **Size:** 908,263 bytes (≈ 0.87 MB)
-- **SHA-256:** `30882261377203F13168557C0F6CF37D89D5D897C801C64B9F7398B7FD62B9DE`
-- **Version:** `1.7.1` · **versionCode:** `10` · **Package:** `com.provia.app`
+- **File:** [`ProVia-1.8.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.8.0)
+- **Size:** 912,360 bytes (≈ 0.87 MB)
+- **SHA-256:** `B994872917BD797D1BB675EBA0302258019B44FEA88A053B52E9F8476E1EEEBF`
+- **Version:** `1.8.0` · **versionCode:** `11` · **Package:** `com.provia.app`
 - **Signing certificate SHA-256:** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature:** APK Signature Scheme v2 + v3, verified with `apksigner`
 
@@ -138,7 +140,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` unlocks the keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` unlocks the private key (`-keypass` / `--key-pass`).
-- Outputs: `dist/ProVia.apk` and `dist/ProVia-1.7.1.apk` (both ignored by Git).
+- Outputs: `dist/ProVia.apk` and `dist/ProVia-1.8.0.apk` (both ignored by Git).
 - The script copies `www/` into the Android assets, compiles resources and Java, converts to DEX, aligns, signs and verifies the APK.
 
 > **Signing key:** the official release keystore `android/keystore/provia-release.jks` is **private and not included** in this repository. If it is absent, the script generates a new local key in the ignored `android/keystore/` folder. A build signed with a different key cannot be installed as an update over the official app — keep your keystore safe and backed up privately.
@@ -155,11 +157,11 @@ python android/make-icons.py
 
 ### Browser preview
 
-Open `www/index.html` directly in a modern browser to test the interface. Notifications and scheduling then work only while the page is open; the Android APK runs them in the background.
+Open `www/index.html` directly in a modern browser to test the interface. Notifications and scheduling then work only while the page is open; the Android APK runs them in the background. **Mode concentration** is Android-only and is therefore hidden in the browser preview.
 
 ### Bumping the version
 
-Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/index.html`, and the native version reported by `NativeBridge.java`, then rebuild. Current version: **1.7.1** (`versionCode` 10).
+Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/index.html`, and the native version reported by `NativeBridge.java`, then rebuild. Current version: **1.8.0** (`versionCode` 11).
 
 ---
 
@@ -174,6 +176,7 @@ ProVia requests only the permissions needed for its features. There are no accou
 | `POST_PROMOTED_NOTIFICATIONS` | Optional Live Updates on Android 16+; ignored on older Android versions. |
 | `RECEIVE_BOOT_COMPLETED` | Restore the timer notification and reschedule reminders/backup alarms after a reboot, app update or clock/time-zone change. |
 | `SCHEDULE_EXACT_ALARM` | Run the daily automatic backup and timed reminders at the chosen time; if the special access is not granted, Android falls back to an inexact alarm. |
+| `ACCESS_NOTIFICATION_POLICY` | Optional Focus mode: grants access to Android's Do Not Disturb settings so ProVia can silence interruptions and media sound during an active timer, then restore your previous settings. Requested only when you enable Mode concentration in the menu. |
 
 - **No external storage permission:** the local backup folder is chosen through Android's system picker (SAF), which grants access to that folder only.
 - **No location, contacts, camera or microphone permissions.**

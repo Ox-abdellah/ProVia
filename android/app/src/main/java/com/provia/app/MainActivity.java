@@ -2,9 +2,11 @@ package com.provia.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -260,6 +262,72 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** Ouvre directement l'écran système d'accès au mode Ne pas déranger. */
+    public void openFocusAccessSettings() {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                FocusMode.openAccessSettings(MainActivity.this);
+            }
+        });
+    }
+
+    private void notifyFocusChanged() {
+        evalJs("window.__nativeFocusChanged&&window.__nativeFocusChanged()");
+    }
+
+    /**
+     * Active / désactive le mode concentration. Si l'accès « Ne pas déranger » manque, explique
+     * pourquoi puis ouvre les réglages Android ; l'activation se termine au retour si l'accès est accordé.
+     */
+    public void setFocusMode(final boolean enable) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                if (!enable) {
+                    FocusMode.setEnabled(MainActivity.this, false);
+                    FocusMode.clearPendingEnable(MainActivity.this);
+                    FocusMode.sync(MainActivity.this);
+                    notifyFocusChanged();
+                    return;
+                }
+                if (FocusMode.hasAccess(MainActivity.this)) {
+                    FocusMode.setEnabled(MainActivity.this, true);
+                    FocusMode.clearPendingEnable(MainActivity.this);
+                    FocusMode.sync(MainActivity.this);
+                    notifyFocusChanged();
+                    return;
+                }
+
+                FocusMode.setPendingEnable(MainActivity.this, true);
+                try {
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Mode concentration")
+                            .setMessage("Pour couper automatiquement le mode Ne pas déranger et le son pendant ton chrono, ProVia a besoin de l'accès « Ne pas déranger ».\n\n"
+                                    + "Tu vas être envoyé vers les réglages Android : active « Accès au mode Ne pas déranger » pour ProVia, puis reviens dans l'application. Le mode concentration s'activera tout seul.")
+                            .setPositiveButton("Ouvrir les réglages", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface dialog, int which) {
+                                    FocusMode.openAccessSettings(MainActivity.this);
+                                }
+                            })
+                            .setNegativeButton("Annuler", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface dialog, int which) {
+                                    FocusMode.clearPendingEnable(MainActivity.this);
+                                    notifyFocusChanged();
+                                }
+                            })
+                            .setOnCancelListener(new DialogInterface.OnCancelListener() {
+                                @Override public void onCancel(DialogInterface dialog) {
+                                    FocusMode.clearPendingEnable(MainActivity.this);
+                                    notifyFocusChanged();
+                                }
+                            })
+                            .show();
+                } catch (Exception e) {
+                    FocusMode.openAccessSettings(MainActivity.this);
+                }
+            }
+        });
+    }
+
     private void evalJs(final String js) {
         if (web == null) return;
         web.post(new Runnable() {
@@ -367,6 +435,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         NotificationHelper.prefs(this).edit().putBoolean("fg", true).apply();
+        try { FocusMode.sync(this); } catch (Exception ignored) {}
         registerTimerEvents();
         if (web != null) {
             web.onResume();
