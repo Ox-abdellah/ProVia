@@ -4,7 +4,7 @@
 
 > Application Android de productivité pour les élèves, étudiants et apprenants autonomes : chronomètre circulaire, objectif quotidien, suivi honnête de la progression, notifications intelligentes et sauvegardes que vous maîtrisez.
 
-[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) · [Version v1.8.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.8.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) · [Version v1.9.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.9.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
@@ -14,7 +14,7 @@
 
 L'application se compose d'une **interface web locale** (`www/index.html`) intégrée dans une **coque Android native en Java**. Les données d'étude restent sur l'appareil. Les seules requêtes externes sont les sauvegardes et restaurations facultatives vers un bot Telegram ou un dossier local choisi par l'utilisateur.
 
-- **Version actuelle :** `1.8.0` (`versionCode` 11)
+- **Version actuelle :** `1.9.0` (`versionCode` 12)
 - **Package :** `com.provia.app`
 - **Langues de l'interface :** français et darija marocaine
 - **Plateforme :** Android 8.0+ (API 26+)
@@ -35,19 +35,19 @@ L'application se compose d'une **interface web locale** (`www/index.html`) inté
 - **Premier lancement guidé** — choix entre un nouveau départ et la restauration de données existantes, puis guide de bienvenue illustré en darija ; le guide et le prénom restent modifiables depuis le menu.
 - **Maîtrise des données** — stockage local uniquement, aucun compte, aucune publicité, aucun outil d'analyse ; une réinitialisation d'usine protégée efface les données locales, arrête le chronomètre et annule les alarmes (les fichiers déjà envoyés sur Telegram ou enregistrés dans le dossier choisi ne sont pas supprimés).
 
-### Nouveautés de la 1.8.0
+### Nouveautés de la 1.9.0
 
-- **Mode concentration (Android)** — un nouvel interrupteur dans le menu principal. Une fois l'accès « Ne pas déranger » d'Android accordé, un chronomètre actif active automatiquement Ne pas déranger et coupe le son multimédia ; la pause ou l'arrêt restaure les réglages mémorisés sans écraser les changements que vous avez faits manuellement entre-temps. Fonctionne avec les actions du chronomètre depuis la notification et après un redémarrage de l'application ; la réinitialisation d'usine nettoie l'état.
-- **Quatre nouvelles palettes + Auto** — Sauge, Sable, Lavande et Ardoise rejoignent Terracotta, Forêt, Océan et Prune (8 palettes au total), avec un mode Auto qui change automatiquement de palette à chaque lancement.
-- **Mon évolution plus juste dans le temps** — le statut du jour compare désormais la progression à l'allure attendue à l'heure actuelle sur une fenêtre d'étude 08:00–23:00, avec des messages directs en darija et un état clair « Objectif atteint ».
-- **Courbe d'évolution repensée** — courbe SVG lissée (cubique monotone), plages **7 jours / 30 jours / Tout**, et appui/clic sur un point pour afficher sa date et sa durée exactes, tout en conservant les statistiques et le score 50/50 expliqué.
-- Inclut les apports de la 1.7.1 (écran Sauvegarde réorganisé, guide de bienvenue rafraîchi, centre de notifications et réglages avancés) ainsi que les bases 1.6.x/1.7.0.
+- **Refonte Focus Desk** — une interface plus calme et éditoriale, organisée autour d'un élément évident : le chronomètre reste le héros de l'accueil. Typographie, espacements, rayons, boutons et cartes sont unifiés sur tous les écrans, sans retirer aucune fonctionnalité ni toucher aux données locales.
+- **Langage visuel plus propre** — une seule famille d'icônes Lucide en SVG intégré, une typographie raffinée (Outfit pour les titres et les chiffres, Poppins pour le texte), des graphiques plus sobres et des écrans Sauvegarde, Notifications et Premier lancement réorganisés.
+- **Animations discrètes et utiles** — transitions courtes en ease-out (souvent moins de 300 ms), aucune boucle décorative, des animations de graphiques et de progression optimisées pour le GPU et une prise en charge complète de `prefers-reduced-motion`.
+- **Plus accessible et plus confortable au toucher** — cibles tactiles agrandies, focus clavier visible, libellés et zones live améliorés, titres équilibrés et respect des préférences de mouvement réduit.
+- **Toutes les fonctionnalités conservées** — huit palettes + Auto, thèmes clair/sombre, mode concentration, plages et détails de Mon évolution, notifications intelligentes et sauvegardes restent inchangés, avec compatibilité des données `localStorage` existantes et de la signature de l'APK.
 
 ---
 
 ## Captures d'écran
 
-Captures réelles de l'interface ProVia 1.8.0 en fonctionnement (données de démonstration uniquement, aucune information personnelle).
+Captures réelles de l'interface ProVia 1.9.0 en fonctionnement (données de démonstration uniquement, aucune information personnelle).
 
 <table>
   <tr>
@@ -78,7 +78,7 @@ Captures réelles de l'interface ProVia 1.8.0 en fonctionnement (données de dé
 
 ### Sur un téléphone Android
 
-1. Téléchargez [`ProVia-1.8.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) depuis la page de version.
+1. Téléchargez [`ProVia-1.9.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) depuis la page de version.
 2. Ouvrez l'APK sur le téléphone. Si Android le demande, autorisez l'application utilisée (Fichiers, navigateur, messagerie…) à **installer des applications inconnues**.
 3. Installez puis ouvrez **ProVia**.
 4. Au premier lancement : choisissez **Je suis nouveau** (prénom, objectif quotidien) ou **J'ai déjà des données** (restauration depuis Telegram ou un fichier local).
@@ -98,10 +98,10 @@ node android/build.mjs --install
 
 ## Télécharger l'APK
 
-- **Fichier :** [`ProVia-1.8.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.8.0/ProVia-1.8.0.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.8.0)
-- **Taille :** 912 360 octets (≈ 0,87 Mo)
-- **SHA-256 :** `B994872917BD797D1BB675EBA0302258019B44FEA88A053B52E9F8476E1EEEBF`
-- **Version :** `1.8.0` · **versionCode :** `11` · **Package :** `com.provia.app`
+- **Fichier :** [`ProVia-1.9.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.9.0)
+- **Taille :** 916 456 octets (≈ 0,87 Mo)
+- **SHA-256 :** `7AA71056E8CBC5F25BF26D538A6E53FAF92451C962F6E6DEE8CE4A2178A9E29F`
+- **Version :** `1.9.0` · **versionCode :** `12` · **Package :** `com.provia.app`
 - **Empreinte SHA-256 du certificat :** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature :** APK Signature Scheme v2 + v3, vérifiée avec `apksigner`
 
@@ -140,7 +140,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` déverrouille le keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` déverrouille la clé privée (`-keypass` / `--key-pass`).
-- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.8.0.apk` (ignorés par Git).
+- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.9.0.apk` (ignorés par Git).
 - Le script copie `www/` dans les assets Android, compile les ressources et le Java, convertit en DEX, aligne, signe et vérifie l'APK.
 
 > **Clé de signature :** le keystore officiel `android/keystore/provia-release.jks` est **privé et non inclus** dans ce dépôt. S'il est absent, le script génère une nouvelle clé locale dans le dossier ignoré `android/keystore/`. Un APK signé avec une autre clé ne peut pas être installé comme mise à jour par-dessus l'application officielle — conservez votre keystore et sauvegardez-le en privé.
@@ -161,7 +161,7 @@ Ouvrez directement `www/index.html` dans un navigateur moderne pour tester l'int
 
 ### Changer de version
 
-Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/index.html` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.8.0** (`versionCode` 11).
+Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/index.html` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.9.0** (`versionCode` 12).
 
 ---
 
