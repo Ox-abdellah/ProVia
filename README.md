@@ -99,8 +99,8 @@ node android/build.mjs --install
 ## Download APK
 
 - **File:** [`ProVia-1.10.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.0)
-- **Size:** 916,456 bytes (≈ 0.87 MB)
-- **SHA-256:** `7AA71056E8CBC5F25BF26D538A6E53FAF92451C962F6E6DEE8CE4A2178A9E29F`
+- **Size:** 934,602 bytes (≈ 0.89 MB)
+- **SHA-256:** `65D54BA6CF98EF75C209B2A433132AF5247C385A1A9DDDB57B9B7E4524C7A032`
 - **Version:** `1.10.0` · **versionCode:** `13` · **Package:** `com.provia.app`
 - **Signing certificate SHA-256:** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature:** APK Signature Scheme v2 + v3, verified with `apksigner`
