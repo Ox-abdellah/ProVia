@@ -1,0 +1,16 @@
+:root[data-palette="sauge"][data-theme="dark"]{--bg:#121A15;--card:#1C2820;--ink:#E8F1E4;--mute:#9BB1A0;--acc:#86C29B;--acc2:#B1DABD;--line:#2E4034;--ok:#8DCBA1;--ok2:#B9E2C5;color-scheme:dark}
+:root[data-palette="sable"][data-theme="dark"]{--bg:#1B1711;--card:#282119;--ink:#F2E9DB;--mute:#B7A791;--acc:#D8A46A;--acc2:#ECC898;--line:#3D3328;--ok:#A3C18F;--ok2:#C6DEB6;color-scheme:dark}
+:root[data-palette="lavande"][data-theme="dark"]{--bg:#17131E;--card:#231D2C;--ink:#EEE7F4;--mute:#B1A4BC;--acc:#B497DC;--acc2:#D3BDEE;--line:#372E43;--ok:#93BE9E;--ok2:#BBDDC4;color-scheme:dark}
+:root[data-palette="ardoise"][data-theme="dark"]{--bg:#121920;--card:#1C2832;--ink:#E7EFF5;--mute:#99ADBD;--acc:#7FA8C7;--acc2:#A8C8DE;--line:#2C3D4B;--ok:#78BCB5;--ok2:#A8D8D3;color-scheme:dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"])[data-palette="foret"]{--bg:#141C17;--card:#1E2A22;--ink:#E8F0E4;--mute:#99AD9B;--acc:#78B88C;--acc2:#A7D3AF;--line:#2E4034;--ok:#86C69A;--ok2:#B2DDBD;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="ocean"]{--bg:#121B24;--card:#1B2936;--ink:#E6F0F8;--mute:#94A9BC;--acc:#6AA9DD;--acc2:#9BC8EC;--line:#2B3F52;--ok:#6DC4BE;--ok2:#A1DEDA;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="prune"]{--bg:#1B1520;--card:#271F2E;--ink:#F0E7F5;--mute:#AC9BB8;--acc:#B08BD9;--acc2:#D1B6ED;--line:#3B3045;--ok:#91C09A;--ok2:#BADBBF;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="sauge"]{--bg:#121A15;--card:#1C2820;--ink:#E8F1E4;--mute:#9BB1A0;--acc:#86C29B;--acc2:#B1DABD;--line:#2E4034;--ok:#8DCBA1;--ok2:#B9E2C5;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="sable"]{--bg:#1B1711;--card:#282119;--ink:#F2E9DB;--mute:#B7A791;--acc:#D8A46A;--acc2:#ECC898;--line:#3D3328;--ok:#A3C18F;--ok2:#C6DEB6;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="lavande"]{--bg:#17131E;--card:#231D2C;--ink:#EEE7F4;--mute:#B1A4BC;--acc:#B497DC;--acc2:#D3BDEE;--line:#372E43;--ok:#93BE9E;--ok2:#BBDDC4;color-scheme:dark}
+ :root:not([data-theme="light"])[data-palette="ardoise"]{--bg:#121920;--card:#1C2832;--ink:#E7EFF5;--mute:#99ADBD;--acc:#7FA8C7;--acc2:#A8C8DE;--line:#2C3D4B;--ok:#78BCB5;--ok2:#A8D8D3;color-scheme:dark}
+}
+/* ---------- Theme switch: gentle cross-fade via View Transitions, CSS fallback ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:var(--ease-out);mix-blend-mode:normal}
+html.theme-fading body,html.theme-fading body *{transition:background-color .28s ease-out,color .28s ease-out,border-color .28s ease-out,box-shadow .28s ease-out!important}

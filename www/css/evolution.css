@@ -1,0 +1,56 @@
+/* ---------- Mon évolution ---------- */
+#evoModal{z-index:26}
+.evo-sheet{text-align:left}
+.evo-goal{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:10px 12px;margin:12px 0 10px}
+.evo-goal .eg-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--acc-soft);color:var(--acc);flex:none}
+.evo-goal .txt{flex:1;min-width:0}
+.evo-goal .txt b{display:block;font-family:var(--fb);font-size:12.5px;font-weight:600;line-height:1.3}
+.evo-goal .txt span{display:block;color:var(--mute-strong);font-size:var(--fs-xs);line-height:1.4;margin-top:1px}
+.evo-goal .eg-val{font-family:var(--fh);font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.evo-goal button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);min-height:36px;padding:7px 12px;font-size:var(--fs-xs);font-weight:500;white-space:nowrap;cursor:pointer;transition:border-color var(--dur-fast) ease-out,transform var(--dur-press) var(--ease-out)}
+.evo-goal button:active{transform:scale(.96)}
+.evo-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card) 70%);border:1px solid var(--acc-line);border-radius:var(--r-md);padding:14px;margin:0 0 10px;display:flex;align-items:center;gap:14px;transition:background-color var(--dur-base) ease-out,border-color var(--dur-base) ease-out}
+.evo-hero[data-tone="good"]{background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 12%,var(--card)),var(--card) 70%);border-color:var(--ok-line)}
+.evo-score{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none;transition:background var(--dur-base) ease-out}
+.evo-hero[data-tone="good"] .evo-score{background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.evo-score i{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-family:var(--fh);font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.evo-hero .txt{flex:1;min-width:0}
+.evo-kicker{display:block;font-family:var(--fb);font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute-strong);line-height:1.35;margin-bottom:2px}
+.evo-rating{display:inline-block;font-family:var(--fh);font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.evo-hero[data-tone="good"] .evo-rating{color:var(--ok)}
+.evo-hero[data-tone="bad"] .evo-rating{color:var(--acc)}
+.evo-hero .txt p{margin:4px 0 0;color:var(--mute-strong);font-size:var(--fs-xs);line-height:1.5}
+.evo-compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.evo-compare div{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}
+.evo-compare div.ev-today{border-color:var(--acc-line);background:var(--acc-tint)}
+.evo-compare div.ev-today.good{border-color:var(--ok-line);background:var(--ok-soft)}
+.evo-compare span{display:block;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute-strong);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evo-compare b{display:block;font-family:var(--fh);font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.evo-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.evo-stats div{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:12px}
+.evo-stats strong{display:block;font-family:var(--fh);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.evo-stats span{display:block;font-size:var(--fs-xs);color:var(--mute-strong);margin-top:3px;line-height:1.4}
+.evo-chart-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:14px 12px 12px}
+.evo-chart-card>b{display:flex;align-items:center;gap:7px;font-family:var(--fb);font-size:13.5px;font-weight:600;margin:0 2px 6px;color:var(--ink)}
+.evo-chart-card>b svg{color:var(--acc)}
+.evo-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
+.evo-chart-head>b{display:flex;align-items:center;gap:7px;font-family:var(--fb);font-size:13.5px;font-weight:600;margin:0;color:var(--ink)}
+.evo-chart-head>b svg{color:var(--acc);flex:none}
+.evo-range{display:inline-flex;gap:3px;background:var(--bg);border:1px solid var(--line-soft);border-radius:var(--r-pill);padding:3px}
+.evo-range button{min-height:34px;border:0;background:transparent;color:var(--mute-strong);border-radius:var(--r-pill);padding:7px 10px;font-size:10.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color var(--dur-fast) ease-out,color var(--dur-fast) ease-out;white-space:nowrap}
+.evo-range button.on{background:var(--acc);color:#fff}
+.evo-chart svg{width:100%;height:auto;display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.evo-point-info{min-height:18px;text-align:center;font-size:var(--fs-xs);font-weight:500;color:var(--mute-strong);margin-top:4px;line-height:1.4}
+@keyframes evoDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes evoFade{from{opacity:0}to{opacity:1}}
+@keyframes evoPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+ .evo-svg.animate .evo-line{stroke-dasharray:1;stroke-dashoffset:1;animation:evoDraw .48s var(--ease-out) forwards}
+ .evo-svg.animate .evo-area{opacity:0;animation:evoFade .28s ease-out .08s forwards}
+ .evo-svg.animate .evo-point,.evo-svg.animate .evo-last{transform-box:fill-box;transform-origin:center;animation:evoPop .22s var(--ease-out) .3s both}
+ .evo-svg.animate .evo-tip{animation:evoFade .16s ease-out both}
+}
+.evo-legend{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin-top:8px;font-size:var(--fs-xs);color:var(--mute-strong)}
+.evo-legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--acc);vertical-align:middle;margin-right:4px}
+.evo-legend i.dash{border-top:1.5px dashed var(--ok)}
+.evo-note{font-size:var(--fs-xs);color:var(--mute-strong);line-height:1.6;margin:12px 2px 0;text-align:center}

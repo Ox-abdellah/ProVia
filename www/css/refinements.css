@@ -1,0 +1,57 @@
+/* ---------- Backup details / misc seams ---------- */
+.bak-msg{min-height:15px;color:var(--mute-strong);font-size:var(--fs-xs);line-height:1.5;margin-top:7px}
+.bak-msg.err{color:var(--danger)}
+.bak-toggle{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft)}
+.bak-toggle .txt{flex:1;min-width:0}
+.bak-toggle .txt b{display:block;font-family:var(--fb);font-size:13px;font-weight:600;line-height:1.35}
+.bak-toggle .txt span{display:block;font-size:var(--fs-xs);color:var(--mute-strong);line-height:1.45;margin-top:2px}
+.bak-toggle .sw:disabled{opacity:.45}
+.sched-opts{margin-top:8px;transition:opacity var(--dur-fast) ease-out}
+.sched-opts.off{opacity:.5}
+.bak-status b{color:var(--ink);font-family:var(--fb);font-weight:600}
+.danger-card{border-color:color-mix(in srgb,var(--danger) 24%,var(--line-soft))}
+.danger-card h3>svg{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,var(--card))}
+
+/* ---------- Small screens ---------- */
+@media (max-width:360px){
+  body{padding:14px 12px 24px}
+  .card.timer{padding:22px 12px 22px}
+  .stats strong{font-size:21px}
+  .stats div{padding:2px 3px}
+  .stats span{font-size:10px}
+  .mstats{padding:14px 10px 12px}
+  .note{font-size:10.5px}
+  .sec{display:inline-flex}
+  .sheet{padding-left:14px;padding-right:14px}
+  .bak-sheet .sheet,.eval-sheet{}
+  .evo-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .summary-metrics strong{font-size:12px}
+  .bo-meta{grid-template-columns:1fr}
+  .evo-goal{flex-wrap:wrap}
+  .evo-goal button{margin-left:auto}
+}
+@media (max-width:330px){
+  .stats span{white-space:normal}
+  .val,.day,.axis{font-size:9px}
+  .axis{width:26px}
+  .plot{padding:0 3px}
+  .col.now .day{background:transparent;color:var(--acc);padding:5px 1px;height:24px;margin-top:0}
+}
+
+/* ---------- Reduced motion: respect the user's system setting ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  html.theme-fading *{transition:none!important}
+  .skip-link{transition:none}
+  #onboard .welcome,#onboard .ob-panel{transform:none;opacity:1;transition:none}
+  .menu{transition:none}
+  .overlay,.sheet{transition:none}
+  #toast{transition:none}
+  #clock.run .cl,.run-on .dot{animation:none}
+  .badge.pulse{animation:none}
+  .plot i,.arc,.evo-score,.summary-prog i{transition:none}
+  .nitem.del{transform:none!important;opacity:0}
+}

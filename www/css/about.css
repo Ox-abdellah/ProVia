@@ -1,0 +1,21 @@
+/* ---------- À propos ---------- */
+#aboutModal{z-index:28}
+.about-sheet{text-align:center}
+.about-logo{width:72px;height:72px;border-radius:20px;margin:2px auto 12px;display:block;box-shadow:var(--shadow-2)}
+.about-sheet h2{font-family:var(--fh);font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.about-ver{display:inline-block;font-size:var(--fs-xs);color:var(--mute-strong);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 11px;margin-bottom:12px}
+.about-sheet p{color:var(--mute-strong);font-size:13px;line-height:1.6;margin:0 0 14px}
+.about-dev{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px;font-family:var(--fh);font-size:16px;font-weight:600;color:var(--ink)}
+.about-dev small{display:block;font-family:var(--fb);font-weight:400;color:var(--mute-strong);font-size:var(--fs-xs);margin-top:4px}
+.about-github{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:var(--fs-sm);font-weight:600;text-decoration:none;margin-top:10px;cursor:pointer;transition:border-color var(--dur-fast) ease-out,background-color var(--dur-fast) ease-out,transform var(--dur-press) var(--ease-out)}
+.about-github:active{transform:scale(.98)}
+.about-github svg{color:var(--acc);flex:none}
+#nameModal{z-index:29}
+#modal{z-index:31}
+#guideModal{z-index:32}
+#resetModal{z-index:33}
+@media (hover:hover) and (pointer:fine){
+  .evo-goal button:hover,.evo-range button:not(.on):hover{border-color:var(--acc);color:var(--ink)}
+  .evo-range button:not(.on):hover{background:var(--card)}
+  .about-github:hover{border-color:var(--acc);background:var(--card)}
+}
