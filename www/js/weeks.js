@@ -9,26 +9,57 @@ const viewport=$("monthViewport");
 const track=document.createElement("div");track.id="monthTrack";viewport.appendChild(track);
 let activePane=null,trans=null,drag=null,cancelAnim=null;
 const panes=new Map();
-const EASE="cubic-bezier(.23,1,.32,1)",TRANS_MS=300;
+const EASE="cubic-bezier(.22,1,.36,1)",TRANS_MS=520;
 const mkey=(y,m)=>y+"-"+m;
 const paneW=()=>viewport.clientWidth||1;
 function scale(){let M=Math.ceil(S.goal);const step=M<=8?1:Math.ceil(M/6);M=step*Math.ceil(M/step);return{M,step,n:M/step}}
-function setTabs(p,i){[...p.tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i))}
+function positionTabInd(p){
+  const b=p.tabBtns&&p.tabBtns[p.cw],ind=p.tabInd;
+  if(!b||!ind||!b.offsetWidth)return;
+  ind.style.width=b.offsetWidth+"px";
+  ind.style.setProperty("--tx",b.offsetLeft+"px");
+}
+function setTabs(p,i){
+  if(p.tabBtns)p.tabBtns.forEach((b,j)=>b.classList.toggle("on",j===i));
+  positionTabInd(p);
+}
+/* Effet de carte à l'index fractionnaire du défilement horizontal : la carte sortante
+   glisse, rétrécit et s'efface légèrement ; l'entrante prend sa place. Transform + opacity uniquement. */
+function updateWeekCards(p){
+  if(!p||!p.el.isConnected)return;
+  const w=p.weeksEl,cards=p.weekCards;
+  if(!w||!cards||!cards.length||!w.clientWidth)return;
+  const reduce=prefersReduced();
+  const frac=Math.max(0,Math.min(cards.length-1,w.scrollLeft/(w.clientWidth+12)));
+  for(let j=0;j<cards.length;j++){
+    const c=cards[j],d=j-frac,ad=Math.abs(d);
+    if(reduce||ad<0.0015||ad>=0.999){
+      if(c._wkAnim){c._wkAnim=false;c.style.transform="";c.style.opacity=""}
+      continue;
+    }
+    const t=Math.min(1,ad);
+    const s=1-t*.055,o=1-t*.35,tx=Math.max(-1,Math.min(1,d))*18;
+    if(!c._wkAnim)c._wkAnim=true;
+    c.style.transform="translate3d("+tx.toFixed(2)+"px,0,0) scale("+s.toFixed(4)+")";
+    c.style.opacity=o.toFixed(3);
+  }
+}
 function showWeek(p,i){
   if(p.cw===i&&p.suppressScrollUntil&&Date.now()<p.suppressScrollUntil)return;
-  p.cw=i;setTabs(p,i);p.suppressScrollUntil=Date.now()+650;
+  p.cw=i;setTabs(p,i);p.suppressScrollUntil=Date.now()+950;
   animWeek(p,i);
   const x=i*(p.weeksEl.clientWidth+12);
-  try{p.weeksEl.scrollTo({left:x,behavior:"smooth"})}catch(e){p.weeksEl.scrollLeft=x}
+  try{p.weeksEl.scrollTo({left:x,behavior:prefersReduced()?"auto":"smooth"})}catch(e){p.weeksEl.scrollLeft=x}
+  requestAnimationFrame(()=>updateWeekCards(p));
 }
 function animWeek(p,i){
   const cols=p.dayBars.slice(i*7,i*7+7);
-  cols.forEach((c,j)=>{const e=c.querySelector("i");e.style.transitionDelay=(j*35)+"ms";c.classList.add("rst")});
+  cols.forEach((c,j)=>{const e=c.querySelector("i");e.style.transitionDelay=(j*90)+"ms";c.classList.add("rst")});
   void p.weeksEl.offsetWidth; // un seul reflow avant de lancer les transitions transform (GPU)
   requestAnimationFrame(()=>{
     cols.forEach(c=>c.classList.remove("rst"));
     updatePane(p);
-    setTimeout(()=>cols.forEach(c=>{const e=c.querySelector("i");e.style.transitionDelay="0ms"}),700);
+    setTimeout(()=>cols.forEach(c=>{const e=c.querySelector("i");e.style.transitionDelay="0ms"}),1700);
   });
 }
 function buildPaneDOM(y,m){
@@ -40,7 +71,6 @@ function buildPaneDOM(y,m){
         <div><strong class="s2">-</strong><span>Jours restants</span></div>
         <div><strong class="s3">-</strong><span>Moyenne / jour</span></div>
       </div>
-      <div class="need"></div>
     </div>
     <div class="nav">
       <button class="mprev" type="button" aria-label="Mois précédent">${svg("left",20)}</button>
@@ -52,8 +82,8 @@ function buildPaneDOM(y,m){
     <div class="weeks"></div>
     <div class="bilan"></div>
     <div class="foot">Tout est enregistré sur cet appareil. Le chrono continue même app fermée et se coupe automatiquement à minuit.<br>Glisse horizontalement pour changer de mois.</div>`;
-  const p={el,y,m,cw:0,weeks:[],dayBars:[],wkBars:[],notes:[],SC:null,MAXMS:1,animT:0,suppressScrollUntil:0,
-    s1:el.querySelector(".s1"),s2:el.querySelector(".s2"),s3:el.querySelector(".s3"),need:el.querySelector(".need"),
+  const p={el,y,m,cw:0,weeks:[],dayBars:[],wkBars:[],notes:[],weekCards:[],tabBtns:[],tabInd:null,SC:null,MAXMS:1,animT:0,suppressScrollUntil:0,
+    s1:el.querySelector(".s1"),s2:el.querySelector(".s2"),s3:el.querySelector(".s3"),
     mname:el.querySelector(".mname"),today:el.querySelector(".today"),tabs:el.querySelector(".tabs"),
     weeksEl:el.querySelector(".weeks"),bilan:el.querySelector(".bilan")};
   el.querySelector(".mprev").onclick=()=>navigate(-1);
@@ -61,6 +91,7 @@ function buildPaneDOM(y,m){
   p.today.onclick=goToday;
   p.weeksEl.addEventListener("scroll",()=>{
     const w=p.weeksEl;if(!w.clientWidth||!p.el.isConnected)return;
+    updateWeekCards(p);
     if(p.suppressScrollUntil&&Date.now()<p.suppressScrollUntil)return;
     const i=Math.round(w.scrollLeft/(w.clientWidth+12));
     if(i!==p.cw&&i>=0&&i<p.weeks.length){p.cw=i;setTabs(p,i);animWeek(p,i)}
@@ -87,7 +118,9 @@ function buildPane(p){
   const axis=Array.from({length:SC.n},(_,k)=>`<span>${SC.step*(k+1)} h</span>`).join("");
   const gl=`<u class="gl" style="bottom:${Math.min(100,GOAL/p.MAXMS*100)}%"></u>`;
   const col=lbl=>`<div class="col"><div class="val"></div><div class="plot">${gl}<i></i></div><div class="day">${lbl}</div></div>`;
-  p.weeksEl.innerHTML=weeks.map((wk,i)=>`<div class="card week-card"><b>Semaine ${i+1}</b> <span class="wk-sub">${wk.filter(Boolean)[0]}–${wk.filter(Boolean).slice(-1)[0]} ${MONTHS[m].slice(0,4).toLowerCase()}.</span><div class="grid" style="--n:${SC.n}"><div class="axis">${axis}</div>${wk.map((d,j)=>col(DAYS[j]+(d?" "+d:""))).join("")}</div><div class="note"></div></div>`).join("");
+  // L'enveloppe .week-slot porte le snap (géométrie stable) ; seule la carte intérieure est transformée/atténuée.
+  p.weeksEl.innerHTML=weeks.map((wk,i)=>`<div class="week-slot"><div class="card week-card"><b>Semaine ${i+1}</b> <span class="wk-sub">${wk.filter(Boolean)[0]}–${wk.filter(Boolean).slice(-1)[0]} ${MONTHS[m].slice(0,4).toLowerCase()}.</span><div class="grid" style="--n:${SC.n}"><div class="axis">${axis}</div>${wk.map((d,j)=>col(DAYS[j]+(d?" "+d:""))).join("")}</div><div class="note"></div></div></div>`).join("");
+  p.weekCards=[...p.weeksEl.querySelectorAll(".week-card")];
   p.bilan.innerHTML=`<div class="card"><b>Bilan du mois</b><div class="grid" style="--n:${SC.n}"><div class="axis">${axis}</div>${weeks.map((_,i)=>col("S"+(i+1))).join("")}${col("<b class='mx'>Mois</b>")}</div></div>`;
   p.dayBars=[...p.weeksEl.querySelectorAll(".col")];
   p.wkBars=[...p.bilan.querySelectorAll(".col")];
@@ -97,15 +130,17 @@ function buildPane(p){
   p.wkBars.forEach((c,i)=>{c.querySelector("i").dataset.d=i*30});
   const n0=new Date();
   p.cw=(n0.getFullYear()===y&&n0.getMonth()===m)?Math.max(0,weeks.findIndex(wk=>wk.includes(n0.getDate()))):0;
-  p.tabs.innerHTML=weeks.map((_,i)=>`<button type="button">S${i+1}</button>`).join("");
-  [...p.tabs.children].forEach((b,i)=>b.onclick=()=>showWeek(p,i));
+  p.tabs.innerHTML=weeks.map((_,i)=>`<button type="button">S${i+1}</button>`).join("")+'<span class="wk-ind" aria-hidden="true"></span>';
+  p.tabBtns=[...p.tabs.querySelectorAll("button")];
+  p.tabInd=p.tabs.querySelector(".wk-ind");
+  p.tabBtns.forEach((b,i)=>b.onclick=()=>showWeek(p,i));
   setTabs(p,p.cw);
 }
 function setBar(col,ms,cls,txt,p){
   if(!col._i){col._i=col.querySelector("i");col._v=col.querySelector(".val")}
   const i=col._i,v=col._v;
   const h=Math.round(Math.min(100,ms/p.MAXMS*100)*100)/100;
-  if(i._h!==h){i._h=h;i.style.height=h+"%"}
+  if(i._h!==h){i._h=h;i.style.setProperty("--h",(h/100).toFixed(4))}
   if(i._c!==cls){i._c=cls;i.className=cls}
   if(v._t!==txt){v._t=txt;v.textContent=txt}
 }
@@ -146,14 +181,6 @@ function updatePane(p){
   p.s1.textContent=tdy?tdy+" / "+last:"-";
   p.s2.textContent=(cur||tdy===0)?rem:0;
   p.s3.textContent=tdy?hh(mavg,1):"-";
-  if(cur&&rem>0){
-    const need=(GOALv*last-total)/rem;
-    const nh=need<=0?svg("check",16)+"Objectif du mois assuré":`<span>Pour finir le mois à ${fh(S.goal)} de moyenne : <b>${hh(need,1)} / jour</b> sur les ${rem} jours restants</span>`;
-    if(p.need._h!==nh){p.need._h=nh;p.need.innerHTML=nh}
-  }else{
-    const nt=cur?"Dernier jour du mois":(past?"Mois terminé":"");
-    if(p.need._h!==nt){p.need._h=nt;p.need.textContent=nt}
-  }
   const td=cur?"none":"inline-block";
   if(p.today.style.display!==td)p.today.style.display=td;
   // ajuste la hauteur du viewport une fois la mise en page stabilisée (jamais pendant une transition)
@@ -167,6 +194,8 @@ function syncWeekScroll(p){
   const w=p.weeksEl;if(!w.clientWidth)return;
   const x=p.cw*(w.clientWidth+12);
   if(Math.abs(w.scrollLeft-x)>1)w.scrollLeft=x;
+  positionTabInd(p);
+  updateWeekCards(p);
 }
 /* Anime les barres du panneau uniquement via transform scaleY (GPU), avec le même décalage visuel. */
 function animateBars(p){
@@ -179,7 +208,7 @@ function animateBars(p){
     if(!p.el.isConnected)return;
     all.forEach(c=>c.classList.remove("rst"));
     updatePane(p);
-    p.animT=setTimeout(()=>{all.forEach(c=>{const i=c._i||(c._i=c.querySelector("i"));i.style.transitionDelay="0ms"})},850);
+    p.animT=setTimeout(()=>{all.forEach(c=>{const i=c._i||(c._i=c.querySelector("i"));i.style.transitionDelay="0ms"})},2300);
   });
 }
 function updateAll(){
@@ -263,7 +292,7 @@ function startTrans(a,inc,dir,duration){
     finishTrans();
   };
   track.addEventListener("transitionend",t.onEnd);
-  t.timer=setTimeout(()=>{if(trans===t)finishTrans()},duration+120);
+  t.timer=setTimeout(()=>{if(trans===t)finishTrans()},duration+140);
   trans=t;
   requestAnimationFrame(()=>{if(trans===t)track.style.transform=`translate3d(${to}px,0,0)`});
 }
@@ -332,7 +361,7 @@ function cancelDrag(immediate){
   const W=paneW();
   const c={};
   cancelAnim=c;
-  track.style.transition=`transform .24s ${EASE}`;
+  track.style.transition=`transform .32s ${EASE}`;
   void track.offsetWidth;
   requestAnimationFrame(()=>{if(cancelAnim===c&&!drag&&!trans)track.style.transform=`translate3d(${-W}px,0,0)`});
   c.timer=setTimeout(()=>{
@@ -341,7 +370,7 @@ function cancelDrag(immediate){
     track.style.transition="none";
     centerTrack();
     setViewportHeight();
-  },260);
+  },340);
 }
 function completeDrag(){
   const d=drag;if(!d)return;drag=null;
@@ -352,7 +381,7 @@ function completeDrag(){
     track.style.transition="none";activePane=inc;ensureSlots(inc);centerTrack();syncWeekScroll(inc);setViewportHeight();updatePane(inc);return;
   }
   animateBars(inc);
-  startTrans(a,inc,dir,TRANS_MS);
+  startTrans(a,inc,dir,360);
 }
 function dragRelease(){
   if(!drag)return;
@@ -413,6 +442,7 @@ window.addEventListener("mouseup",()=>{if(drag&&drag.mouse)dragRelease()});
 window.addEventListener("resize",()=>{
   if(drag||trans)return;
   stopCancelAnim();centerTrack();setViewportHeight();
+  for(const p of panes.values()){if(p.el.isConnected){syncWeekScroll(p)}}
   if(activePane)updatePane(activePane);
 });
 document.addEventListener("keydown",e=>{

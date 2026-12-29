@@ -24,7 +24,7 @@ public class NativeBridge {
     public String getInfo() {
         JSONObject o = new JSONObject();
         try {
-            o.put("version", "1.9.0");
+            o.put("version", "1.10.0");
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("firstName", NotificationHelper.firstName(activity));
             o.put("notificationsEnabled", NotificationHelper.canNotify(activity));

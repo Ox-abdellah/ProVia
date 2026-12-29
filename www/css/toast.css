@@ -1,12 +1,12 @@
 /* ---------- Toast banner ---------- */
-#toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-130%);width:min(92vw,420px);z-index:70;pointer-events:none;opacity:0;transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-fast) ease-out;touch-action:none}
+#toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-130%);width:min(92vw,420px);z-index:70;pointer-events:none;opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease;touch-action:none}
 #toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #toast .tc{position:relative;overflow:hidden;display:flex;gap:11px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 12px 15px 13px;box-shadow:var(--shadow-2);cursor:pointer}
 #toast .ti{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--acc-soft);color:var(--acc);flex:none}
 #toast .tx{flex:1;min-width:0}
 #toast b{display:block;font-family:var(--fh);font-size:15px;font-weight:600;line-height:1.25}
 #toast small{display:block;opacity:.86;font-size:var(--fs-xs);line-height:1.45;margin-top:2px;color:var(--ink-soft)}
-#toast .tact{flex:none;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:600;padding:8px 11px;cursor:pointer;white-space:nowrap;transition:transform var(--dur-press) var(--ease-out)}
+#toast .tact{flex:none;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:600;padding:8px 11px;cursor:pointer;white-space:nowrap;transition:transform .15s ease}
 #toast .tact:active{transform:scale(.95)}
 #toast .tp{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;animation:toastBar linear forwards;border-radius:0 3px 3px 0}
 @keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}

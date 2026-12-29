@@ -21,8 +21,8 @@ const ZIPALIGN = path.join(BUILD_TOOLS, "zipalign.exe");
 const D8_JAR = path.join(BUILD_TOOLS, "lib", "d8.jar");
 const APKSIGNER = path.join(BUILD_TOOLS, "lib", "apksigner.jar");
 
-const VERSION_NAME = "1.9.0";
-const VERSION_CODE = "12";
+const VERSION_NAME = "1.10.0";
+const VERSION_CODE = "13";
 const MIN_SDK = "26";
 const TARGET_SDK = "34";
 const KS_DIR = path.join(__dirname, "keystore");

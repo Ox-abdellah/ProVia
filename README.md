@@ -4,7 +4,7 @@
 
 > An Android productivity app for students and self-learners: a circular study timer, a daily target, honest progress feedback, smart notifications, and backups you control.
 
-[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) · [Release v1.9.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.9.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) · [Release v1.10.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
@@ -14,7 +14,7 @@
 
 The app is built as a **local web interface** (`www/index.html`) wrapped in a **native Android Java shell**. Study data stays on the device. The only external requests are optional backup and restore operations to a Telegram bot or a local folder chosen by the user.
 
-- **Current version:** `1.9.0` (`versionCode` 12)
+- **Current version:** `1.10.0` (`versionCode` 13)
 - **Package:** `com.provia.app`
 - **Interface languages:** French and Moroccan Darija
 - **Platform:** Android 8.0+ (API 26+)
@@ -35,19 +35,19 @@ The app is built as a **local web interface** (`www/index.html`) wrapped in a **
 - **Guided first launch** — a choice between starting fresh or restoring existing data, followed by an illustrated welcome guide in Darija; the guide and profile name can be changed later from the menu.
 - **Data control** — local storage only, no account, no ads, no analytics; a protected factory reset clears local data, stops the timer and cancels alarms (files already sent to Telegram or saved in the chosen folder are not deleted).
 
-### What's new in 1.9.0
+### What's new in 1.10.0
 
-- **Focus Desk redesign** — a calmer, more editorial interface built around one clear element: the study timer remains the obvious hero of Home. Typography, spacing, radii, buttons and cards are unified across every screen, without removing any feature or touching local data.
-- **Cleaner visual language** — one consistent inline Lucide icon family, refined typography (Outfit for headings and numbers, Poppins for body text), calmer data visualisation, and reorganized backup, notification and first-launch layouts.
-- **Quiet, purposeful motion** — short ease-out transitions (mostly under 300 ms), no decorative loops, GPU-friendly chart and progress animations, and full support for `prefers-reduced-motion`.
-- **More accessible and touch-friendly** — larger touch targets, visible keyboard focus states, better labels and live regions, balanced headings and reduced-motion handling throughout.
-- **All features preserved** — eight palettes + Auto, light/dark themes, Focus mode, Mon évolution ranges and details, smart notifications and backups remain unchanged, with compatibility for existing `localStorage` data and release signing.
+- **Liquid Glass week selector and switches** — the S1–S5 selector becomes a glass track with a liquid indicator that slides and stretches on press; every switch (menu, backup, notifications) shares the same animated glass thumb, with a no-blur fallback.
+- **Smoother weekly navigation** — week cards follow the finger while swiping (translation, slight scale and fade) without rebuilding the calendar or blocking native scrolling.
+- **Restored palettes and cleaner shadows** — all eight palettes + Auto are exact in light, dark and system modes; coloured glows around buttons and tabs are gone.
+- **Fixed menu button** — the ⋮ button stays alone at the top-right while scrolling and respects the safe area; the menu opens from its position and remains under modals.
+- **Performance and motion** — original durations and easing curves restored, lighter clock and bar rendering, full-screen blur removed, theme cross-fade without repainting the whole DOM, and the redundant month-end sentence removed.
 
 ---
 
 ## Screenshots
 
-Real screenshots of the running ProVia 1.9.0 interface (sample data only, no personal information).
+Real screenshots of the running ProVia interface (sample data only, no personal information).
 
 <table>
   <tr>
@@ -78,7 +78,7 @@ Real screenshots of the running ProVia 1.9.0 interface (sample data only, no per
 
 ### On an Android phone
 
-1. Download [`ProVia-1.9.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) from the release page.
+1. Download [`ProVia-1.10.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) from the release page.
 2. Open the APK on the phone. If Android asks, allow the app you are using (Files, browser, messaging app…) to **install unknown apps**.
 3. Install and open **ProVia**.
 4. First launch: choose **I am new** (first name, daily target) or **I already have data** (restore from Telegram or a local file).
@@ -98,10 +98,10 @@ node android/build.mjs --install
 
 ## Download APK
 
-- **File:** [`ProVia-1.9.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.9.0/ProVia-1.9.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.9.0)
+- **File:** [`ProVia-1.10.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.0)
 - **Size:** 916,456 bytes (≈ 0.87 MB)
 - **SHA-256:** `7AA71056E8CBC5F25BF26D538A6E53FAF92451C962F6E6DEE8CE4A2178A9E29F`
-- **Version:** `1.9.0` · **versionCode:** `12` · **Package:** `com.provia.app`
+- **Version:** `1.10.0` · **versionCode:** `13` · **Package:** `com.provia.app`
 - **Signing certificate SHA-256:** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature:** APK Signature Scheme v2 + v3, verified with `apksigner`
 
@@ -140,7 +140,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` unlocks the keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` unlocks the private key (`-keypass` / `--key-pass`).
-- Outputs: `dist/ProVia.apk` and `dist/ProVia-1.9.0.apk` (both ignored by Git).
+- Outputs: `dist/ProVia.apk` and `dist/ProVia-1.10.0.apk` (both ignored by Git).
 - The script copies `www/` into the Android assets, compiles resources and Java, converts to DEX, aligns, signs and verifies the APK.
 
 > **Signing key:** the official release keystore `android/keystore/provia-release.jks` is **private and not included** in this repository. If it is absent, the script generates a new local key in the ignored `android/keystore/` folder. A build signed with a different key cannot be installed as an update over the official app — keep your keystore safe and backed up privately.
@@ -161,7 +161,7 @@ Open `www/index.html` directly in a modern browser to test the interface. Notifi
 
 ### Bumping the version
 
-Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/index.html`, and the native version reported by `NativeBridge.java`, then rebuild. Current version: **1.9.0** (`versionCode` 12).
+Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/js/state.js`, and the native version reported by `NativeBridge.java`, then rebuild. Current version: **1.10.0** (`versionCode` 13).
 
 ---
 

@@ -26,9 +26,9 @@
 .pill.ok{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
 .pill.warn{background:var(--acc-soft);border-color:var(--acc-line);color:var(--acc)}
 .bak-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.bakbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 14px;font-size:var(--fs-sm);font-weight:500;line-height:1.2;cursor:pointer;transition:transform var(--dur-press) var(--ease-out),border-color var(--dur-fast) ease-out,background-color var(--dur-fast) ease-out,color var(--dur-fast) ease-out}
+.bakbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 14px;font-size:var(--fs-sm);font-weight:500;line-height:1.2;cursor:pointer;transition:transform .15s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
 .bakbtn.small{min-height:34px;padding:6px 11px;font-size:var(--fs-xs)}
-.bakbtn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;box-shadow:0 6px 14px -10px color-mix(in srgb,var(--acc) 80%,transparent)}
+.bakbtn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .bakbtn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
 .bakbtn:active{transform:scale(.97)}
 .bakbtn:disabled{opacity:.48;cursor:not-allowed}
@@ -38,7 +38,7 @@
 .bak-status .linkbtn{display:inline;padding:0 2px;font-size:inherit}
 .bak-field{text-align:left;margin:12px 0 0}
 .bak-field label{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--mute-strong);margin:0 0 5px 2px;line-height:1.35}
-.bak-field input,.bak-field select,.bak-field textarea,.nfield input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-family:var(--fb);font-size:14px;font-weight:500;padding:10px 11px;outline:0;transition:border-color var(--dur-fast) ease-out,box-shadow var(--dur-fast) ease-out}
+.bak-field input,.bak-field select,.bak-field textarea,.nfield input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-family:var(--fb);font-size:14px;font-weight:500;padding:10px 11px;outline:0;transition:border-color .2s ease,box-shadow .2s ease}
 .bak-field input:focus,.bak-field select:focus,.bak-field textarea:focus,.nfield input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
 .bak-field input.err,.bak-field select.err,.bak-field textarea.err{border-color:var(--danger)}
 .nfield{text-align:left;margin:16px 0 4px}
@@ -66,7 +66,7 @@
 .tg-detected .txt b{display:block;font-family:var(--fb);font-size:12.5px;font-weight:600;color:var(--ink)}
 .tg-detected .txt span{display:block;color:var(--mute-strong);margin-top:1px}
 .sched-mode{display:flex;gap:8px;margin-top:10px}
-.sched-mode button{flex:1;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:12px;padding:8px 6px;font-size:var(--fs-xs);font-weight:500;cursor:pointer;line-height:1.25;transition:border-color var(--dur-fast) ease-out,background-color var(--dur-fast) ease-out,color var(--dur-fast) ease-out}
+.sched-mode button{flex:1;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:12px;padding:8px 6px;font-size:var(--fs-xs);font-weight:500;cursor:pointer;line-height:1.25;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
 .sched-mode button.on{background:var(--acc-soft);border-color:var(--acc-line);color:var(--ink);font-weight:600}
 .sched-mode button:disabled{opacity:.45}
 .sched-time{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:var(--fs-xs);color:var(--mute-strong)}

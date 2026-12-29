@@ -66,6 +66,6 @@ document.addEventListener("visibilitychange",()=>{
   if(!S.entryDone)showEntryRequired();
   setTimeout(()=>maybeAutoBackup(),4200);
   setInterval(()=>tick(false),1000);
-  setTimeout(()=>{armed=true;renderClock()},100);
-  slots.forEach((_,i)=>setTimeout(()=>{ready[i]=true;renderClock()},120+i*35));
+  setTimeout(()=>{armed=true;renderClock()},400);
+  slots.forEach((_,i)=>setTimeout(()=>{ready[i]=true;renderClock()},550+i*110));
 })();

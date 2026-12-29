@@ -14,7 +14,7 @@ function setDigit(el,v){
   const n=document.createElement("span");n.textContent=v;el.dataset.v=v;el.appendChild(n);
   if(first)return;
   if(prefersReduced()){olds.forEach(x=>x.remove());return}
-  const o={duration:220,easing:"cubic-bezier(.23,1,.32,1)",fill:"both"};
+  const o={duration:560,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"};
   olds.forEach(x=>x.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(-80%)",opacity:0}],o).onfinish=()=>x.remove());
   n.animate([{transform:"translateY(80%)",opacity:0},{transform:"translateY(0)",opacity:1}],o);
 }
@@ -31,6 +31,14 @@ go.onclick=()=>{
   }
 };
 let armed=false,lastIc="",lastArcKey="";
+let lastTickOn=-1,lastTickT1=-1,lastTickT2=-1,lastRun=null,lastState="",lastGol="",lastGoCls="",lastArcPct=null;
+/* Ne touche que les 3 traits qui changent réellement (au lieu de parcourir les 60 chaque seconde). */
+function paintTicks(run,sec){
+  const on=run?sec:-1,t1=run?(sec+59)%60:-1,t2=run?(sec+58)%60:-1;
+  if(lastTickOn!==on){if(lastTickOn>=0)ticks[lastTickOn].classList.remove("on");if(on>=0)ticks[on].classList.add("on");lastTickOn=on}
+  if(lastTickT1!==t1){if(lastTickT1>=0)ticks[lastTickT1].classList.remove("t1");if(t1>=0)ticks[t1].classList.add("t1");lastTickT1=t1}
+  if(lastTickT2!==t2){if(lastTickT2>=0)ticks[lastTickT2].classList.remove("t2");if(t2>=0)ticks[t2].classList.add("t2");lastTickT2=t2}
+}
 function renderClock(){
   const now=Date.now(),t=dayTotal(key(now),now),s=Math.floor(t/1e3);
   const v=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].flatMap(n=>pad(n).split(""));
@@ -40,11 +48,16 @@ function renderClock(){
   // au lieu de relancer une transition de 1,8 s chaque seconde (source de saccades pendant les autres animations).
   const arcKey=(run?"r":"p")+"|"+Math.floor(t/6e4)+"|"+(t>=GOAL?"f":"");
   if(armed&&arcKey!==lastArcKey){lastArcKey=arcKey;arc.style.strokeDashoffset=CIRC*(1-p);arc.classList.toggle("full",t>=GOAL)}
-  ticks.forEach((l,i)=>{l.classList.toggle("on",run&&i===sec);l.classList.toggle("t1",run&&i===(sec+59)%60);l.classList.toggle("t2",run&&i===(sec+58)%60)});
-  $("clock").classList.toggle("run",run);
-  $("state").textContent=(run?"En cours":"En pause")+" · "+Math.round(p*100)+" %";
-  $("stw").classList.toggle("run-on",run);
-  $("gol").textContent=run?"Pause":(t>0?"Reprendre":"Démarrer");
+  paintTicks(run,sec);
+  if(lastRun!==run){
+    lastRun=run;
+    $("clock").classList.toggle("run",run);
+    $("stw").classList.toggle("run-on",run);
+  }
+  const st=(run?"En cours":"En pause")+" · "+Math.round(p*100)+" %";
+  if(st!==lastState){lastState=st;$("state").textContent=st}
+  const gl=run?"Pause":(t>0?"Reprendre":"Démarrer");
+  if(gl!==lastGol){lastGol=gl;$("gol").textContent=gl}
   const ic=run?"pause":"play";if(ic!==lastIc){lastIc=ic;$("goic").innerHTML=svg(ic,18)}
-  go.className="btn"+(run?" run":"");
+  const cls="btn"+(run?" run":"");if(cls!==lastGoCls){lastGoCls=cls;go.className=cls}
 }

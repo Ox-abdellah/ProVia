@@ -98,7 +98,7 @@ function applyPalette(p,opts){
   if(!reduce&&typeof document.startViewTransition==="function"){
     try{document.startViewTransition(commit);return}catch(e){}
   }
-  if(!reduce){root.classList.add("theme-fading");setTimeout(()=>root.classList.remove("theme-fading"),300)}
+  if(!reduce){root.classList.add("theme-fading");setTimeout(()=>root.classList.remove("theme-fading"),520)}
   commit();
 }
 /* Fondu fluide jour/nuit : capture d'écran View Transitions sur le compositeur (aucune rafale de repeintures),
@@ -121,12 +121,12 @@ function toggleTheme(){
       const finish=()=>{if(done)return;done=true;themeAnimating=false;clearTimeout(themeGuard);};
       themeAnimating=true;
       const vt=document.startViewTransition(()=>{commitTheme(dark,t)});
-      themeGuard=setTimeout(finish,650);
+      themeGuard=setTimeout(finish,950);
       if(vt&&vt.finished&&vt.finished.then)vt.finished.then(finish,finish);else finish();
       return;
     }catch(e){themeAnimating=false;}
   }
-  if(!reduce){root.classList.add("theme-fading");themeFadeTimer=setTimeout(()=>root.classList.remove("theme-fading"),300);}
+  if(!reduce){root.classList.add("theme-fading");themeFadeTimer=setTimeout(()=>root.classList.remove("theme-fading"),520);}
   commitTheme(dark,t);
 }
 document.querySelectorAll("[data-palette-btn]").forEach(b=>{

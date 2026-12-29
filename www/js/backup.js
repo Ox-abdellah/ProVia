@@ -615,13 +615,19 @@ function backupHelpFolderHtml(){
     <li>Pour restaurer, appuie sur <b>Restaurer depuis le dossier</b> (ou utilise « Importer un fichier » avec un fichier ProVia-sauvegarde-….json).</li>
   </ol>`;
 }
-function renderBackupSheet(){
+function renderBackupSheet(opts){
   const body=$("bakBody");if(!body)return;
+  const sheet=body.closest(".sheet"),keepScroll=sheet?sheet.scrollTop:0;
   normalizeBackupState();
   if(NATIVE)pullNativeBackupState();
   const tg=S.backup.telegram,fd=S.backup.folder,sc=S.backup.schedule,b=S.backup;
   const modes=backupModes(),any=modes.telegram||modes.folder;
   const busy=bakBusy();
+  const animCls=w=>{
+    if(!opts||opts.anim!==w)return "";
+    const on=w==="telegram"?!!tg.enabled:w==="folder"?!!fd.enabled:!!(sc.enabled&&any);
+    return on?" just-on":" just-off";
+  };
   const lastB=b.lastBackup?esc(formatDateTime(b.lastBackup)):"Jamais";
   const lastR=b.lastRestore?esc(formatDateTime(b.lastRestore)):"Jamais";
   const statsDays=Object.keys(S.data).filter(k=>(S.data[k]||0)>0).length;
@@ -675,7 +681,7 @@ function renderBackupSheet(){
       <div class="bak-msg${tg.lastError?" err":""}" id="tgMsg">${tg.lastError?esc(tg.lastError):"Le jeton reste enregistré uniquement sur cet appareil."}</div>
       <div class="bak-toggle">
         <div class="txt"><b>Activer le mode Telegram</b><span>${modes.telegram?"Ce mode compte pour la sauvegarde automatique.":"Renseigne le jeton puis active-le : la discussion sera détectée automatiquement."}</span></div>
-        <button class="sw" role="switch" aria-label="Activer Telegram" data-bakact="telegramToggle" aria-checked="${!!tg.enabled}" ${busy?"disabled":""}></button>
+        <button class="sw${animCls("telegram")}" role="switch" aria-label="Activer Telegram" data-bakact="telegramToggle" aria-checked="${!!tg.enabled}" ${busy?"disabled":""}></button>
       </div>
       <div class="bak-actions">
         <button class="bakbtn primary" type="button" data-bakact="telegramBackup" ${busy?"disabled":""}>${svg("send",15)} ${backupBusy.telegram?"Envoi…":"Sauvegarder maintenant"}</button>
@@ -701,7 +707,7 @@ function renderBackupSheet(){
       <div class="bak-msg${fd.lastError?" err":""}" id="fdMsg">${fd.lastError?esc(fd.lastError):"Android mémorise l'autorisation d'accès au dossier choisi."}</div>
       <div class="bak-toggle">
         <div class="txt"><b>Activer le dossier local</b><span>${modes.folder?"Ce mode compte pour la sauvegarde automatique.":(fd.uri?"Active-le pour les sauvegardes automatiques.":"Choisis d'abord un dossier.")}</span></div>
-        <button class="sw" role="switch" aria-label="Activer le dossier local" data-bakact="folderToggle" aria-checked="${!!(fd.enabled&&fd.uri)}" ${busy||!fd.uri?"disabled":""}></button>
+        <button class="sw${animCls("folder")}" role="switch" aria-label="Activer le dossier local" data-bakact="folderToggle" aria-checked="${!!(fd.enabled&&fd.uri)}" ${busy||!fd.uri?"disabled":""}></button>
       </div>
       <div class="bak-actions">
         ${fd.uri
@@ -727,7 +733,7 @@ function renderBackupSheet(){
       <p>Met à jour chaque jour les modes actifs, même lorsque l'application est fermée${NATIVE?"":" (si la page reste ouverte)"}.</p>
       <div class="bak-toggle">
         <div class="txt"><b>Sauvegarde quotidienne automatique</b><span>${any?(sc.enabled?"Mise à jour programmée "+schedDesc+".":"Choisis l'heure de la mise à jour quotidienne."):"Active d'abord Telegram ou un dossier local pour débloquer cette option."}</span></div>
-        <button class="sw" role="switch" aria-label="Sauvegarde quotidienne automatique" data-bakact="scheduleToggle" aria-checked="${!!(sc.enabled&&any)}" ${!any?"disabled":""}></button>
+        <button class="sw${animCls("schedule")}" role="switch" aria-label="Sauvegarde quotidienne automatique" data-bakact="scheduleToggle" aria-checked="${!!(sc.enabled&&any)}" ${!any?"disabled":""}></button>
       </div>
       ${any?`<div class="sched-opts ${sc.enabled?"":"off"}">
         <div class="sched-mode" role="group" aria-label="Heure de la sauvegarde automatique">
@@ -753,6 +759,7 @@ function renderBackupSheet(){
     <div class="appnote">${NATIVE?"La planification Android utilise AlarmManager : elle fonctionne application fermée et après redémarrage. Les alarmes exactes dépendent de l'autorisation système.":"Dans le navigateur, la sauvegarde automatique ne s'exécute que tant que la page reste ouverte. L'application Android la lance même fermée."}</div>
     <div class="bak-section">Zone sensible</div>
     ${resetCard}`;
+  if(sheet&&keepScroll)sheet.scrollTop=keepScroll;
 }
 function bakBusy(){return backupBusy.telegram||backupBusy.detect||backupBusy.folder||backupBusy.restore;}
 function openBackup(){
@@ -787,7 +794,7 @@ async function toggleTelegramMode(){
   S.backup.telegram.lastError="";
   if(S.backup.telegram.enabled)backupAutoAttemptDay="";
   normalizeBackupState();
-  save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet();
+  save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet({anim:"telegram"});
   if(S.backup.telegram.enabled)toast("send","Mode Telegram activé","Tu peux sauvegarder ou planifier la sauvegarde quotidienne.");
   else{
     toast("send","Mode Telegram désactivé","Les sauvegardes manuelles restent possibles.");
@@ -800,7 +807,7 @@ function toggleFolderMode(){
   const wasSched=S.backup.schedule.enabled;
   fd.enabled=!fd.enabled;fd.lastError="";
   if(fd.enabled)backupAutoAttemptDay="";
-  normalizeBackupState();save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet();
+  normalizeBackupState();save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet({anim:"folder"});
   if(fd.enabled)toast("folder","Mode dossier local activé","Tu peux sauvegarder ou planifier la sauvegarde quotidienne.");
   else{
     toast("folder","Mode dossier local désactivé","Les sauvegardes manuelles restent possibles.");
@@ -839,7 +846,7 @@ function onScheduleToggle(){
   if(!anyBackupModeActive()){toast("info","Planification indisponible","Active d'abord Telegram ou un dossier local.");renderBackupSheet();return;}
   const sc=S.backup.schedule;
   sc.enabled=!sc.enabled;sc.armedAt=Date.now();backupAutoAttemptDay="";
-  save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet();
+  save();syncBackupNativeConfig();armBrowserBackupTimer();renderBackupSheet({anim:"schedule"});
   if(sc.enabled)toast("clock","Planification activée","Mise à jour quotidienne "+(sc.mode==="custom"?"à "+sc.time:"à minuit")+".");
   else toast("clock","Planification désactivée","Tes sauvegardes manuelles restent disponibles.");
 }

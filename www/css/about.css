@@ -7,7 +7,7 @@
 .about-sheet p{color:var(--mute-strong);font-size:13px;line-height:1.6;margin:0 0 14px}
 .about-dev{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px;font-family:var(--fh);font-size:16px;font-weight:600;color:var(--ink)}
 .about-dev small{display:block;font-family:var(--fb);font-weight:400;color:var(--mute-strong);font-size:var(--fs-xs);margin-top:4px}
-.about-github{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:var(--fs-sm);font-weight:600;text-decoration:none;margin-top:10px;cursor:pointer;transition:border-color var(--dur-fast) ease-out,background-color var(--dur-fast) ease-out,transform var(--dur-press) var(--ease-out)}
+.about-github{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:var(--fs-sm);font-weight:600;text-decoration:none;margin-top:10px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .15s ease}
 .about-github:active{transform:scale(.98)}
 .about-github svg{color:var(--acc);flex:none}
 #nameModal{z-index:29}

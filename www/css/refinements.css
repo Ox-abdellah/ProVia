@@ -6,7 +6,7 @@
 .bak-toggle .txt b{display:block;font-family:var(--fb);font-size:13px;font-weight:600;line-height:1.35}
 .bak-toggle .txt span{display:block;font-size:var(--fs-xs);color:var(--mute-strong);line-height:1.45;margin-top:2px}
 .bak-toggle .sw:disabled{opacity:.45}
-.sched-opts{margin-top:8px;transition:opacity var(--dur-fast) ease-out}
+.sched-opts{margin-top:8px;transition:opacity .25s ease}
 .sched-opts.off{opacity:.5}
 .bak-status b{color:var(--ink);font-family:var(--fb);font-weight:600}
 .danger-card{border-color:color-mix(in srgb,var(--danger) 24%,var(--line-soft))}
@@ -53,5 +53,6 @@
   #clock.run .cl,.run-on .dot{animation:none}
   .badge.pulse{animation:none}
   .plot i,.arc,.evo-score,.summary-prog i{transition:none}
+  .weeks .week-card{transform:none!important;opacity:1!important}
   .nitem.del{transform:none!important;opacity:0}
 }
