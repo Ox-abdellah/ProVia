@@ -237,12 +237,21 @@ function renderEvo(animate){
       <div><strong>${Math.round(st.successRate*100)} %</strong><span>Taux de réussite · ${st.success} objectif${st.success>1?"s":""} atteint${st.success>1?"s":""}</span></div>
     </div>
     <div class="evo-chart-card">
-      <div class="evo-chart-head"><b>${svg("trend",15)} Courbe d'évolution</b><div class="evo-range" role="group" aria-label="Période de la courbe">${rangeBtns}</div></div>
+      <div class="evo-chart-head"><b>${svg("trend",15)} Courbe d'évolution</b><div class="evo-range tabs" role="group" aria-label="Période de la courbe"><i class="wk-ind" aria-hidden="true"></i>${rangeBtns}</div></div>
       <div class="evo-chart" id="evoChart">${buildEvoChart(st,chartRows,evoSelected,!!animate)}</div>
       <div class="evo-point-info" id="evoPointInfo" aria-live="polite">${esc(evoPointInfoText(chartRows,evoSelected))}</div>
       <div class="evo-legend"><span><i></i>Ta progression quotidienne</span><span><i class="dash"></i>Objectif quotidien (${goalTxt})</span></div>
     </div>
     <div class="evo-note">Score global : ${pctGlobal} % · 50 % régularité (${st.active}/${st.elapsedDays} jours actifs) + 50 % objectifs atteints (${st.success}/${st.active||0}). Le statut ci-dessus compare ta journée à la progression attendue à cette heure (fenêtre 08:00–23:00), avec un ton sans verdict rouge avant midi.</div>`;
+  placeEvoRange();
+}
+function placeEvoRange(){
+  requestAnimationFrame(()=>{
+    const box=document.querySelector(".evo-range"),b=box&&box.querySelector("button.on"),i=box&&box.querySelector(".wk-ind");
+    if(!b||!i)return;
+    i.style.width=b.offsetWidth+"px";i.style.setProperty("--tx",b.offsetLeft+"px");
+    dragSeg(box);
+  });
 }
 function openEvo(){evomOpen=true;renderEvo(true);evoModal.classList.add("on");updateLock();const sh=evoModal.querySelector(".sheet");if(sh)sh.scrollTop=0}
 function closeEvo(){evomOpen=false;evoModal.classList.remove("on");updateLock();}

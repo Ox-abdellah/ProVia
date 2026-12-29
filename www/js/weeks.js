@@ -9,7 +9,7 @@ const viewport=$("monthViewport");
 const track=document.createElement("div");track.id="monthTrack";viewport.appendChild(track);
 let activePane=null,trans=null,drag=null,cancelAnim=null;
 const panes=new Map();
-const EASE="cubic-bezier(.22,1,.36,1)",TRANS_MS=520;
+const EASE="cubic-bezier(.22,1,.36,1)";let TRANS_MS=520;
 const mkey=(y,m)=>y+"-"+m;
 const paneW=()=>viewport.clientWidth||1;
 function scale(){let M=Math.ceil(S.goal);const step=M<=8?1:Math.ceil(M/6);M=step*Math.ceil(M/step);return{M,step,n:M/step}}
@@ -22,6 +22,7 @@ function positionTabInd(p){
 function setTabs(p,i){
   if(p.tabBtns)p.tabBtns.forEach((b,j)=>b.classList.toggle("on",j===i));
   positionTabInd(p);
+  if(p.tabs&&p.tabInd)dragSeg(p.tabs);
 }
 /* Effet de carte à l'index fractionnaire du défilement horizontal : la carte sortante
    glisse, rétrécit et s'efface légèrement ; l'entrante prend sa place. Transform + opacity uniquement. */
@@ -97,6 +98,13 @@ function buildPaneDOM(y,m){
     if(i!==p.cw&&i>=0&&i<p.weeks.length){p.cw=i;setTabs(p,i);animWeek(p,i)}
   },{passive:true});
   buildPane(p);
+  if(window.IntersectionObserver&&!prefersReduced()){ // le bilan du mois s'anime quand il apparaît
+    p.bilan.classList.add("wait");
+    new IntersectionObserver(([e])=>{
+      if(e.intersectionRatio>=.35){p.wkBars.forEach(c=>{const i=c.querySelector("i");i.style.transitionDelay=i.dataset.d*3+"ms"});p.bilan.classList.remove("wait")}
+      else if(!e.isIntersecting)p.bilan.classList.add("wait");
+    },{threshold:[0,.35]}).observe(p.bilan);
+  }
   return p;
 }
 function getPane(y,m){
@@ -162,6 +170,7 @@ function updatePane(p){
     const ms=dayTotal(key(new Date(y,m,d)),now);
     if(d<=tdy){tot[i]+=ms;cnt[i]++;total+=ms}
     if(d>tdy){col.classList.add("fut");setBar(col,p.MAXMS*.06,"fut","",p)}
+    else if(!ms&&!(cur&&d===tdy)&&S.firstUse&&key(new Date(y,m,d))>=S.firstUse){setBar(col,p.MAXMS*.07,"zero","0",p)}
     else{if(cur&&d===tdy)col.classList.add("now");setBar(col,ms,ms>=GOALv?"full":"",ms?hrs(ms).toFixed(1).replace(".",","):"",p)}
   }));
   const notes=p.notes;
@@ -316,7 +325,10 @@ function goToday(){
   const a=activePane,n=new Date(),ty=n.getFullYear(),tm=n.getMonth();
   const diff=(ty-a.y)*12+(tm-a.m);
   if(!diff)return;
+  TRANS_MS=prefersReduced()?520:950;
+  window.scrollTo({top:0,behavior:prefersReduced()?"auto":"smooth"});
   navigate(diff>0?1:-1,{y:ty,m:tm});
+  setTimeout(()=>{TRANS_MS=520;const p=activePane;if(p&&p.y===ty&&p.m===tm)animWeek(p,p.cw)},1000);
 }
 function rebuildActive(){
   if(drag)cancelDrag(true);

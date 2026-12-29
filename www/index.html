@@ -63,17 +63,9 @@
           <span class="mtxt"><b>Thème</b><small id="themeVal">Clair</small></span>
           <span class="sw msw" id="themeSw" role="switch" aria-checked="false"></span>
         </div>
-        <div class="pal-grid" role="group" aria-label="Palette de couleurs">
-          <button type="button" class="pal-btn" data-palette-btn="auto" aria-pressed="false"><i class="pal-dot" style="background:conic-gradient(from 210deg,#C8734A,#D7A35F,#7E9A6B,#5F86A8,#8B6BB3,#C8734A)"></i>Auto</button>
-          <button type="button" class="pal-btn" data-palette-btn="terracotta" aria-pressed="true"><i class="pal-dot" style="background:linear-gradient(135deg,#C8734A,#F3E9DA)"></i>Terracotta</button>
-          <button type="button" class="pal-btn" data-palette-btn="foret" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#4F7D5C,#E7EFE1)"></i>Forêt</button>
-          <button type="button" class="pal-btn" data-palette-btn="ocean" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#2F6FA3,#E5EEF7)"></i>Océan</button>
-          <button type="button" class="pal-btn" data-palette-btn="prune" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#7B5A9E,#EDE4F2)"></i>Prune</button>
-          <button type="button" class="pal-btn" data-palette-btn="sauge" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#46704F,#DCEBDD)"></i>Sauge</button>
-          <button type="button" class="pal-btn" data-palette-btn="sable" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#8E5F36,#F1E3CC)"></i>Sable</button>
-          <button type="button" class="pal-btn" data-palette-btn="lavande" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#6B5094,#E8DDF3)"></i>Lavande</button>
-          <button type="button" class="pal-btn" data-palette-btn="ardoise" aria-pressed="false"><i class="pal-dot" style="background:linear-gradient(135deg,#42637F,#DCE8F1)"></i>Ardoise</button>
-        </div>
+        <div class="pal-slide"><label for="palRange">Couleur : <b id="palName">Terracotta</b></label>
+          <input id="palRange" type="range" min="0" max="700" step="1" aria-label="Mélange de couleurs">
+        <button type="button" id="palAuto" class="pal-auto" role="switch" aria-checked="false"><span>Couleur automatique</span><i></i></button></div>
         <div class="msep"></div>
         <button class="mitem" id="miGuide" role="menuitem" type="button">
           <span class="mic" data-ic="info" data-s="18"></span>
@@ -165,7 +157,7 @@
   <div class="sheet about-sheet">
     <img class="about-logo" src="icon.png" alt="ProVia" width="72" height="72">
     <h2>ProVia</h2>
-    <span class="about-ver" id="aboutVer">Version 1.10.0</span>
+    <span class="about-ver" id="aboutVer">Version 1.10.4</span>
     <p>Ton chronomètre intelligent, tes objectifs, tes bilans et des rappels personnalisés — même application fermée. Tes données restent sur ton appareil.</p>
     <div class="about-dev">Développé par 0x.abdellah<small>Concept, design &amp; développement</small></div>
     <button type="button" class="about-github" id="githubLink" aria-label="Ouvrir le GitHub de 0x.abdellah"><span data-ic="github" data-s="17"></span> github.com/Ox-abdellah</button>
@@ -220,6 +212,7 @@
 <script src="js/evolution.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/about.js"></script>
+<script src="js/dragseg.js"></script>
 <script src="js/weeks.js"></script>
 <script src="js/timer.js"></script>
 <script src="js/main.js"></script>

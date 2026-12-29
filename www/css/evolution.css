@@ -54,3 +54,8 @@
 .evo-legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--acc);vertical-align:middle;margin-right:4px}
 .evo-legend i.dash{border-top:1.5px dashed var(--ok)}
 .evo-note{font-size:var(--fs-xs);color:var(--mute-strong);line-height:1.6;margin:12px 2px 0;text-align:center}
+
+/* même style que les onglets de semaines */
+.evo-range.tabs{display:flex;margin:0;gap:4px;padding:4px;flex:1 1 210px;max-width:280px}
+.evo-range.tabs button{font-size:11px;padding:6px 8px;white-space:nowrap}
+.evo-range.tabs button.on{background:transparent;color:#fff}

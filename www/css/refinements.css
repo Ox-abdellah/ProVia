@@ -56,3 +56,37 @@
   .weeks .week-card{transform:none!important;opacity:1!important}
   .nitem.del{transform:none!important;opacity:0}
 }
+
+/* Lentille de verre : uniquement l'élément glissé */
+.tabs{overflow:visible}
+.tabs .wk-ind{transition:transform .42s cubic-bezier(.34,1.3,.64,1),width .18s,top .18s,bottom .18s,margin .18s,background .18s,box-shadow .25s}
+.tabs.lens .wk-ind{z-index:2;top:-7px;bottom:-7px;margin-left:-11px;background:transparent;border-color:rgba(255,255,255,.35);box-shadow:inset 1px 1.5px 1px rgba(255,255,255,.85),inset -1px -1.5px 1px rgba(255,255,255,.55),inset 0 0 10px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.18)}
+.tabs.lens button.on{color:var(--ink)}
+.mixing *{transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pal-auto{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;padding:6px 0;color:inherit;font:inherit}
+.pal-auto i{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .3s}
+.pal-auto i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:99px;background:linear-gradient(#fff,rgba(255,255,255,.82));box-shadow:inset 0 -2px 3px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.25);transition:translate .35s cubic-bezier(.34,1.5,.64,1),width .2s}
+.pal-auto[aria-checked="true"] i{background:var(--acc)}
+.pal-auto[aria-checked="true"] i::after{translate:20px}
+.pal-auto:active i::after{width:26px}
+.pal-auto[aria-checked="true"]:active i::after{translate:16px}
+/* Graphiques plus doux */
+.plot{background:repeating-linear-gradient(to top,transparent 0 calc(100%/var(--n) - 1px),color-mix(in srgb,var(--line) 55%,transparent) calc(100%/var(--n) - 1px) calc(100%/var(--n)));padding:0 5px}
+.col,.col:last-child{border:0}
+.plot i{border-radius:10px 10px 4px 4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 3px 0 6px rgba(255,255,255,.14)}
+.plot i.zero{background:linear-gradient(to top,#c93c37,#ef6a62)}
+.col:has(.zero) .val{color:#d64540;font-weight:700}
+.week-card,.bilan .card{border-radius:22px;box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 8%,transparent)}
+.bilan.wait .plot i{transform:scaleY(0);transition:none}
+.bilan.wait .val{opacity:0;transition:none}
+.today{transition:scale .25s}.today:active{scale:.93}
+/* Feuille de sauvegarde */
+.bak-sheet .bak-overview,.bak-sheet .bak-card{border-radius:22px;border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--card) 70%,var(--bg)),var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px color-mix(in srgb,var(--ink) 8%,transparent);margin-bottom:12px}
+.bak-sheet .bo-ic,.bak-sheet .bak-acc-ic{border-radius:14px;background:linear-gradient(145deg,var(--acc2),var(--acc));color:#fff}
+.bak-sheet .bakbtn{border-radius:99px;min-height:44px;transition:scale .2s}
+.bak-sheet .bakbtn:active{scale:.96}
+.bak-sheet .bo-chip{border-radius:99px}
+
+/* Verre permanent ; la pression ne change que la taille */
+.tabs .wk-ind,.tabs.lens .wk-ind{z-index:2;background:transparent;border:1px solid color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.55));box-shadow:inset 1px 1.5px 1px rgba(255,255,255,.85),inset -1px -1.5px 1px rgba(255,255,255,.55),inset 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent),0 4px 12px rgba(0,0,0,.16)}
+.tabs button.on{color:var(--ink)}

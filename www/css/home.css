@@ -87,3 +87,6 @@
   .tabs button:not(.on):hover{background:var(--line-soft);color:var(--ink)}
   .today:hover{border-color:var(--acc);color:var(--acc)}
 }
+
+/* glissement au doigt ; flou retiré : coûteux à chaque défilement */
+.tabs{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-backdrop-filter:none;backdrop-filter:none}

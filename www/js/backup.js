@@ -20,7 +20,7 @@ function backupSnapshot(){
   delete copy.backup; // ne jamais embarquer les secrets (jeton bot) ni l'URI locale dans le fichier
   return copy;
 }
-function makeBackupPayload(){return{app:"ProVia",format:1,version:APP_VERSION,exportedAt:new Date().toISOString(),state:backupSnapshot()}}
+function makeBackupPayload(){try{reconcileNativeTimer()}catch(e){}return{app:"ProVia",format:1,version:APP_VERSION,exportedAt:new Date().toISOString(),state:backupSnapshot()}}
 
 /* ---- Synchronisation de la configuration et de l'instantané vers Android ---- */
 function queueNativeBackupSync(){
@@ -189,22 +189,28 @@ async function telegramFetchLatest(token,chatId){
     throw new Error(msg);
   }
   valid.sort((a,b)=>(b.dateMs-a.dateMs)||(b.messageId-a.messageId));
-  let lastError="";
-  for(const latest of valid){
+  // On lit tous les fichiers et on garde celui exporté le plus récemment (pas la date du message).
+  let lastError="",best=null;const all={};
+  for(const c of valid){
     try{
-      const file=await tgFetchJson("https://api.telegram.org/bot"+tk+"/getFile?file_id="+encodeURIComponent(latest.fileId),{method:"GET"});
+      const file=await tgFetchJson("https://api.telegram.org/bot"+tk+"/getFile?file_id="+encodeURIComponent(c.fileId),{method:"GET"});
       const filePath=file&&file.file_path?String(file.file_path):"";
       if(!filePath)throw new Error("chemin du fichier indisponible.");
       const text=await telegramDownloadText(tk,filePath);
-      const obj=parseBackupPayload(text);
-      const st=(obj&&obj.state&&typeof obj.state==="object")?obj.state:obj;
-      if(!st||typeof st!=="object"||!st.data||typeof st.data!=="object")throw new Error("ce fichier ne contient pas de données ProVia.");
-      return{json:text,fileId:latest.fileId,messageId:latest.messageId,filePath:filePath,filename:latest.filename,chatId:chat,source:latest.source};
-    }catch(e){
-      lastError=String((e&&e.message)||"");
-    }
+      const obj=parseBackupPayload(text),st=obj.state||obj;
+      if(!st.data||typeof st.data!=="object")throw new Error("ce fichier ne contient pas de données ProVia.");
+      for(const k in st.data){const v=Number(st.data[k]);if(v>(all[k]||0))all[k]=v;}
+      const at=Date.parse(obj.exportedAt)||c.dateMs||0;
+      if(!best||at>best.at)best={at,json:text,fileId:c.fileId,messageId:c.messageId,filePath,filename:c.filename,chatId:chat,source:c.source};
+    }catch(e){lastError=String((e&&e.message)||"");}
   }
-  throw new Error("Une sauvegarde ProVia a été trouvée dans la discussion, mais aucun fichier n'a pu être téléchargé ou lu."+(lastError?" Détail : "+lastError:" Vérifie ta connexion Internet puis réessaie."));
+  if(best){ // fusion : aucun jour présent dans un fichier ou sur l'appareil n'est perdu
+    const o=JSON.parse(best.json),st=o.state||o;
+    for(const k in S.data)if(S.data[k]>(all[k]||0))all[k]=S.data[k];
+    st.data=all;best.json=JSON.stringify(o);
+    best.last=Object.keys(all).sort().pop()||"";return best;
+  }
+  throw new Error("Sauvegarde trouvée mais illisible."+(lastError?" Détail : "+lastError:""));
 }
 async function telegramPinMessage(token,chatId,messageId){
   if(!messageId)return false;
@@ -270,7 +276,7 @@ async function telegramRestore(opts){
   const tg=S.backup.telegram;
   const token=String(tg.token||"").trim(),chat=String(tg.chatId||"").trim();
   if(!tgTokenOk(token)){toast("alert","Telegram","Renseigne le jeton du bot avant de restaurer.");return false;}
-  if(!opts.confirmDone&&!confirm("Restaurer la dernière sauvegarde Telegram ?\n\nTes données actuelles seront remplacées par celles de la sauvegarde."))return false;
+  if(!opts.confirmDone&&!confirm("Restaurer la dernière sauvegarde Telegram ?\n\nLes jours de la sauvegarde seront fusionnés avec ceux de cet appareil."))return false;
   if(backupBusy.restore||backupBusy.detect)return false;
   backupBusy.restore=true;tg.lastError="";renderBackupSheetIfOpen();
   try{
@@ -279,10 +285,10 @@ async function telegramRestore(opts){
     if(got.chatId)tg.chatId=got.chatId;
     if(got.fileId)tg.lastFileId=got.fileId;
     if(got.messageId)tg.lastMessageId=got.messageId;
-    tg.lastSync=Date.now();tg.lastError="";
+    tg.lastError="";
     applyBackupObject(obj,"telegram");
     S.backup.lastRestore=Date.now();save();
-    toast("check","Sauvegarde Telegram restaurée","Tes données ProVia ont été récupérées depuis le dernier fichier Telegram.");
+    toast("check","Sauvegarde Telegram restaurée","Fichier du "+new Date(got.at).toLocaleString("fr-FR")+" · dernier jour : "+got.last+". Si des jours manquent, importe le fichier à la main.");
     return true;
   }catch(e){
     tg.lastError=(e&&e.message)||"Restauration Telegram impossible.";
@@ -373,7 +379,7 @@ async function folderRestore(opts){
   opts=opts||{};
   const fd=S.backup.folder;
   if(!fd.uri){toast("alert","Dossier local","Choisis d'abord un dossier local.");return false;}
-  if(!opts.confirmDone&&!confirm("Restaurer la sauvegarde du dossier local ?\n\nTes données actuelles seront remplacées par celles de la sauvegarde."))return false;
+  if(!opts.confirmDone&&!confirm("Restaurer la sauvegarde du dossier local ?\n\nLes jours de la sauvegarde seront fusionnés avec ceux de cet appareil."))return false;
   if(backupBusy.folder)return false;
   backupBusy.folder=true;fd.lastError="";renderBackupSheetIfOpen();
   try{
@@ -480,7 +486,7 @@ function handleBackupImportedText(text,err){
   if(!text){if(err&&err!=="cancel")toast("alert","Import impossible",String(err));return false;}
   try{
     const obj=parseBackupPayload(text);
-    if(!confirm("Restaurer cette sauvegarde ?\n\nTes données actuelles seront remplacées par celles de la sauvegarde."))return false;
+    if(!confirm("Restaurer cette sauvegarde ?\n\nLes jours de la sauvegarde seront fusionnés avec ceux de cet appareil."))return false;
     applyBackupObject(obj,"local");
     toast("check","Sauvegarde restaurée","Tes données ProVia ont été restaurées.");
     return true;
@@ -558,8 +564,16 @@ function applyBackupObject(obj,source){
   if(Object.keys(st.data).length&&!Object.keys(data).length)throw new Error("Les données de sauvegarde sont illisibles.");
   try{reconcileNativeTimer()}catch(e){}
   const curBackup=S.backup||{};
-  S.data=data;
-  S.firstUse=(typeof st.firstUse==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(st.firstUse))?st.firstUse:"";
+  const prevFirstUse=S.firstUse;
+  // Fusion : les jours de la sauvegarde et ceux de l'appareil sont conserves (max par jour).
+  const merged=Object.assign({},S.data||{});
+  for(const k in data)if(data[k]>(merged[k]||0))merged[k]=data[k];
+  S.data=merged;
+  // session encore en cours au moment de la sauvegarde : on la compte jusqu'à exportedAt
+  const since=Number(st.since),end=Date.parse(obj.exportedAt);
+  if(since>0&&end>since&&end-since<=864e5)addSpan(since,end);
+  const bakFirstUse=(typeof st.firstUse==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(st.firstUse))?st.firstUse:"";
+  S.firstUse=[prevFirstUse,bakFirstUse,...Object.keys(merged).filter(k=>(merged[k]||0)>0)].filter(f=>typeof f==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(f)).sort()[0]||"";
   normFirstUse();
   const goal=Number(st.goal);if(isFinite(goal))S.goal=clampG(goal);
   GOAL=S.goal*36e5;
@@ -569,6 +583,7 @@ function applyBackupObject(obj,source){
   S.notif=Object.assign({},DEF_NOTIF,st.notif&&typeof st.notif==="object"?st.notif:{});
   if(!/^\d{2}:\d{2}$/.test(S.notif.reminderTime||""))S.notif.reminderTime="19:00";
   S.nlog=Array.isArray(st.nlog)?st.nlog.filter(x=>x&&typeof x==="object").slice(0,60):[];
+  if(S.since){const now=Date.now();if(now>S.since&&now-S.since<=864e5)addSpan(S.since,now);}
   S.since=null;S.timerOn=false;S.timerOp=Math.max(Number(S.timerOp)||0,0);
   S.backup=Object.assign({},DEF_BACKUP,curBackup);S.backup.lastRestore=Date.now();
   backupAutoAttemptDay="";

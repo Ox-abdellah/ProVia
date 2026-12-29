@@ -33,3 +33,8 @@
   .stp button:hover{border-color:var(--acc)}
   .iconbtn:hover{border-color:var(--acc)}
 }
+
+.pal-slide{padding:6px 10px 10px;font-size:12px;color:var(--ink-soft)}
+.pal-slide input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;touch-action:none}
+.pal-slide input::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:linear-gradient(90deg,#999 0,#C8734A 12.5%,#4F7D5C 25%,#2F6FA3 37.5%,#7B5A9E 50%,#46704F 62.5%,#8E5F36 75%,#6B5094 87.5%,#42637F)}
+.pal-slide input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:var(--acc);border:4px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)}

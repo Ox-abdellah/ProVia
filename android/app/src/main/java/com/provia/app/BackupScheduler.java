@@ -149,6 +149,49 @@ public final class BackupScheduler {
         }
     }
 
+    /** Rejoue les actions de la notification pas encore vues par le web : l'instantané reste à jour. */
+    private static void refreshPayload(Context ctx, JSONObject payload) {
+        try {
+            JSONObject state = payload.optJSONObject("state");
+            if (state == null) return;
+            JSONObject data = state.optJSONObject("data");
+            if (data == null) return;
+            long since = state.optLong("since", 0);
+            long last = state.optLong("timerOp", 0);
+            org.json.JSONArray ops = new org.json.JSONArray(TimerNotification.getOpsJson(ctx));
+            for (int i = 0; i < ops.length(); i++) {
+                JSONObject op = ops.getJSONObject(i);
+                if (op.optLong("id", 0) <= last) continue;
+                String type = op.optString("type", "");
+                long at = op.optLong("at", 0);
+                if ("resume".equals(type)) {
+                    if (since <= 0) since = at;
+                } else {
+                    while (since > 0 && since < at) {
+                        java.util.Calendar c = java.util.Calendar.getInstance();
+                        c.setTimeInMillis(since);
+                        String day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());
+                        c.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                        c.set(java.util.Calendar.MINUTE, 0);
+                        c.set(java.util.Calendar.SECOND, 0);
+                        c.set(java.util.Calendar.MILLISECOND, 0);
+                        c.add(java.util.Calendar.DAY_OF_MONTH, 1);
+                        long end = Math.min(at, c.getTimeInMillis());
+                        data.put(day, data.optLong(day, 0) + end - since);
+                        since = end;
+                    }
+                    since = 0;
+                }
+                state.put("timerOp", op.optLong("id", 0));
+            }
+            state.put("since", since);
+            SimpleDateFormat iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+            iso.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            payload.put("exportedAt", iso.format(new Date()));
+        } catch (Exception ignored) {
+        }
+    }
+
     /** Exécuté par l'alarme (thread séparé via goAsync) ou lors du rattrapage. */
     public static void runScheduled(Context ctx) {
         if (ctx == null) return;
@@ -160,6 +203,7 @@ public final class BackupScheduler {
                 return;
             }
             JSONObject payload = cfg.optJSONObject("payload");
+            if (payload != null) refreshPayload(ctx, payload);
             String json = payload == null ? "{}" : payload.toString();
             long now = System.currentTimeMillis();
             String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(now));

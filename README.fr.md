@@ -4,7 +4,7 @@
 
 > Application Android de productivité pour les élèves, étudiants et apprenants autonomes : chronomètre circulaire, objectif quotidien, suivi honnête de la progression, notifications intelligentes et sauvegardes que vous maîtrisez.
 
-[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) · [Version v1.10.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.4/ProVia-1.10.4.apk) · [Version v1.10.4](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.4) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
@@ -12,9 +12,9 @@
 
 **ProVia** aide les élèves, étudiants et apprenants à mesurer leur temps réel de concentration au lieu de l'estimer. Un chronomètre circulaire natif, un objectif quotidien personnel, des graphiques clairs par semaine et par mois et un retour direct montrent ce qui a réellement été accompli — et ce qu'il reste possible de faire aujourd'hui.
 
-L'application se compose d'une **interface web locale** (`www/index.html`) intégrée dans une **coque Android native en Java**. Les données d'étude restent sur l'appareil. Les seules requêtes externes sont les sauvegardes et restaurations facultatives vers un bot Telegram ou un dossier local choisi par l'utilisateur.
+L'application se compose d'une **interface web locale** (`www/index.html`, avec des fichiers modulaires `www/css/` et `www/js/`) intégrée dans une **coque Android native en Java**. Les données d'étude restent sur l'appareil. Les seules requêtes externes sont les sauvegardes et restaurations facultatives vers un bot Telegram ou un dossier local choisi par l'utilisateur.
 
-- **Version actuelle :** `1.10.0` (`versionCode` 13)
+- **Version actuelle :** `1.10.4` (`versionCode` 17)
 - **Package :** `com.provia.app`
 - **Langues de l'interface :** français et darija marocaine
 - **Plateforme :** Android 8.0+ (API 26+)
@@ -26,22 +26,22 @@ L'application se compose d'une **interface web locale** (`www/index.html`) inté
 - **Chronomètre d'étude natif** — chronomètre circulaire avec démarrer, pause/reprendre et arrêter ; le temps écoulé reste visible dans une notification persistante et est restauré après un redémarrage. Compatible avec les **Live Updates** sur Android 16+ lorsque l'appareil le prend en charge.
 - **Objectif quotidien** — réglable de 30 minutes à 16 heures, avec anneau de progression, rappels d'objectif et état de fin de journée explicite.
 - **Mode concentration (Android)** — « Ne pas déranger » automatique en option : après avoir accordé l'accès « Ne pas déranger » d'Android, le démarrage du chronomètre coupe le son multimédia et active le mode Ne pas déranger, puis restaure vos réglages précédents à la pause ou à l'arrêt. L'interrupteur se trouve dans le menu principal.
-- **Historique hebdomadaire et mensuel** — navigation entre les mois, barres hebdomadaires animées, moyenne mensuelle, projection et retour rapide à aujourd'hui.
-- **Mon évolution** — évalue **la journée en cours** par rapport à la progression attendue à l'heure actuelle (fenêtre d'étude 08:00–23:00) et la compare à hier, à la moyenne des 7 jours précédents et à l'objectif. Le retour est direct et réaliste, accompagné d'un comparatif visuel, d'une courbe SVG lissée, de plages **7 jours / 30 jours / Tout**, du détail d'un point au toucher, de statistiques globales et d'un score 50/50 expliqué.
+- **Historique hebdomadaire et mensuel** — navigation entre les mois, sélecteur de semaines S1–S5 déplaçable avec indicateur Liquid Glass permanent, barres hebdomadaires animées (repères rouges pour les jours sans étude), moyenne mensuelle, projection et retour fluide à aujourd'hui.
+- **Mon évolution** — évalue **la journée en cours** par rapport à la progression attendue à l'heure actuelle (fenêtre d'étude 08:00–23:00) et la compare à hier, à la moyenne des 7 jours précédents et à l'objectif. Le retour est direct et réaliste, accompagné d'un comparatif visuel, d'une courbe SVG lissée, d'un sélecteur en verre déplaçable **7 jours / 30 jours / Tout**, du détail d'un point au toucher, de statistiques globales et d'un score 50/50 expliqué.
 - **Notifications intelligentes** — rappels personnalisés, paliers 50 % / 75 %, objectif atteint, records et séries, bilan quotidien (par défaut `22:45`) et bilan hebdomadaire (dimanche, par défaut `20:30`). Heure de rappel, heure adaptative, heures calmes, son/vibration par canal, bouton de test et centre de notifications avec groupes, filtres et annulation.
-- **Sauvegarde et restauration** — trois moyens choisis par l'utilisateur : un bot Telegram (le jeton et la discussion restent sur l'appareil), un dossier local via le sélecteur SAF d'Android, ou un export/import JSON ponctuel. Les sauvegardes n'incluent jamais le jeton Telegram ni l'URI du dossier.
+- **Sauvegarde et restauration** — trois moyens choisis par l'utilisateur : un bot Telegram (le jeton et la discussion restent sur l'appareil), un dossier local via le sélecteur SAF d'Android, ou un export/import JSON ponctuel. Les restaurations fusionnent les jours sauvegardés avec ceux de l'appareil (valeur la plus élevée par jour) pour le dossier local, l'import JSON et tous les fichiers Telegram lisibles ; une session en cours est comptée jusqu'à l'heure d'export et la session actuelle est préservée. Les sauvegardes n'incluent jamais le jeton Telegram ni l'URI du dossier.
 - **Sauvegarde quotidienne automatique** — à minuit ou à une heure choisie, exécutée par l'alarme native Android même application fermée (sous réserve de l'autorisation système des alarmes exactes).
-- **Personnalisation** — thème clair/sombre avec transitions douces et huit palettes : Terracotta (par défaut), Forêt, Océan, Prune, Sauge, Sable, Lavande et Ardoise, plus **Auto** (change de palette automatiquement à chaque lancement).
+- **Personnalisation** — thème clair/sombre avec transitions douces, huit palettes (Terracotta par défaut, Forêt, Océan, Prune, Sauge, Sable, Lavande, Ardoise) mélangées en continu avec un curseur, plus un interrupteur **Auto** (change de palette automatiquement à chaque lancement).
 - **Premier lancement guidé** — choix entre un nouveau départ et la restauration de données existantes, puis guide de bienvenue illustré en darija ; le guide et le prénom restent modifiables depuis le menu.
 - **Maîtrise des données** — stockage local uniquement, aucun compte, aucune publicité, aucun outil d'analyse ; une réinitialisation d'usine protégée efface les données locales, arrête le chronomètre et annule les alarmes (les fichiers déjà envoyés sur Telegram ou enregistrés dans le dossier choisi ne sont pas supprimés).
 
-### Nouveautés de la 1.10.0
+### Nouveautés de la 1.10.4
 
-- **Sélecteur de semaines et interrupteurs « Liquid Glass »** — le sélecteur S1–S5 devient une piste en verre avec indicateur liquide qui glisse et s'étire à l'appui ; tous les interrupteurs (menu, sauvegarde, notifications) partagent le même pouce en verre animé, avec repli sans flou.
-- **Navigation hebdomadaire plus fluide** — les cartes de semaine suivent le doigt pendant le glissement (translation, légère réduction et fondu), sans reconstruire le calendrier ni bloquer le scroll natif.
-- **Palettes restaurées et ombres nettoyées** — les huit palettes + Auto sont exactes en clair, sombre et système ; les halos colorés autour des boutons et onglets ont disparu.
-- **Bouton menu fixe** — le bouton ⋮ reste seul en haut à droite pendant le défilement, respecte la safe area ; le menu s'ouvre depuis sa position et reste sous les modales.
-- **Performances et animations** — durées et courbes d'origine restaurées, rendu du chronomètre et des barres allégé, flou plein écran supprimé, fondu de thème sans repeindre tout le DOM, et phrase de fin de mois redondante retirée.
+- **Sélecteurs « Liquid Glass » permanents** — les onglets de semaines (S1–S5) et la plage de Mon évolution (7 jours / 30 jours / Tout) sont des pistes en verre déplaçables dont l'indicateur reste en permanence réfracté par une lentille SVG qui suit sa taille ; l'appui étire la lentille. Le glissement continue de fonctionner même quand le focus passe à un autre élément.
+- **Mélange continu des couleurs** — la grille de palettes laisse place à un curseur fluide qui mélange en direct les palettes voisines sur les huit teintes (0–700), avec mises à jour `requestAnimationFrame`, un interrupteur **Auto** dédié et une palette mixte enregistrée au relâchement.
+- **Historique plus vivant** — les jours sans étude affichent des repères rouges, le bilan mensuel s'anime à son apparition, « revenir à aujourd'hui » fait défiler les mois en douceur puis rejoue l'animation des barres, et les graphiques et cartes adoptent des arrondis plus doux.
+- **Sauvegarde et restauration plus sûres** — la restauration fusionne les jours sauvegardés avec les données de l'appareil (maximum par jour) pour Telegram (tous les fichiers lisibles), le dossier local et l'import JSON, compte une session en cours jusqu'à l'heure d'export, préserve la session actuelle et déduit le premier jour d'étude des données fusionnées.
+- **Sauvegardes planifiées à jour et finitions** — les sauvegardes Android planifiées rejouent les actions de notification du chronomètre non encore vues avant l'envoi afin que l'instantané reste à jour ; les feuilles de sauvegarde, graphiques et contrôles reçoivent le même soin « Liquid Glass » et le flou coûteux est retiré du défilement des onglets.
 
 ---
 
@@ -66,7 +66,7 @@ Captures de l'interface ProVia en fonctionnement (données de démonstration uni
 
 ## Technologies utilisées
 
-- **Interface web :** HTML, CSS et JavaScript natifs dans un seul fichier (`www/index.html`) ; aucun framework ni étape de build web. Polices locales Poppins et Outfit (WOFF2), graphiques SVG et `localStorage` pour les données.
+- **Interface web :** HTML, CSS et JavaScript natifs en modules (`www/index.html`, `www/css/`, `www/js/`) ; aucun framework ni étape de build web. Polices locales Poppins et Outfit (WOFF2), graphiques SVG et `localStorage` pour les données.
 - **Coque Android :** Java natif (`android/app/src/main/java/com/provia/app/`), `WebView` servie depuis l'origine locale sécurisée `https://app.provia.local/`, `NotificationManager`, `AlarmManager`, `BroadcastReceiver`, SAF (`DocumentFile`) et `HttpURLConnection`.
 - **Intégrations natives :** notification chronomètre persistante, opérations du chronomètre en arrière-plan, mode concentration automatique Ne pas déranger (`NotificationManager` + `AudioManager`), alarmes de rappels intelligents et de bilans, sauvegarde planifiée exacte ou approximative, replanification au démarrage, sauvegarde dans un dossier, envoi/téléchargement Telegram Bot API et notifications promues Android 16+ optionnelles (appelées par réflexion pour la compatibilité).
 - **Système de build :** script Node.js (`android/build.mjs`) avec Android build-tools 35.0.1 (`aapt2`, `d8`, `zipalign`, `apksigner`), la plateforme `android-35` et JDK 17. **Aucun Gradle ni Android Studio nécessaire.** L'APK est signé avec les schémas v2 + v3.
@@ -78,7 +78,7 @@ Captures de l'interface ProVia en fonctionnement (données de démonstration uni
 
 ### Sur un téléphone Android
 
-1. Téléchargez [`ProVia-1.10.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) depuis la page de version.
+1. Téléchargez [`ProVia-1.10.4.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.4/ProVia-1.10.4.apk) depuis la page de version.
 2. Ouvrez l'APK sur le téléphone. Si Android le demande, autorisez l'application utilisée (Fichiers, navigateur, messagerie…) à **installer des applications inconnues**.
 3. Installez puis ouvrez **ProVia**.
 4. Au premier lancement : choisissez **Je suis nouveau** (prénom, objectif quotidien) ou **J'ai déjà des données** (restauration depuis Telegram ou un fichier local).
@@ -98,10 +98,10 @@ node android/build.mjs --install
 
 ## Télécharger l'APK
 
-- **Fichier :** [`ProVia-1.10.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.0/ProVia-1.10.0.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.0)
-- **Taille :** 934 602 octets (≈ 0,89 Mo)
-- **SHA-256 :** `65D54BA6CF98EF75C209B2A433132AF5247C385A1A9DDDB57B9B7E4524C7A032`
-- **Version :** `1.10.0` · **versionCode :** `13` · **Package :** `com.provia.app`
+- **Fichier :** [`ProVia-1.10.4.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.10.4/ProVia-1.10.4.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.10.4)
+- **Taille :** 942 863 octets (≈ 0,90 Mo)
+- **SHA-256 :** `275BEA13FD2D4AA5D62DC8F1D6CA32FBC57A3F8EB18A459639B0EEF7610F5AFE`
+- **Version :** `1.10.4` · **versionCode :** `17` · **Package :** `com.provia.app`
 - **Empreinte SHA-256 du certificat :** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature :** APK Signature Scheme v2 + v3, vérifiée avec `apksigner`
 
@@ -140,7 +140,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` déverrouille le keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` déverrouille la clé privée (`-keypass` / `--key-pass`).
-- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.10.0.apk` (ignorés par Git).
+- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.10.4.apk` (ignorés par Git).
 - Le script copie `www/` dans les assets Android, compile les ressources et le Java, convertit en DEX, aligne, signe et vérifie l'APK.
 
 > **Clé de signature :** le keystore officiel `android/keystore/provia-release.jks` est **privé et non inclus** dans ce dépôt. S'il est absent, le script génère une nouvelle clé locale dans le dossier ignoré `android/keystore/`. Un APK signé avec une autre clé ne peut pas être installé comme mise à jour par-dessus l'application officielle — conservez votre keystore et sauvegardez-le en privé.
@@ -161,7 +161,7 @@ Ouvrez directement `www/index.html` dans un navigateur moderne pour tester l'int
 
 ### Changer de version
 
-Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/js/state.js` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.10.0** (`versionCode` 13).
+Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/js/state.js` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.10.4** (`versionCode` 17).
 
 ---
 
@@ -197,7 +197,9 @@ ProVia/
 ├─ docs/
 │  └─ screenshots/              Captures réelles utilisées dans les README
 ├─ www/
-│  ├─ index.html                Code source complet de l'application web (HTML/CSS/JS)
+│  ├─ index.html                Coquille HTML principale de l'interface web
+│  ├─ css/                      Styles modulaires (thème, mise en page, composants)
+│  ├─ js/                       Logique modulaire (état, chronomètre, semaines, évolution, sauvegarde, thème, dragseg…)
 │  ├─ icon.png, icon-512.png    Icônes de l'application
 │  └─ fonts/                    Polices locales Poppins + Outfit (WOFF2)
 ├─ android/

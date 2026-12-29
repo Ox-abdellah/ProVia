@@ -70,6 +70,13 @@ function themeUI(dark){
     const icon=dark?"sun":"moon";
     if(mic.dataset.themeIcon!==icon){mic.innerHTML=svg(icon,18);mic.dataset.themeIcon=icon}
   }
+  const pr=$("palRange");
+  if(pr){
+    const mix=paletteAuto?null:readMix();
+    pr.value=mix!==null?mix:PALETTE_IDS.indexOf(currentPalette())*100;
+    $("palName").textContent=paletteAuto?"Auto · "+pname:mix!==null&&mix%100?"Mélange":pname;
+    $("palAuto").setAttribute("aria-checked",String(paletteAuto));
+  }
   document.querySelectorAll("[data-palette-btn]").forEach(b=>{
     const id=b.dataset.paletteBtn;
     const pressed=id==="auto"?paletteAuto:(!paletteAuto&&id===currentPalette());
@@ -78,6 +85,7 @@ function themeUI(dark){
 }
 function applyPalette(p,opts){
   opts=opts||{};
+  clearMix();
   if(opts.auto){
     if(!isPaletteId(p))p=pickAutoPalette(currentPalette());
     paletteAuto=true;
@@ -137,6 +145,19 @@ document.querySelectorAll("[data-palette-btn]").forEach(b=>{
     if(NATIVE){try{NATIVE.vibrate(8)}catch(e){}}
   });
 });
+let mixRaf=0;
+$("palRange").addEventListener("input",()=>{
+  root.classList.add("mixing");paletteAuto=false;
+  if(!mixRaf)mixRaf=requestAnimationFrame(()=>{mixRaf=0;applyMix(+$("palRange").value)});
+});
+$("palRange").addEventListener("change",e=>{
+  const v=+e.target.value;cancelAnimationFrame(mixRaf);mixRaf=0;applyMix(v);
+  try{localStorage.setItem("prod_mix",v);localStorage.setItem("prod_palette",PALETTE_IDS[Math.round(v/100)])}catch(_){}
+  root.classList.remove("mixing");themeUI();applyNativeTheme();
+});
+$("palAuto").addEventListener("click",()=>{
+  if(paletteAuto)applyPalette(currentPalette());else applyPalette(pickAutoPalette(currentPalette()),{auto:true});
+});
 $("miTheme").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleTheme()}});
 themeUI();applyNativeTheme();
 
@@ -172,3 +193,27 @@ if($("miFocus")){
   });
 }
 window.__nativeFocusChanged=function(){updateNativeInfo();renderFocusUI();};
+
+/* Mélange continu entre les 8 palettes (0..700). */
+const MIX_VARS=["--bg","--card","--ink","--mute","--acc","--acc2","--line","--ok","--ok2"];
+function readMix(){try{const v=localStorage.getItem("prod_mix");return v===null?null:+v}catch(e){return null}}
+function clearMix(){MIX_VARS.forEach(n=>root.style.removeProperty(n));try{localStorage.removeItem("prod_mix")}catch(e){}}
+const mixCache={};
+function paletteValues(){ // lues une seule fois par thème clair/sombre
+  const k=isDark();if(mixCache[k])return mixCache[k];
+  const keep=root.dataset.palette,style=root.getAttribute("style")||"";
+  MIX_VARS.forEach(n=>root.style.removeProperty(n));
+  const g=document.createElement("canvas").getContext("2d");
+  const rgb=c=>{g.fillStyle=c;const x=g.fillStyle;return[1,3,5].map(i=>parseInt(x.substr(i,2),16))};
+  mixCache[k]=PALETTE_IDS.map(id=>{root.dataset.palette=id;const c=getComputedStyle(root);return MIX_VARS.map(n=>rgb(c.getPropertyValue(n).trim()))});
+  root.dataset.palette=keep;root.setAttribute("style",style);
+  return mixCache[k];
+}
+function applyMix(v){
+  const P=paletteValues(),a=Math.min(6,Math.floor(v/100)),t=(v-a*100)/100;
+  const near=PALETTE_IDS[Math.round(v/100)];if(root.dataset.palette!==near)root.dataset.palette=near;
+  MIX_VARS.forEach((n,i)=>root.style.setProperty(n,"rgb("+P[a][i].map((x,c)=>Math.round(x+(P[a+1][i][c]-x)*t))+")"));
+}
+const restoreMix=()=>{const v=readMix();if(v!==null&&!paletteAuto){applyMix(v);themeUI()}};
+new MutationObserver(restoreMix).observe(root,{attributeFilter:["data-theme"]});
+restoreMix();
