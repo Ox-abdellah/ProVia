@@ -313,6 +313,14 @@ public final class TimerNotification {
      * Chemin unique de mise à jour : démarrage, synchronisation web, action de notification,
      * minuit, redémarrage. {@link #restore(Context)} ne construit jamais de notification lui-même.
      */
+    static JSONObject peek(Context ctx) {
+        synchronized (LOCK) {
+            JSONObject st = readState(ctx);
+            normalizeState(st, System.currentTimeMillis());
+            return st;
+        }
+    }
+
     public static void refresh(Context ctx) {
         JSONObject st;
         long now = System.currentTimeMillis();
@@ -320,7 +328,9 @@ public final class TimerNotification {
             st = readState(ctx);
             normalizeState(st, now);
         }
+        ProViaWidget.update(ctx);
         if (!st.optBoolean("active", false)) {
+            TickService.sync(ctx, false);
             cancelNotification(ctx);
             cancelMidnight(ctx);
             return;
@@ -335,6 +345,7 @@ public final class TimerNotification {
             // Même ID à chaque fois : une restauration répétée met à jour la notification au lieu
             // d'en créer une deuxième.
             if (nm != null) nm.notify(NOTIF_ID, n);
+            TickService.sync(ctx, st.optLong("since", 0) > 0);
         } catch (Exception e) {
             // ignore
         }
@@ -371,19 +382,39 @@ public final class TimerNotification {
                 .setCategory(Notification.CATEGORY_STOPWATCH)
                 .setVisibility(Notification.VISIBILITY_PUBLIC) // visible sur l'écran de verrouillage
                 .setContentTitle(ctx.getString(running ? R.string.timer_title_running : R.string.timer_title_paused))
-                .setContentText(text)
-                // BigTextStyle fait partie des styles autorisés pour les Live Updates. Il expose le
-                // texte complet dans la vue étendue sans RemoteViews personnalisé.
-                .setStyle(new Notification.BigTextStyle().bigText(text));
+;
+
+        // En marche : aucun texte figé, seulement le chrono natif qui avance tout seul.
+        if (!running) b.setContentText(text);
+
+        long ms = running ? Math.max(0, now - Math.min(chronoBase(st, now), now)) : total;
+        String clock = String.format(java.util.Locale.US, "%d:%02d:%02d",
+                ms / 3600000, ms / 60000 % 60, ms / 1000 % 60);
+        int acc = ProViaWidget.accent(ctx);
+        android.os.Bundle x = new android.os.Bundle();
+        x.putInt("android.ongoingActivityNoti.style", 1);
+        x.putCharSequence("android.ongoingActivityNoti.primaryInfo", clock);
+        x.putCharSequence("android.ongoingActivityNoti.nowbarPrimaryInfo", clock);
+        x.putInt("android.ongoingActivityNoti.chipBgColor", acc);
+        x.putInt("android.ongoingActivityNoti.actionType", 1);
+        x.putInt("android.ongoingActivityNoti.actionPrimarySet", 0);
+        b.addExtras(x);
+        b.setColor(acc);
 
         if (running) {
             // setWhen + setUsesChronometer : SystemUI anime HH:MM:SS tout seul, même processus tué.
             // On borne la base à maintenant pour éviter un compteur négatif si l'horloge système a
             // été remise en arrière après le redémarrage.
             long base = Math.min(chronoBase(st, now), now);
+            boolean live = TickService.alive; // titre = temps exact, sinon chrono natif
+            if (live) {
+                long sec = (now - base) / 1000;
+                b.setContentTitle(String.format(java.util.Locale.US, "%d:%02d:%02d",
+                        sec / 3600, sec / 60 % 60, sec % 60));
+            }
             b.setWhen(base)
-                    .setShowWhen(true)
-                    .setUsesChronometer(true)
+                    .setShowWhen(!live)
+                    .setUsesChronometer(!live)
                     .setChronometerCountDown(false);
             // Demande envoyée uniquement quand le chrono avance réellement. En pause, la
             // notification reste continue/visible mais ne demande pas de chip Live Update.
@@ -397,15 +428,21 @@ public final class TimerNotification {
                     .setShowWhen(false)
                     .setUsesChronometer(false)
                     .setChronometerCountDown(false);
+            // En pause la Now Bar reste affichée ; la balayer termine la session.
+            b.setContentTitle(clock).setContentText("En pause")
+                    .setDeleteIntent(actionIntent(ctx, ACTION_STOP, REQ_STOP));
+            requestPromotedOngoing(b);
             b.addAction(new Notification.Action.Builder(
                     Icon.createWithResource(ctx, R.drawable.ic_timer_play),
                     ctx.getString(R.string.timer_action_resume),
                     actionIntent(ctx, ACTION_RESUME, REQ_RESUME)).build());
         }
-        b.addAction(new Notification.Action.Builder(
-                Icon.createWithResource(ctx, R.drawable.ic_timer_stop),
-                ctx.getString(R.string.timer_action_stop),
-                actionIntent(ctx, ACTION_STOP, REQ_STOP)).build());
+        if (!running) {
+            b.addAction(new Notification.Action.Builder(
+                    Icon.createWithResource(ctx, R.drawable.ic_timer_stop),
+                    ctx.getString(R.string.timer_action_stop),
+                    actionIntent(ctx, ACTION_STOP, REQ_STOP)).build());
+        }
 
         return b.build();
     }

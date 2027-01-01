@@ -24,7 +24,7 @@ public class NativeBridge {
     public String getInfo() {
         JSONObject o = new JSONObject();
         try {
-            o.put("version", "1.10.4");
+            o.put("version", "1.11.0");
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("firstName", NotificationHelper.firstName(activity));
             o.put("notificationsEnabled", NotificationHelper.canNotify(activity));
@@ -220,6 +220,11 @@ public class NativeBridge {
                 activity.applySystemBars(dark, true);
             }
         });
+    }
+
+    @JavascriptInterface
+    public void setWidget(String json) {
+        ProViaWidget.save(activity, json);
     }
 
     @JavascriptInterface

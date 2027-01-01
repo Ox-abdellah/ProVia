@@ -7,9 +7,9 @@
     <string name="channel_progress_desc">Objectif atteint, étapes, records et séries</string>
     <string name="channel_summaries_name">Bilans</string>
     <string name="channel_summaries_desc">Bilan quotidien et hebdomadaire de ta productivité</string>
-    <string name="channel_timer_name">Chrono en cours</string>
+    <string name="channel_timer_name">Chrono</string>
     <string name="channel_timer_desc">Minuteur du chrono ProVia affiché dans la barre d\'état et sur l\'écran de verrouillage</string>
-    <string name="timer_title_running">Chrono en cours</string>
+    <string name="timer_title_running">Chrono</string>
     <string name="timer_title_paused">Chrono en pause</string>
     <string name="timer_text_running">Aujourd\'hui : %1$s sur %2$s</string>
     <string name="timer_text_paused">Aujourd\'hui : %1$s sur %2$s · Reprendre ?</string>

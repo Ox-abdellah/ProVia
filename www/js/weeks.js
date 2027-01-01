@@ -165,7 +165,13 @@ function updatePane(p){
   p.weeks.forEach((wk,i)=>wk.forEach((d,j)=>{
     const col=p.dayBars[idx++];col.classList.remove("now","fut");
     if(!col._i){col._i=col.querySelector("i");col._v=col.querySelector(".val")}
-    if(!d){setBar(col,0,"","",p);if(col._i.style.opacity!=="0")col._i.style.opacity="0";return}
+    if(!d){
+      // Jour d'un mois voisin : affiché en transparence, hors des totaux du mois.
+      const other=new Date(y,m,i*7+j+1-(new Date(y,m,1).getDay()+6)%7),v=other.getTime()<=now?dayTotal(key(other),now):0;
+      col.querySelector(".day").textContent=DAYS[j]+" "+other.getDate();
+      setBar(col,v,"",v?hrs(v).toFixed(1).replace(".",","):"",p);
+      col._i.style.opacity=v?"":"0";col.style.opacity=".5";return
+    }
     if(col._i.style.opacity)col._i.style.opacity="";
     const ms=dayTotal(key(new Date(y,m,d)),now);
     if(d<=tdy){tot[i]+=ms;cnt[i]++;total+=ms}
