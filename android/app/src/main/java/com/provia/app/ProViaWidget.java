@@ -102,7 +102,7 @@ public class ProViaWidget extends AppWidgetProvider {
                 int wd = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), ht = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
                 if (wd <= 0) wd = 320;
                 if (ht <= 0) ht = 390;
-                int rows = ht < 270 ? 0 : Math.max(1, Math.min(8, (ht - 222) / 62));
+                int rows = ht < 270 || sd.optBoolean("off") ? 0 : Math.max(1, Math.min(8, (ht - 222) / 62));
                 int listH = rows * 62 + (rows > 0 ? 10 : 0);
                 int chartH = ht - 80 - (rows > 0 ? 32 + listH : 0);
                 int h = Math.max(170, Math.min(800, 630 * chartH / Math.max(1, wd - 28)));

@@ -30,7 +30,7 @@ public class NativeBridge {
     public String getInfo() {
         JSONObject o = new JSONObject();
         try {
-            o.put("version", "2.0.0");
+            o.put("version", "2.0.1");
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("firstName", NotificationHelper.firstName(activity));
             o.put("notificationsEnabled", NotificationHelper.canNotify(activity));

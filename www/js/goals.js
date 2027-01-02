@@ -13,10 +13,11 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 let tab=0,week=0,edit=false;
 function P(){
   let p=S.plan;
+  if(p&&p.skip){p.set=false;delete p.skip}
   if(p&&p.v===2)Object.assign(p,{v:3,start:"2027-01-04",end:"2027-04-18",set:true});
   if(!p||p.v!==3){
     const t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7);
-    p=S.plan={v:3,exam:"2027-06-01",end:"2027-05-01",start:day(t),set:false,subs:SUB.map(x=>[x[1],0]),q:[],L:SUB.map(()=>[])};
+    p=S.plan={v:3,exam:"2027-06-01",end:"2027-04-30",start:day(t),set:false,subs:SUB.map(x=>[x[1],0]),q:[],L:SUB.map(()=>[])};
     build();
   }
   return p;
@@ -69,7 +70,7 @@ function weekView(){
   if(edit)h+=`<div class="gl-panel"><h3>Leçons en semaine ${week+1}</h3><p class="gl-note">Les semaines suivantes se recalculent toutes seules.</p>${SUB.map((x,s)=>`<div><b>${x[0]}</b>${step("q",s,P().q[week][s],x[0])}</div>`).join("")}
   <h3>Total des leçons</h3>${SUB.map((x,s)=>`<div><b>${x[0]}</b>${step("total",s,P().subs[s][0],x[0])}</div>`).join("")}
   <h3>Déjà faites avant le programme</h3>${SUB.map((x,s)=>`<div><b>${x[0]}</b>${step("base",s,P().subs[s][1],x[0])}</div>`).join("")}
-  <div><b>Date de l'examen</b><input type="date" id="glExam" value="${esc(P().exam)}"></div><div><b>Finir les cours le</b><input type="date" id="glEnd" value="${esc(P().end)}"></div><button type="button" class="btn ghost" data-a="wiz">عاود الأسئلة</button></div>`;
+  <div><b>Date de l'examen</b><input type="date" id="glExam" value="${esc(P().exam)}"></div><div><b>Finir les cours le</b><input type="date" id="glEnd" value="${esc(P().end)}"></div></div>`;
   return h;
 }
 function monthView(){
@@ -81,7 +82,7 @@ function monthView(){
   }).join("");
 }
 function render(){
-  card.innerHTML=`<button type="button" class="gl-open" data-a="open"><b>Mon programme</b>${svg("right",18)}</button>${count()}${rings()}${P().skip?'<button type="button" class="btn ghost" data-a="wiz">عمر المعلومات ديالك</button>':""}`;
+  card.innerHTML=`<button type="button" class="gl-open" data-a="open"><b>Mon programme</b>${svg("right",18)}</button>${P().set?count()+rings():'<p class="gl-note">Fa33lo bach y9ad lik ahdaf kol simana.</p>'}`;
   if(!ov.classList.contains("on"))return;
   $("glTop").innerHTML=count()+rings();
   $("glBody").innerHTML=tab?monthView():weekView();
@@ -90,7 +91,7 @@ const close=()=>{ov.classList.remove("on","anim");updateLock()};
 function click(e){
   const b=e.target.closest("[data-a]");if(!b)return;
   const p=P(),a=b.dataset.a,v=+b.dataset.v,s=+b.dataset.s;
-  if(a==="wiz"){close();return openWiz()}
+  if(a==="open"&&!p.set)return openWiz();
   if(a==="open"){week=wk(Date.now());tab=0;edit=false;ov.classList.add("on","anim");updateLock();render();sheet.scrollTop=0;tabs.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("on",!i));slide();if(typeof dragSeg==="function")dragSeg(tabs);return}
   ov.classList.remove("anim");
   if(a==="close")return close();
@@ -115,43 +116,39 @@ ov.addEventListener("click",click);
 ov.addEventListener("change",e=>{if(e.target.id==="glEnd"&&e.target.value>day(new Date())){P().end=e.target.value;const old=P().q.slice(0,wk(Date.now()));build();old.forEach((r,i)=>{if(i<NW())P().q[i]=r});SUB.forEach((_,s)=>rebalance(s,wk(Date.now())-1));save();render();widget()}
   if(e.target.id==="glExam"&&e.target.value){P().exam=e.target.value;save();render();widget()}});
 
-/* Questions du premier lancement */
-const AR=["الفيزياء والكيمياء","الرياضيات","علوم الحياة والأرض","الإنجليزية","الفلسفة"];
-const ENDS=[["2027-03-31","آخر مارس"],["2027-04-30","آخر أبريل"],["2027-05-20","20 ماي"]];
-const wz=document.createElement("div");wz.className="overlay gl-full gl-wiz";wz.dir="rtl";document.body.appendChild(wz);
+/* Question des acquis + date de fin */
+const NAMES=["Physique-Chimie","Maths","SVT","Anglais","Philo"];
+const ENDS=[["2027-03-31","Akhir mars"],["2027-04-30","Akhir avril"],["2027-05-20","20 mai"]];
+const wz=document.createElement("div");wz.className="overlay gl-full gl-wiz";document.body.appendChild(wz);
 let st=0,ans;
-function openWiz(){
-  const p=P();st=0;ans={end:p.end,done:SUB.map((_,s)=>p.subs[s][1]+p.L[s].filter(full).length)};
-  wz.classList.add("on");updateLock();wizard();
-}
+const draft=()=>ans||(ans={end:P().end,done:SUB.map((_,s)=>P().subs[s][1])});
+const rows=()=>`<div class="ou-card">${SUB.map((x,s)=>`<div class="ou-row" style="--c:${x[3]}"><span><b>${NAMES[s]}</b><small>men ${P().subs[s][0]} ${s>2?"unités":"dourous"}</small></span><button type="button" data-d="-1" data-s="${s}" aria-label="Moins">−</button><input type="number" inputmode="numeric" data-s="${s}" value="${draft().done[s]}" aria-label="${NAMES[s]}"><button type="button" data-d="1" data-s="${s}" aria-label="Plus">+</button></div>`).join("")}</div>`;
+function setDone(s,v){const n=Math.max(0,Math.min(P().subs[s][0],v||0));draft().done[s]=n;document.querySelectorAll(`.ou-row input[data-s="${s}"]`).forEach(i=>i.value=n)}
+document.addEventListener("click",e=>{const b=e.target.closest(".ou-row [data-d]");if(b)setDone(+b.dataset.s,draft().done[+b.dataset.s]+(+b.dataset.d))});
+document.addEventListener("change",e=>{if(e.target.matches(".ou-row input"))setDone(+e.target.dataset.s,parseInt(e.target.value,10))});
+function openWiz(page){st=page||0;wz.classList.add("on");updateLock();wizard()}
 function wizard(){
-  const n=SUB.length;let h;
-  if(st<n){const u=st>2?"وحدة":"درس",t=P().subs[st][0];
-    h=`<h2 style="--c:${SUB[st][3]}">${AR[st]}</h2><p>شحال من ${u} حافظ دابا؟ (المجموع ${t})</p><b class="wz-n" id="wzN">${ans.done[st]}</b><input type="range" id="wzR" min="0" max="${t}" value="${ans.done[st]}" style="accent-color:${SUB[st][3]}">`}
-  else if(st===n)h=`<h2>إمتى بغيتي تسالي الدروس؟</h2><p>رمضان غادي يكون مخفف بالنص.</p>${ENDS.map(e=>`<button type="button" class="wz-c${ans.end===e[0]?" on":""}" data-end="${e[0]}">${e[1]}</button>`).join("")}<p>ولا اختار تاريخ:</p><input type="date" id="wzD" min="${day(new Date(Date.now()+14*MS))}" max="${P().exam}" value="${ans.end}">`;
-  else{const now=wk(Date.now());h=`<h2>البرنامج ديالك واجد 🎯</h2><p>هاد الأسبوع:</p>${SUB.map((x,s)=>`<div class="wz-c"><b>${x[0]}</b> : ${P().q[now][s]} ${s>2?"Unité":"Leçon"}</div>`).join("")}<p>${NW()-now} أسبوع باش تسالي.</p>`}
-  wz.innerHTML=`<div class="sheet"><div class="gl-bar"><i style="width:${(st+1)/(n+2)*100}%"></i></div><div class="wz-step">${h}</div><div class="wz-nav">${st?'<button type="button" class="btn ghost" data-w="back">رجع</button>':""}<button type="button" class="btn" data-w="next">${st>n?"يالله نبداو":"التالي"}</button></div>${st>n?"":'<button type="button" class="gl-today" data-w="skip">دوز، نعمر من بعد</button>'}</div>`;
+  const a=draft();
+  wz.innerHTML=`<div class="sheet ou"><header><h2>${st?"Imta b4iti tsali l-programme?":"Chnou rak 7afed bedabt?"}</h2><p>${st?"Khtar l-maw3id, w ProVia 4adi y9essem lik dourous 3la l-asabi3.":"Dir ch7al kemmelti f kol madda."}</p></header><div class="wz-step">${st?`<div class="ou-card">${ENDS.map(e=>`<button type="button" class="ou-opt${a.end===e[0]?" on":""}" data-end="${e[0]}">${e[1]}<i></i></button>`).join("")}<label class="ou-opt">Tarikh akhor<input type="date" id="wzD" min="${day(new Date(Date.now()+14*MS))}" max="${P().exam}" value="${a.end}"></label></div><div class="ou-card ou-info"><b>🌙 Ramadan mkheffef</b><p>Men 8 février 7tal 9 mars, l-4et 4adi ytkhffef b noss.</p></div>`:rows()}</div><footer><button type="button" class="btn ghost" data-w="back">${st?"Rje3":"Men ba3d"}</button><button type="button" class="btn" data-w="next">${st?"Yallah nbdaw":"Kemmel"}</button></footer></div>`;
 }
-function endWiz(){wz.classList.remove("on");updateLock();save();render();widget();syncNotifications()}
-wz.addEventListener("input",e=>{if(e.target.id==="wzR"){ans.done[st]=+e.target.value;$("wzN").textContent=e.target.value}if(e.target.id==="wzD"&&e.target.value)ans.end=e.target.value});
+function endWiz(){wz.classList.remove("on");updateLock();ans=null;save();render();widget();syncNotifications()}
+wz.addEventListener("change",e=>{if(e.target.id==="wzD"&&e.target.value){draft().end=e.target.value;wizard()}});
 wz.addEventListener("click",e=>{
   const b=e.target.closest("[data-w],[data-end]");if(!b)return;
-  if(b.dataset.end){ans.end=b.dataset.end;return wizard()}
-  const a=b.dataset.w,p=P(),n=SUB.length;
-  if(a==="skip"){p.set=p.skip=true;return endWiz()}
-  if(a==="back"){st--;return wizard()}
-  if(st===n){
-    const t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7);
-    Object.assign(p,{start:day(t),end:ans.end,subs:p.subs.map((u,s)=>[u[0],ans.done[s]]),L:SUB.map(()=>[])});build();
-  }
-  if(st>n){p.set=true;p.skip=false;return endWiz()}
-  st++;wizard();
+  if(b.dataset.end){draft().end=b.dataset.end;return wizard()}
+  if(b.dataset.w==="back"){if(!st)return endWiz();st=0;return wizard()}
+  if(!st){st=1;return wizard()}
+  const p=P(),t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7);
+  Object.assign(p,{set:true,start:day(t),end:ans.end,subs:p.subs.map((u,s)=>[u[0],ans.done[s]]),L:SUB.map(()=>[])});build();endWiz();
 });
-setInterval(()=>{if(!P().set&&S.entryDone&&!$("onboard").classList.contains("on")&&!wz.classList.contains("on"))openWiz()},700);
+function askPerm(){if(!S.askedPerm){S.askedPerm=true;save();setTimeout(requestAuth,600)}}
+window.PVQ={html:()=>`<div class="ou-q"><h3>Chnou rak 7afed bedabt?</h3>${rows()}</div>`,done:skip=>{askPerm();if(skip)endWiz();else openWiz(1)},ask:askPerm};
+if(S.entryDone)askPerm();
 
 /* Notifications : l'essentiel seulement + alertes du programme */
 if(!S.notif.essential)Object.assign(S.notif,{essential:true,plan:true,milestones:false,records:false,nightly:false,weekly:true,quietEnabled:true});
 function alertPlan(){
+  if(!P().set)return;
   const now=new Date();
   for(let d=0;d<15;d++){
     const at=+new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,18);
@@ -181,7 +178,7 @@ window.addEventListener("keydown",e=>{
   e.stopImmediatePropagation();if(e.key==="Escape")close();
 },true);
 const back=window.__onAndroidBack;
-window.__onAndroidBack=()=>{if(wz.classList.contains("on")){if(st){st--;wizard()}return true}if(ov.classList.contains("on")){close();return true}return back?back():false};
+window.__onAndroidBack=()=>{if(wz.classList.contains("on")){if(st){st=0;wizard()}else endWiz();return true}if(ov.classList.contains("on")){close();return true}return back?back():false};
 let sent;
 function widget(){
   if(!NATIVE||!NATIVE.setStudy)return;
@@ -192,7 +189,7 @@ function widget(){
   ["bg","card","ink","mute","acc"].forEach(k=>c[k]=css.getPropertyValue("--"+k).trim());
   const items=[];
   SUB.forEach((x,s)=>{for(let w=0;w<NW();w++)for(let i=cum(s,w-1);i<cum(s,w);i++){const l=les(s,i);items.push({s,i,w,u:l[0],e:l[1],ts:l[2],n:x[0],num:p.subs[s][1]+i+1,t:U(s),col:x[3]})}});
-  const j=JSON.stringify({start:+start(0),exam:+new Date(p.exam+"T08:00"),c,items});
+  const j=JSON.stringify({start:+start(0),exam:+new Date(p.exam+"T08:00"),c,off:!p.set,items:p.set?items:[]});
   if(j!==sent){sent=j;NATIVE.setStudy(j)}
 }
 let timer;

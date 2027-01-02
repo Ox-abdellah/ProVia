@@ -32,16 +32,22 @@
 @keyframes gl-pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.intro,.intro *{animation:none!important}}
 
-.gl-wiz .sheet{text-align:center}
-.wz-step{animation:wz-in .45s cubic-bezier(.2,.9,.3,1.2) both;padding:26px 0}
-.wz-step h2{color:var(--c,var(--ink));margin:0 0 8px}.wz-step p{color:var(--mute)}
-.wz-n{display:block;font-size:84px;line-height:1.2;color:var(--acc)}
-.wz-step input[type=range]{width:100%}
-.wz-c{display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;animation:wz-in .4s both}
-.wz-c.on{border-color:var(--acc);font-weight:700}
-.wz-nav{display:flex;gap:10px}.wz-nav .btn{flex:1}
+.gl-wiz .sheet.ou{display:flex;flex-direction:column;gap:14px;min-height:100%}
+.ou header{padding:44px 8px 10px}.ou h2{font-size:30px;line-height:1.2;margin:0 0 8px}.ou header p{color:var(--mute);margin:0}
+.ou footer{margin-top:auto;display:flex;gap:10px}.ou footer .btn{flex:1;border-radius:999px;min-height:54px}
+.wz-step{display:grid;gap:12px;animation:wz-in .4s cubic-bezier(.2,.9,.3,1) both}
+.ou-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:4px 16px;text-align:left}
+.ou-row,.ou-opt{display:flex;align-items:center;gap:8px;min-height:66px;border-top:1px solid var(--line)}
+.ou-card>:first-child{border-top:0}
+.ou-row span{flex:1;border-left:4px solid var(--c);padding-left:10px}.ou-row b{display:block}.ou-row small{color:var(--mute)}
+.ou-row button{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);font-size:22px}
+.ou-row input{width:46px;text-align:center;border:0;background:none;color:var(--ink);font:700 20px/1 inherit;-moz-appearance:textfield;appearance:textfield}
+.ou-row input::-webkit-inner-spin-button{display:none}
+.ou-opt{width:100%;justify-content:space-between;background:none;border-width:1px 0 0;color:var(--ink);font:inherit}
+.ou-opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.ou-opt.on{font-weight:700}.ou-opt.on i{border:6px solid var(--acc)}
+.ou-opt input{background:none;border:0;color:var(--ink);font:inherit}
+.ou-info{padding:14px 18px}.ou-info p{margin:4px 0 0;color:var(--mute)}
+.ou-q h3{margin:16px 0 8px;text-align:left}#obSkip{margin-top:8px}
 .gl-full.anim .gl-les,.welcome>*{animation:wz-in .45s ease-out both}
-.gl-full.anim .gl-les:nth-of-type(2n),.welcome>:nth-child(2n){animation-delay:.08s}
 @keyframes wz-in{from{opacity:0;transform:translateY(22px) scale(.97)}}
-@media (prefers-reduced-motion:reduce){.wz-step,.wz-c,.gl-les,.welcome>*{animation:none!important}}
-.gl-wiz .gl-today{margin:14px auto 0;display:block}
+@media (prefers-reduced-motion:reduce){.wz-step,.gl-les,.welcome>*{animation:none!important}}

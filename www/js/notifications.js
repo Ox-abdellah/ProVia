@@ -303,7 +303,7 @@ function weeklyText(now){
 let nshOpen=false,nshTab="hist",nFilter="all",notifUndo=null,notifUndoUntil=0;
 const nmodal=$("nmodal");
 function openNotif(tab){
-  nshTab=tab||"hist";nshOpen=true;nmodal.classList.add("on");updateLock();
+  nshTab="set";$("segSet").parentNode.style.display="none";nshOpen=true;nmodal.classList.add("on");updateLock();
   if(NATIVE)updateNativeInfo();
   renderNotifSheet();
 }

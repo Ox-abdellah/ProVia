@@ -85,6 +85,7 @@ function dismissToast(swiped){
 const unreadCount=()=>S.nlog.reduce((n,x)=>n+(x.read?0:1),0);
 let lastUnreadCount=null;
 function renderBell(){
+  (S.nlog||[]).forEach(n=>n.read=true);
   const u=unreadCount(),b=$("badge"),txt=u>9?"9+":String(u);
   if(b){
     b.hidden=u===0;b.textContent=txt;

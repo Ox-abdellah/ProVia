@@ -142,10 +142,12 @@ function renderEntry(step){
           <div class="obcustom"><input id="obGoal" name="dailyGoal" type="number" step="0.5" min="0.5" max="16" inputmode="decimal" placeholder="Ex. 4" value="${val}" aria-label="Objectif quotidien en heures"><span>heures par jour</span></div>
           <small class="obhint" id="obGoalHint">Aucune valeur n'est imposée : sélectionne une proposition ou saisis ton propre objectif (0,5 à 16 h).</small>
         </div>
-        <button class="btn" id="obSubmit" type="submit"${dis}>${entryBusy?"Enregistrement…":"Continuer"}</button>
+        ${PVQ.html()}
+        <button class="btn" id="obSubmit" type="submit"${dis}>Kemmel</button>
+        <button class="btn ghost" id="obSkip" type="submit"${dis}>Skip daba</button>
       </form>
       <div class="entry-msg${entryNotice.err?" err":""}" id="enMsg" role="status" aria-live="polite">${esc(entryNotice.msg)}</div>
-      <small class="wfoot" id="obHint">Ton prénom et tes données restent sur cet appareil. Tu pourras revoir le guide et modifier ton prénom dans le menu ⋮.</small>`;
+      <small class="wfoot" id="obHint">Ton prénom et tes données restent sur cet appareil. Tu pourras modifier ton prénom dans le menu ⋮.</small>`;
     const pick=$("obGoals"),gIn=$("obGoal");
     if(pick){
       pick.innerHTML=[1,2,3,4,6,8].map(h=>`<button type="button" data-og="${h}" class="${String(entryGoalDraft)===String(h)?"on":""}">${h} h</button>`).join("");
@@ -174,7 +176,8 @@ function renderEntry(step){
     <small class="wfoot">ProVia fonctionne sans compte. Tes données restent sur cet appareil, et la sauvegarde reste sous ton contrôle.</small>`;
 }
 function showEntryRequired(){
-  entryStep=S.entryStage==="guide"&&S.name?"guide":"choice";
+  if(S.entryStage==="guide"&&S.name){S.entryDone=true;S.entryStage="done";S.guideSeen=true;save();return}
+  entryStep="choice";
   if(entryStep==="guide"){entryGoalDraft=S.goal;}
   entryBusy=false;entryImportPending=false;
   renderEntry(entryStep);
@@ -184,14 +187,15 @@ function closeEntryOverlay(){
   onboardEl.classList.remove("on");updateLock();
   entryBusy=false;entryImportPending=false;entryStep="choice";entryNotice={msg:"",err:false};
 }
-function finishNewProfile(name,goal){
-  S.name=name;S.goal=goal;GOAL=S.goal*36e5;S.onboarded=true;S.entryDone=false;S.entryStage="guide";S.guideSeen=false;save();
+function finishNewProfile(name,goal,skip){
+  S.name=name;S.goal=goal;GOAL=S.goal*36e5;S.onboarded=true;S.entryDone=true;S.entryStage="done";S.guideSeen=true;save();
+  if(window.PVQ)PVQ.ask();
   syncNativeName();updateGreeting();renderBell();
   try{rebuildActive()}catch(e){}
   try{renderClock()}catch(e){}
   syncTimerNative();syncNotifications();
-  entryGoalDraft=goal;entryNotice={msg:"",err:false};
-  renderEntry("guide");
+  closeEntryOverlay();
+  PVQ.done(skip);
 }
 function completeEntryRestore(){
   S.entryDone=true;S.entryStage="done";S.onboarded=true;S.guideSeen=true;save();
@@ -310,6 +314,6 @@ obPanel.addEventListener("submit",e=>{
   }
   const goal=Math.min(16,Math.max(.5,Math.round(raw*2)/2));
   setEntryNotice("",false);
-  finishNewProfile(n,goal);
+  finishNewProfile(n,goal,!!e.submitter&&e.submitter.id==="obSkip");
 });
 window.addEventListener("keydown",e=>{if(e.key==="Enter"&&entryStep==="guide"&&onboardEl.classList.contains("on")){e.preventDefault();const b=$("obGuideDone");if(b)b.click();}});
