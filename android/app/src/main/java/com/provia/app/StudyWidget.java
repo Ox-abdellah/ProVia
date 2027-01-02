@@ -45,7 +45,7 @@ public class StudyWidget extends AppWidgetProvider {
     }
     static int week(JSONObject d) {
         long n = (System.currentTimeMillis() - d.optLong("start")) / WEEK;
-        return (int) Math.max(0, Math.min(14, n));
+        return (int) Math.max(0, Math.min(60, n));
     }
     static ArrayList<JSONObject> visible(JSONObject d) {
         ArrayList<JSONObject> out = new ArrayList<>();
@@ -147,7 +147,7 @@ public class StudyWidget extends AppWidgetProvider {
                     v.setInt(R.id.dot, "setColorFilter", col);
                     v.setTextViewText(R.id.name, o.optString("n"));
                     v.setTextColor(R.id.name, ink);
-                    v.setTextViewText(R.id.sub, "Leçon " + o.optInt("num") + (o.optInt("w") < week(d) ? ", reportée" : ""));
+                    v.setTextViewText(R.id.sub, o.optString("t", "Leçon") + " " + o.optInt("num") + (o.optInt("w") < week(d) ? ", reportée" : ""));
                     v.setTextColor(R.id.sub, color(d, "mute", "#8A7A6D"));
                     int[] box = {R.id.b0, R.id.b1}, bg = {R.id.bg0, R.id.bg1}, tx = {R.id.t0, R.id.t1};
                     for (int k = 0; k < 2; k++) {

@@ -4,17 +4,17 @@
 
 > An Android productivity app built for students — especially **Moroccan baccalaureate students** (طلاب الباكالوريا بالمغرب): a circular study timer, a daily target, a revision planner, honest progress feedback, smart notifications, home-screen widgets and backups you control.
 
-[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) · [Release v1.12.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.12.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Download APK](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) · [Release v2.0.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v2.0.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
 ## Introduction
 
-**ProVia** is an Android productivity app designed primarily for **Moroccan baccalaureate students (طلاب الباكالوريا بالمغرب)**. It helps them plan their revision, measure real focused study time instead of guessing it, and stay on track for the national exam. Other students and self-learners can use it too: a native circular timer, a personal daily target, a 14-week revision planner, clear weekly/monthly charts and direct feedback show what was actually done — and what can still be done today.
+**ProVia** is an Android productivity app designed primarily for **Moroccan baccalaureate students (طلاب الباكالوريا بالمغرب)**. It helps them plan their revision, measure real focused study time instead of guessing it, and stay on track for the national exam. Other students and self-learners can use it too: a native circular timer, a personal daily target, an adaptive revision planner with a Darija setup wizard, clear weekly/monthly charts and direct feedback show what was actually done — and what can still be done today.
 
 The app is built as a **local web interface** (`www/index.html`, with modular `www/css/` and `www/js/` files) wrapped in a **native Android Java shell**. Study data stays on the device. The only external requests are optional backup and restore operations to a Telegram bot or a local folder chosen by the user.
 
-- **Current version:** `1.12.0` (`versionCode` 23)
+- **Current version:** `2.0.0` (`versionCode` 24)
 - **Package:** `com.provia.app`
 - **Interface languages:** French and Moroccan Darija
 - **Platform:** Android 8.0+ (API 26+)
@@ -24,8 +24,8 @@ The app is built as a **local web interface** (`www/index.html`, with modular `w
 ## Main Features
 
 - **Native study timer** — a circular timer with start, pause/resume and stop; the elapsed time remains visible in a persistent notification (live seconds title while the screen is on, native system chronometer fallback and a paused Now Bar) and is restored after a reboot. Compatible with **Live Updates** and the Now Bar on Android 16+ / Samsung where supported by the device.
-- **Home-screen widgets** — three resizable widgets: **ProVia** (full card with today’s time/chronometer, goal ring and 7-day curve), **ProVia complet** (the same study card combined with this week’s lessons) and **Mes leçons** (exam-day countdown, weekly progress and an interactive lesson list with **Compris** / **Exos** buttons). They follow your study history, daily target, active palette and revision plan, switch to a live chronometer during an active session, and open ProVia when tapped. The previous separate time, ring, bar and curve widgets are replaced by this new set.
-- **Mon programme — revision planner for the Moroccan baccalaureate** — a 14-week plan starting 4 January 2027 and counting down to the national exam (default 1 June 2027, date adjustable). It covers **PC, Maths, SVT, Anglais and Philo** with weekly lesson targets, carried-over overdue lessons, per-lesson **Compris** / **Exercices** check-offs and progress rings per subject. Switch between week and month views, adjust weekly lesson counts, subject totals, already-completed lessons and the exam date; later weeks rebalance automatically. The plan is saved locally, included in backups and synced with the new widgets.
+- **Home-screen widget** — one adaptive, resizable **ProVia complet** widget combining today’s time/live chronometer, the goal ring, the 7-day curve and this week’s interactive lesson list (**Compris** / **Exos**). Its height controls the layout: the chart resizes and the lesson list grows from 0 to 8 rows (hidden when the widget is short). It follows your study history, daily target, active light/dark palette and revision plan, uses **Leçon** or **Unité** labels from the planner, switches to a live chronometer during an active session, and opens ProVia when tapped. It replaces the previous separate **ProVia** and **Mes leçons** home-screen widgets.
+- **Mon programme — revision planner for the Moroccan baccalaureate** — an adaptive plan that runs from the current week to your chosen finish date and counts down to the national exam (default 1 June 2027, adjustable). It covers **PC, Maths, SVT, Anglais and Philo** with a first-launch **Darija setup wizard** (how many lessons/units you already know per subject, finish-date presets or a custom date, then this week’s summary; you can skip and fill it later). Weeks are generated automatically, Ramadan weeks are lightened by half, and lessons use **Leçon** or **Unité** labels by subject. Weekly targets, carried-over overdue lessons, per-lesson **Compris** / **Exercices** check-offs, per-subject progress rings, week and month views, a finish-date picker and automatic rebalancing are included; existing 1.12 plans keep their progress. The plan is saved locally, included in backups and synced with the widget.
 - **Daily study target** — adjustable from 30 minutes to 16 hours, with a progress ring, goal reminders and a clear end-of-day state.
 - **Focus mode (Android)** — optional automatic Do Not Disturb: after granting Android's Do Not Disturb access, starting the timer mutes media sound and switches the phone to Do Not Disturb, then restores your previous settings when you pause or stop. The switch lives in the main menu.
 - **Weekly and monthly history** — month pager, draggable S1–S5 week selector with a permanent Liquid Glass indicator, animated weekly bars (red markers for zero-study days), monthly average and projection, and a smooth “back to today” shortcut. Days from a neighbouring month in edge weeks appear dimmed with their real date and value, outside the displayed month’s totals.
@@ -34,38 +34,42 @@ The app is built as a **local web interface** (`www/index.html`, with modular `w
 - **Backup and restore** — three user-controlled options: a Telegram bot (token and chat stay on the device), a local folder chosen through Android's SAF picker, or a one-off JSON export/import. Restores merge saved days with the device's days (highest value per day) across local, folder and all readable Telegram backup files; an active session is counted up to the export time and the current session is preserved. The revision plan is included in backups and restored with the study data. Backups never include the Telegram token or folder URI.
 - **Scheduled daily backup** — automatic backup at midnight or a chosen time, executed by the native Android alarm even when the app is closed (subject to the system's exact-alarm permission).
 - **Customisation** — light/dark themes with smooth transitions, eight colour palettes (Terracotta default, Forêt, Océan, Prune, Sauge, Sable, Lavande, Ardoise) blended continuously with a slider, plus an **Auto** switch (varies the palette automatically on each launch).
-- **Guided first launch** — a choice between starting fresh or restoring existing data, followed by an illustrated welcome guide in Darija; the guide and profile name can be changed later from the menu.
+- **Refreshed app identity** — a new dark-navy launcher icon with an orange ring and stylised R, applied to Android adaptive/legacy launcher icons and the web icons.
+- **Guided first launch** — a choice between starting fresh or restoring existing data, followed by an illustrated welcome guide in Darija and the **Mon programme** setup wizard; the profile name stays editable later from the menu.
 - **Data control** — local storage only, no account, no ads, no analytics; a protected factory reset clears local data, stops the timer and cancels alarms (files already sent to Telegram or saved in the chosen folder are not deleted).
 
-### What's new in 1.12.0
+### What's new in 2.0.0
 
-- **Mon programme — revision planner** — a new planner designed for **Moroccan baccalaureate students** covering **PC, Maths, SVT, Anglais and Philo**: a 14-week schedule, exam-day countdown, week and month views, **Compris** / **Exercices** check-offs, per-subject progress rings, carried-over overdue lessons, an **Ajuster mon programme** panel (weekly lessons, totals, already-completed lessons and exam date) and automatic rebalancing of later weeks.
+- **Mon programme 2.0 — guided revision setup** — a new first-launch wizard in Darija asks how many lessons/units you already know in each subject, lets you choose a finish date (end of March, end of April, 20 May or a custom date) and shows the week’s plan. Existing 1.12 plans keep their progress. The schedule is now generated from the current week to your finish date, Ramadan weeks are automatically lightened by half, **Anglais** and **Philo** use the **Unité** label while the other subjects use **Leçon**, and the adjustment panel adds a finish-date picker and a rerun-wizard button.
 - **Planner alerts and backup** — **Alertes du programme** notify you on Monday and Thursday only when lessons are behind; the revision plan is saved locally and included in JSON, Telegram and local-folder backups and restores.
-- **New interactive home-screen widgets** — the full **ProVia** card remains, and the four separate time/ring/bar/curve widgets are replaced by **ProVia complet** (study card + current week’s lessons) and **Mes leçons** (countdown, weekly progress and a tappable lesson list with **Compris** / **Exos** buttons synced back to the app). Re-add a widget after updating if one of the old separate widgets was on your home screen.
-- **Smoother widget sync** — the app sends study-planner data to the widget only when it changes, applies widget check-offs back to the planner, and throttles background summary checks to avoid repeated work.
-- **Version details** — version 1.12.0 (versionCode 23), signed with the same official certificate so it installs over previous releases.
+- **One adaptive “ProVia complet” widget** — the separate home-screen widgets are consolidated into a single resizable widget combining today’s time/live chronometer, goal ring, 7-day curve and this week’s interactive lesson list. Its height controls the number of lesson rows (0–8), the chart resizes with the widget, and it switches between the light and dark backgrounds (with matching ink colours) to follow your active palette. It uses **Leçon** / **Unité** labels at the current week limit of up to 60 weeks. Re-add the widget after updating if an old widget was on your home screen.
+- **New app icon and visual identity** — fresh dark-navy launcher icon with an orange ring and stylised R, updated across Android mipmaps/adaptive icons and web icons.
+- **Version details** — version 2.0.0 (versionCode 24), signed with the same official certificate so it installs over previous releases.
 
 ---
 
 ## Screenshots
 
-Captured from the running ProVia 1.12.0 interface in headless Chromium at 412×915 CSS / 2× DPR (fictional sample data only, no personal information). Native Android widgets and the Now Bar are not shown.
+Captured from the running ProVia 2.0.0 interface in headless Chromium at 412×915 CSS / 2× DPR (fictional sample data only, no personal information). Native Android widgets and the Now Bar are not shown.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="ProVia home screen with circular study timer, Mon programme revision planner card, exam countdown and subject progress rings"><br><sub><b>Home, timer &amp; revision planner card</b></sub></td>
-    <td align="center"><img src="docs/screenshots/08-programme.png" width="270" alt="Mon programme revision planner week view with exam countdown, subject rings and Compris/Exercices lesson buttons"><br><sub><b>Mon programme — week view</b></sub></td>
+    <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="ProVia 2.0.0 home screen with new icon, circular study timer, Mon programme revision planner card, exam countdown and subject progress rings"><br><sub><b>Home, timer &amp; revision planner card</b></sub></td>
+    <td align="center"><img src="docs/screenshots/08-programme.png" width="270" alt="Mon programme revision planner week view with exam countdown, subject rings, Leçon/Unité labels and Compris/Exercices buttons"><br><sub><b>Mon programme — week view</b></sub></td>
     <td align="center"><img src="docs/screenshots/09-programme-mois.png" width="270" alt="Mon programme revision planner month overview with progress bars per month"><br><sub><b>Mon programme — month overview</b></sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screenshots/10-programme-wizard.png" width="270" alt="Mon programme first-launch setup wizard in Darija asking how many physics and chemistry lessons the student already knows"><br><sub><b>Mon programme — guided setup in Darija</b></sub></td>
     <td align="center"><img src="docs/screenshots/02-evolution.png" width="270" alt="Mon évolution screen with time-aware evaluation, statistics, smooth progress curve, range selector and point details"><br><sub><b>Mon évolution</b></sub></td>
     <td align="center"><img src="docs/screenshots/03-backup.png" width="270" alt="Backup screen with overview, Telegram settings and local folder options"><br><sub><b>Backup &amp; automation</b></sub></td>
-    <td align="center"><img src="docs/screenshots/04-notifications.png" width="270" alt="Notification centre with grouped reminders and summary cards"><br><sub><b>Notification centre</b></sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screenshots/04-notifications.png" width="270" alt="Notification centre with grouped reminders and summary cards"><br><sub><b>Notification centre</b></sub></td>
     <td align="center"><img src="docs/screenshots/05-notification-settings.png" width="270" alt="Smart notification settings with programme alerts, reminders, summaries and quiet-hour options"><br><sub><b>Smart notification settings</b></sub></td>
-    <td align="center"><img src="docs/screenshots/06-guide.png" width="270" alt="Illustrated welcome guide in Darija with three steps"><br><sub><b>Welcome guide</b></sub></td>
-    <td align="center"><img src="docs/screenshots/07-about.png" width="270" alt="ProVia About screen showing Version 1.12.0"><br><sub><b>About — Version 1.12.0</b></sub></td>
+    <td align="center"><img src="docs/screenshots/06-guide.png" width="270" alt="Illustrated welcome guide in Darija shown during first launch"><br><sub><b>Welcome guide — first launch</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><img src="docs/screenshots/07-about.png" width="270" alt="ProVia About screen showing Version 2.0.0 and the new app icon"><br><sub><b>About — Version 2.0.0</b></sub></td>
   </tr>
 </table>
 
@@ -73,9 +77,9 @@ Captured from the running ProVia 1.12.0 interface in headless Chromium at 412×9
 
 ## Technology Stack
 
-- **Web interface:** vanilla HTML, CSS and JavaScript modules (`www/index.html`, `www/css/`, `www/js/`, including `goals.js` / `goals.css` for **Mon programme**); no framework and no web build step. Local Poppins and Outfit fonts (WOFF2), inline Lucide SVG icons, SVG charts and `localStorage` for app data including the revision plan.
+- **Web interface:** vanilla HTML, CSS and JavaScript modules (`www/index.html`, `www/css/`, `www/js/`, including `goals.js` / `goals.css` for **Mon programme** and its Darija setup wizard); no framework and no web build step. Local Poppins and Outfit fonts (WOFF2), inline Lucide SVG icons, SVG charts and `localStorage` for app data including the revision plan.
 - **Android shell:** native Java (`android/app/src/main/java/com/provia/app/`), Android `WebView` served from the local secure origin `https://app.provia.local/`, `NotificationManager`, `AlarmManager`, `AppWidgetManager` / `RemoteViews`, `BroadcastReceiver`s, SAF (`DocumentFile`) and `HttpURLConnection`.
-- **Native integrations:** persistent chronometer notification with live seconds title and Now Bar / Live Updates extras, foreground `TickService` (runs while a timer is active and the screen is on), three home-screen widgets (`AppWidgetProvider` + `RemoteViews`, plus a `RemoteViewsService` interactive lesson list for **Mes leçons**), revision-planner sync with widget check-offs, background timer operations, automatic Do Not Disturb focus mode (`NotificationManager` interruption filter + `AudioManager`), smart reminder, programme-alert and weekly-summary alarms, exact-or-inexact scheduled backup, boot rescheduling, folder backup, Telegram Bot API upload/download and optional Android 16+ promoted notifications (called through reflection for backward compatibility).
+- **Native integrations:** persistent chronometer notification with live seconds title and Now Bar / Live Updates extras, foreground `TickService` (runs while a timer is active and the screen is on), one adaptive **ProVia complet** home-screen widget (`AppWidgetProvider` + `RemoteViews` with `onAppWidgetOptionsChanged` resize handling and a `RemoteViewsService` for the interactive lesson list), revision-planner sync with widget check-offs, background timer operations, automatic Do Not Disturb focus mode (`NotificationManager` interruption filter + `AudioManager`), smart reminder, programme-alert and weekly-summary alarms, exact-or-inexact scheduled backup, boot rescheduling, folder backup, Telegram Bot API upload/download and optional Android 16+ promoted notifications (called through reflection for backward compatibility).
 - **Build system:** Node.js script (`android/build.mjs`) using Android build-tools 35.0.1 (`aapt2`, `d8`, `zipalign`, `apksigner`), platform `android-35` and JDK 17. **No Gradle and no Android Studio required.** The APK is signed with APK Signature Scheme v2 + v3.
 - **SDK levels:** `minSdk 26`, `targetSdk 34`, `compileSdk 35`.
 
@@ -85,12 +89,12 @@ Captured from the running ProVia 1.12.0 interface in headless Chromium at 412×9
 
 ### On an Android phone
 
-1. Download [`ProVia-1.12.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) from the release page.
+1. Download [`ProVia-2.0.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) from the release page.
 2. Open the APK on the phone. If Android asks, allow the app you are using (Files, browser, messaging app…) to **install unknown apps**.
 3. Install and open **ProVia**.
-4. First launch: choose **I am new** (first name, daily target) or **I already have data** (restore from Telegram or a local file).
+4. First launch: choose **I am new** (first name, daily target) or **I already have data** (restore from Telegram or a local file). After the illustrated welcome guide, answer the **Mon programme** setup wizard in Darija (lessons already known per subject, finish date) or skip it and fill it later.
 5. Allow notifications on Android 13+ and, if you want automatic backup at an exact time, allow exact alarms in the system settings when prompted. If you enable **Mode concentration**, allow Do Not Disturb access when Android opens the dedicated settings screen.
-6. Optional: long-press an empty area of your home screen → **Widgets** → **ProVia**, then pick **ProVia**, **ProVia complet** or **Mes leçons**.
+6. Optional: long-press an empty area of your home screen → **Widgets** → **ProVia**, then add **ProVia complet**.
 
 **Updating:** install the new APK over the previous version. The package name and release signing certificate are unchanged, so local data is preserved. A new phone starts empty — restore from a backup or keep one before switching devices.
 
@@ -106,10 +110,10 @@ node android/build.mjs --install
 
 ## Download APK
 
-- **File:** [`ProVia-1.12.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.12.0)
-- **Size:** 973,029 bytes (≈ 0.93 MB)
-- **SHA-256:** `14978DA30FA9F9FF26F5CB3CF36A046CF6C591D623363092B6A20EED99686D10`
-- **Version:** `1.12.0` · **versionCode:** `23` · **Package:** `com.provia.app`
+- **File:** [`ProVia-2.0.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) on [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v2.0.0)
+- **Size:** 820,850 bytes (≈ 0.78 MB)
+- **SHA-256:** `D26C9C25C007E25CF581947E43BE13D92D271D5FB9E73D14593A122618810F25`
+- **Version:** `2.0.0` · **versionCode:** `24` · **Package:** `com.provia.app`
 - **Signing certificate SHA-256:** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature:** APK Signature Scheme v2 + v3, verified with `apksigner`
 
@@ -148,7 +152,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` unlocks the keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` unlocks the private key (`-keypass` / `--key-pass`).
-- Outputs: `dist/ProVia.apk` and `dist/ProVia-1.12.0.apk` (both ignored by Git).
+- Outputs: `dist/ProVia.apk` and `dist/ProVia-2.0.0.apk` (both ignored by Git).
 - The script copies `www/` into the Android assets, compiles resources and Java, converts to DEX, aligns, signs and verifies the APK.
 
 > **Signing key:** the official release keystore `android/keystore/provia-release.jks` is **private and not included** in this repository. If it is absent, the script generates a new local key in the ignored `android/keystore/` folder. A build signed with a different key cannot be installed as an update over the official app — keep your keystore safe and backed up privately.
@@ -169,7 +173,7 @@ Open `www/index.html` directly in a modern browser to test the interface. Notifi
 
 ### Bumping the version
 
-Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/js/state.js`, and the native version reported by `NativeBridge.java`, then rebuild. Current version: **1.12.0** (`versionCode` 23).
+Update `VERSION_NAME` and `VERSION_CODE` in `android/build.mjs`, the `APP_VERSION` value in `www/js/state.js`, the native version reported by `NativeBridge.java`, and the version text in `www/index.html`, then rebuild. Current version: **2.0.0** (`versionCode` 24).
 
 ---
 

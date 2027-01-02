@@ -14,7 +14,7 @@
         android:layout_weight="1" android:scaleType="fitCenter" />
     <TextView android:id="@+id/sw_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:paddingTop="6dp" android:paddingBottom="8dp" />
-    <FrameLayout android:layout_width="match_parent" android:layout_height="136dp">
+    <FrameLayout android:id="@+id/sw_frame" android:layout_width="match_parent" android:layout_height="136dp">
         <ListView android:id="@+id/sw_list" android:layout_width="match_parent" android:layout_height="match_parent"
             android:divider="@null" android:scrollbars="none" android:overScrollMode="never"
             android:requiresFadingEdge="vertical" android:fadingEdgeLength="26dp" android:cacheColorHint="#00000000" />

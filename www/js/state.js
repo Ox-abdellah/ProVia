@@ -47,7 +47,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* ================= Configuration =================
    Sauvegarde : bot Telegram personnel (API Bot) et dossier local choisi (SAF Android).
    Planification automatique quotidienne native indépendante des modes actifs. */
-const APP_VERSION = "1.12.0";
+const APP_VERSION = "2.0.0";
 const BACKUP_FILE = "provia-backup.json";
 
 /* ================= État ================= */

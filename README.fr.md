@@ -4,17 +4,17 @@
 
 > Application Android de productivité pensée pour les étudiants — en particulier les **candidats au baccalauréat au Maroc** (طلاب الباكالوريا بالمغرب) : chronomètre circulaire, objectif quotidien, programme de révision, suivi honnête de la progression, notifications intelligentes, widgets d'écran d'accueil et sauvegardes que vous maîtrisez.
 
-[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) · [Version v1.12.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.12.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
+[Télécharger l'APK](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) · [Version v2.0.0](https://github.com/Ox-abdellah/ProVia/releases/tag/v2.0.0) · [GitHub @Ox-abdellah](https://github.com/Ox-abdellah)
 
 ---
 
 ## Introduction
 
-**ProVia** est une application Android de productivité conçue en priorité pour les **candidats au baccalauréat au Maroc (طلاب الباكالوريا بالمغرب)**. Elle les aide à organiser leurs révisions, à mesurer leur temps réel de concentration au lieu de l'estimer et à rester sur la bonne voie jusqu'à l'examen national. Elle convient aussi aux autres étudiants et apprenants autonomes : un chronomètre circulaire natif, un objectif quotidien personnel, un programme de révision sur 14 semaines, des graphiques clairs par semaine et par mois et un retour direct montrent ce qui a réellement été accompli — et ce qu'il reste possible de faire aujourd'hui.
+**ProVia** est une application Android de productivité conçue en priorité pour les **candidats au baccalauréat au Maroc (طلاب الباكالوريا بالمغرب)**. Elle les aide à organiser leurs révisions, à mesurer leur temps réel de concentration au lieu de l'estimer et à rester sur la bonne voie jusqu'à l'examen national. Elle convient aussi aux autres étudiants et apprenants autonomes : un chronomètre circulaire natif, un objectif quotidien personnel, un programme de révision adaptatif avec assistant de configuration en darija, des graphiques clairs par semaine et par mois et un retour direct montrent ce qui a réellement été accompli — et ce qu'il reste possible de faire aujourd'hui.
 
 L'application se compose d'une **interface web locale** (`www/index.html`, avec des fichiers modulaires `www/css/` et `www/js/`) intégrée dans une **coque Android native en Java**. Les données d'étude restent sur l'appareil. Les seules requêtes externes sont les sauvegardes et restaurations facultatives vers un bot Telegram ou un dossier local choisi par l'utilisateur.
 
-- **Version actuelle :** `1.12.0` (`versionCode` 23)
+- **Version actuelle :** `2.0.0` (`versionCode` 24)
 - **Package :** `com.provia.app`
 - **Langues de l'interface :** français et darija marocaine
 - **Plateforme :** Android 8.0+ (API 26+)
@@ -24,8 +24,8 @@ L'application se compose d'une **interface web locale** (`www/index.html`, avec 
 ## Fonctionnalités principales
 
 - **Chronomètre d'étude natif** — chronomètre circulaire avec démarrer, pause/reprendre et arrêter ; le temps écoulé reste visible dans une notification persistante (titre vivant à la seconde tant que l'écran est allumé, repli sur le chronomètre natif du système et Now Bar en pause) et est restauré après un redémarrage. Compatible avec les **Live Updates** et la Now Bar sur Android 16+ / Samsung lorsque l'appareil le prend en charge.
-- **Widgets d'écran d'accueil** — trois widgets redimensionnables : **ProVia** (carte complète avec temps du jour/chronomètre, anneau d'objectif et courbe 7 jours), **ProVia complet** (la même carte d'étude réunie avec les leçons de la semaine en cours) et **Mes leçons** (compte à rebours avant l'examen, progression hebdomadaire et liste interactive de leçons avec boutons **Compris** / **Exos**). Ils suivent votre historique d'étude, votre objectif quotidien, votre palette active et votre programme de révision, passent au chronomètre vivant pendant une session et ouvrent ProVia au toucher. Les anciens widgets séparés temps, anneau, barre et courbe sont remplacés par ce nouvel ensemble.
-- **Mon programme — programme de révision pour le baccalauréat marocain** — un plan de 14 semaines débutant le 4 janvier 2027 et décomptant les jours avant l'examen national (par défaut le 1er juin 2027, date modifiable). Il couvre **PC, Maths, SVT, Anglais et Philo** avec des objectifs hebdomadaires de leçons, le report des leçons en retard, des cases **Compris** / **Exercices** par leçon et des anneaux de progression par matière. Passez de la vue semaine à la vue mois, ajustez le nombre de leçons par semaine, les totaux par matière, les leçons déjà faites et la date de l'examen ; les semaines suivantes se recalculent automatiquement. Le programme est enregistré localement, inclus dans les sauvegardes et synchronisé avec les nouveaux widgets.
+- **Widget d'écran d'accueil** — un seul widget adaptatif et redimensionnable **ProVia complet** réunissant le temps du jour/chronomètre vivant, l'anneau d'objectif, la courbe 7 jours et la liste interactive des leçons de la semaine (**Compris** / **Exos**). Sa hauteur contrôle la mise en page : le graphique s'adapte et la liste affiche de 0 à 8 lignes (masquée quand le widget est court). Il suit votre historique d'étude, votre objectif quotidien, votre palette clair/sombre active et votre programme de révision, reprend les libellés **Leçon** ou **Unité** du programme, passe au chronomètre vivant pendant une session et ouvre ProVia au toucher. Il remplace les anciens widgets séparés **ProVia** et **Mes leçons**.
+- **Mon programme — programme de révision pour le baccalauréat marocain** — un plan adaptatif qui va de la semaine en cours à la date de fin choisie et décompte les jours avant l'examen national (par défaut le 1er juin 2027, modifiable). Il couvre **PC, Maths, SVT, Anglais et Philo** avec un **assistant de configuration en darija** au premier lancement (nombre de leçons/unités déjà connues par matière, dates de fin prédéfinies ou personnalisée, puis résumé de la semaine ; possibilité de passer et compléter plus tard). Les semaines sont générées automatiquement, les semaines de Ramadan sont allégées de moitié et les libellés sont **Leçon** ou **Unité** selon la matière. Objectifs hebdomadaires, report des leçons en retard, cases **Compris** / **Exercices**, anneaux de progression par matière, vues semaine et mois, sélecteur de date de fin et rééquilibrage automatique sont inclus ; les programmes 1.12 existants conservent leur progression. Le programme est enregistré localement, inclus dans les sauvegardes et synchronisé avec le widget.
 - **Objectif quotidien** — réglable de 30 minutes à 16 heures, avec anneau de progression, rappels d'objectif et état de fin de journée explicite.
 - **Mode concentration (Android)** — « Ne pas déranger » automatique en option : après avoir accordé l'accès « Ne pas déranger » d'Android, le démarrage du chronomètre coupe le son multimédia et active le mode Ne pas déranger, puis restaure vos réglages précédents à la pause ou à l'arrêt. L'interrupteur se trouve dans le menu principal.
 - **Historique hebdomadaire et mensuel** — navigation entre les mois, sélecteur de semaines S1–S5 déplaçable avec indicateur Liquid Glass permanent, barres hebdomadaires animées (repères rouges pour les jours sans étude), moyenne mensuelle, projection et retour fluide à aujourd'hui. Les jours du mois voisin dans les semaines à cheval apparaissent en transparence avec leur date et leur valeur réelles, hors des totaux du mois affiché.
@@ -34,38 +34,42 @@ L'application se compose d'une **interface web locale** (`www/index.html`, avec 
 - **Sauvegarde et restauration** — trois moyens choisis par l'utilisateur : un bot Telegram (le jeton et la discussion restent sur l'appareil), un dossier local via le sélecteur SAF d'Android, ou un export/import JSON ponctuel. Les restaurations fusionnent les jours sauvegardés avec ceux de l'appareil (valeur la plus élevée par jour) pour le dossier local, l'import JSON et tous les fichiers Telegram lisibles ; une session en cours est comptée jusqu'à l'heure d'export et la session actuelle est préservée. Le programme de révision est inclus dans les sauvegardes et restauré avec les données d'étude. Les sauvegardes n'incluent jamais le jeton Telegram ni l'URI du dossier.
 - **Sauvegarde quotidienne automatique** — à minuit ou à une heure choisie, exécutée par l'alarme native Android même application fermée (sous réserve de l'autorisation système des alarmes exactes).
 - **Personnalisation** — thème clair/sombre avec transitions douces, huit palettes (Terracotta par défaut, Forêt, Océan, Prune, Sauge, Sable, Lavande, Ardoise) mélangées en continu avec un curseur, plus un interrupteur **Auto** (change de palette automatiquement à chaque lancement).
-- **Premier lancement guidé** — choix entre un nouveau départ et la restauration de données existantes, puis guide de bienvenue illustré en darija ; le guide et le prénom restent modifiables depuis le menu.
+- **Identité visuelle renouvelée** — nouvelle icône bleu nuit avec anneau orange et R stylisé, appliquée aux icônes Android adaptatives/classiques et aux icônes web.
+- **Premier lancement guidé** — choix entre un nouveau départ et la restauration de données existantes, puis guide de bienvenue illustré en darija et assistant de configuration de **Mon programme** ; le prénom reste modifiable depuis le menu.
 - **Maîtrise des données** — stockage local uniquement, aucun compte, aucune publicité, aucun outil d'analyse ; une réinitialisation d'usine protégée efface les données locales, arrête le chronomètre et annule les alarmes (les fichiers déjà envoyés sur Telegram ou enregistrés dans le dossier choisi ne sont pas supprimés).
 
-### Nouveautés de la 1.12.0
+### Nouveautés de la 2.0.0
 
-- **Mon programme — programme de révision** — un nouveau planificateur pensé pour les **candidats au baccalauréat au Maroc** couvrant **PC, Maths, SVT, Anglais et Philo** : échéancier de 14 semaines, compte à rebours jusqu'à l'examen national, vues semaine et mois, cases **Compris** / **Exercices**, anneaux de progression par matière, report des leçons en retard, panneau **Ajuster mon programme** (leçons par semaine, totaux, leçons déjà faites et date de l'examen) et rééquilibrage automatique des semaines suivantes.
+- **Mon programme 2.0 — configuration guidée** — un nouvel assistant au premier lancement en darija demande combien de leçons/unités vous connaissez déjà par matière, permet de choisir une date de fin (fin mars, fin avril, 20 mai ou date personnalisée) et affiche le programme de la semaine. Les programmes 1.12 existants conservent leur progression. L'échéancier est désormais généré de la semaine en cours jusqu'à votre date de fin, les semaines de Ramadan sont automatiquement allégées de moitié, **Anglais** et **Philo** utilisent le libellé **Unité** tandis que les autres matières utilisent **Leçon**, et le panneau d'ajustement ajoute un sélecteur de date de fin et un bouton pour relancer l'assistant.
 - **Alertes et sauvegarde du programme** — les **Alertes du programme** préviennent le lundi et le jeudi uniquement en cas de retard ; le programme est enregistré localement et inclus dans les sauvegardes/restaurations JSON, Telegram et dossier local.
-- **Nouveaux widgets interactifs** — la carte complète **ProVia** est conservée ; les quatre widgets séparés temps/anneau/barre/courbe sont remplacés par **ProVia complet** (carte d'étude + leçons de la semaine en cours) et **Mes leçons** (compte à rebours, progression hebdomadaire et liste de leçons tactile avec boutons **Compris** / **Exos** synchronisés avec l'application). Réajoutez un widget après la mise à jour si l'un des anciens widgets séparés était sur votre écran d'accueil.
-- **Synchronisation des widgets plus fluide** — l'application n'envoie les données du programme au widget que lorsqu'elles changent, applique les cases cochées depuis le widget au programme et limite la fréquence des vérifications de bilan en arrière-plan.
-- **Détails de version** — version 1.12.0 (versionCode 23), signée avec le même certificat officiel afin de s'installer par-dessus les versions précédentes.
+- **Un widget adaptatif « ProVia complet »** — les widgets séparés sont regroupés en un seul widget redimensionnable réunissant le temps du jour/chronomètre vivant, l'anneau d'objectif, la courbe 7 jours et la liste interactive des leçons de la semaine. Sa hauteur contrôle le nombre de lignes (0–8), le graphique se redimensionne et le fond/texte s'adapte à la palette clair/sombre active. Libellés **Leçon** / **Unité**, jusqu'à 60 semaines. Réajoutez le widget après la mise à jour si un ancien widget était sur votre écran d'accueil.
+- **Nouvelle icône et identité visuelle** — icône bleu nuit avec anneau orange et R stylisé, mise à jour sur Android (mipmaps/icônes adaptatives) et le Web.
+- **Détails de version** — version 2.0.0 (versionCode 24), signée avec le même certificat officiel afin de s'installer par-dessus les versions précédentes.
 
 ---
 
 ## Captures d'écran
 
-Captures de l'interface ProVia 1.12.0 en fonctionnement dans Chromium headless en 412×915 CSS / 2× DPR (données de démonstration fictives uniquement, aucune information personnelle). Les widgets Android natifs et la Now Bar ne sont pas affichés.
+Captures de l'interface ProVia 2.0.0 en fonctionnement dans Chromium headless en 412×915 CSS / 2× DPR (données de démonstration fictives uniquement, aucune information personnelle). Les widgets Android natifs et la Now Bar ne sont pas affichés.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="Accueil ProVia avec chronomètre circulaire, carte du programme de révision Mon programme, compte à rebours et anneaux par matière"><br><sub><b>Accueil, chronomètre et carte du programme</b></sub></td>
-    <td align="center"><img src="docs/screenshots/08-programme.png" width="270" alt="Mon programme, vue semaine avec compte à rebours, anneaux par matière et boutons Compris/Exercices"><br><sub><b>Mon programme — vue semaine</b></sub></td>
+    <td align="center"><img src="docs/screenshots/01-home.png" width="270" alt="Accueil ProVia 2.0.0 avec la nouvelle icône, le chronomètre circulaire, la carte Mon programme, le compte à rebours et les anneaux par matière"><br><sub><b>Accueil, chronomètre et carte du programme</b></sub></td>
+    <td align="center"><img src="docs/screenshots/08-programme.png" width="270" alt="Mon programme, vue semaine avec compte à rebours, anneaux par matière, libellés Leçon/Unité et boutons Compris/Exercices"><br><sub><b>Mon programme — vue semaine</b></sub></td>
     <td align="center"><img src="docs/screenshots/09-programme-mois.png" width="270" alt="Mon programme, vue mois avec barres de progression par mois"><br><sub><b>Mon programme — vue mois</b></sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screenshots/10-programme-wizard.png" width="270" alt="Assistant de configuration Mon programme au premier lancement en darija demandant combien de leçons de physique-chimie l'élève connaît déjà"><br><sub><b>Mon programme — configuration guidée en darija</b></sub></td>
     <td align="center"><img src="docs/screenshots/02-evolution.png" width="270" alt="Écran Mon évolution avec l'évaluation selon l'heure, les statistiques, la courbe lissée, le choix de plage et le détail d'un point"><br><sub><b>Mon évolution</b></sub></td>
     <td align="center"><img src="docs/screenshots/03-backup.png" width="270" alt="Écran Sauvegarde avec vue d'ensemble, Telegram et dossier local"><br><sub><b>Sauvegarde et automatisation</b></sub></td>
-    <td align="center"><img src="docs/screenshots/04-notifications.png" width="270" alt="Centre de notifications avec rappels groupés et cartes de bilan"><br><sub><b>Centre de notifications</b></sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/screenshots/04-notifications.png" width="270" alt="Centre de notifications avec rappels groupés et cartes de bilan"><br><sub><b>Centre de notifications</b></sub></td>
     <td align="center"><img src="docs/screenshots/05-notification-settings.png" width="270" alt="Réglages des notifications : alertes du programme, rappels, bilans et heures calmes"><br><sub><b>Réglages des notifications</b></sub></td>
-    <td align="center"><img src="docs/screenshots/06-guide.png" width="270" alt="Guide de bienvenue illustré en darija avec trois étapes"><br><sub><b>Guide de bienvenue</b></sub></td>
-    <td align="center"><img src="docs/screenshots/07-about.png" width="270" alt="Écran À propos de ProVia affichant la version 1.12.0"><br><sub><b>À propos — version 1.12.0</b></sub></td>
+    <td align="center"><img src="docs/screenshots/06-guide.png" width="270" alt="Guide de bienvenue illustré en darija affiché au premier lancement"><br><sub><b>Guide de bienvenue — premier lancement</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3"><img src="docs/screenshots/07-about.png" width="270" alt="Écran À propos de ProVia affichant la version 2.0.0 et la nouvelle icône"><br><sub><b>À propos — version 2.0.0</b></sub></td>
   </tr>
 </table>
 
@@ -73,9 +77,9 @@ Captures de l'interface ProVia 1.12.0 en fonctionnement dans Chromium headless e
 
 ## Technologies utilisées
 
-- **Interface web :** HTML, CSS et JavaScript natifs en modules (`www/index.html`, `www/css/`, `www/js/`, dont `goals.js` / `goals.css` pour **Mon programme**) ; aucun framework ni étape de build web. Polices locales Poppins et Outfit (WOFF2), graphiques SVG et `localStorage` pour les données, y compris le programme de révision.
+- **Interface web :** HTML, CSS et JavaScript natifs en modules (`www/index.html`, `www/css/`, `www/js/`, dont `goals.js` / `goals.css` pour **Mon programme** et son assistant en darija) ; aucun framework ni étape de build web. Polices locales Poppins et Outfit (WOFF2), graphiques SVG et `localStorage` pour les données, y compris le programme de révision.
 - **Coque Android :** Java natif (`android/app/src/main/java/com/provia/app/`), `WebView` servie depuis l'origine locale sécurisée `https://app.provia.local/`, `NotificationManager`, `AlarmManager`, `AppWidgetManager` / `RemoteViews`, `BroadcastReceiver`, SAF (`DocumentFile`) et `HttpURLConnection`.
-- **Intégrations natives :** notification chronomètre persistante avec titre vivant à la seconde et extras Now Bar / Live Updates, service de premier plan `TickService` (actif lorsqu'un chronomètre tourne et que l'écran est allumé), trois widgets d'écran d'accueil (`AppWidgetProvider` + `RemoteViews`, avec un `RemoteViewsService` pour la liste interactive de **Mes leçons**), synchronisation du programme de révision et des cases cochées dans les widgets, opérations du chronomètre en arrière-plan, mode concentration automatique Ne pas déranger (`NotificationManager` + `AudioManager`), alarmes de rappels intelligents, d'alertes du programme et de bilan hebdomadaire, sauvegarde planifiée exacte ou approximative, replanification au démarrage, sauvegarde dans un dossier, envoi/téléchargement Telegram Bot API et notifications promues Android 16+ optionnelles (appelées par réflexion pour la compatibilité).
+- **Intégrations natives :** notification chronomètre persistante avec titre vivant à la seconde et extras Now Bar / Live Updates, service de premier plan `TickService` (actif lorsqu'un chronomètre tourne et que l'écran est allumé), un widget d'écran d'accueil adaptatif **ProVia complet** (`AppWidgetProvider` + `RemoteViews` avec gestion du redimensionnement via `onAppWidgetOptionsChanged` et un `RemoteViewsService` pour la liste interactive des leçons), synchronisation du programme de révision et des cases cochées dans le widget, opérations du chronomètre en arrière-plan, mode concentration automatique Ne pas déranger (`NotificationManager` + `AudioManager`), alarmes de rappels intelligents, d'alertes du programme et de bilan hebdomadaire, sauvegarde planifiée exacte ou approximative, replanification au démarrage, sauvegarde dans un dossier, envoi/téléchargement Telegram Bot API et notifications promues Android 16+ optionnelles (appelées par réflexion pour la compatibilité).
 - **Système de build :** script Node.js (`android/build.mjs`) avec Android build-tools 35.0.1 (`aapt2`, `d8`, `zipalign`, `apksigner`), la plateforme `android-35` et JDK 17. **Aucun Gradle ni Android Studio nécessaire.** L'APK est signé avec les schémas v2 + v3.
 - **Niveaux SDK :** `minSdk 26`, `targetSdk 34`, `compileSdk 35`.
 
@@ -85,12 +89,12 @@ Captures de l'interface ProVia 1.12.0 en fonctionnement dans Chromium headless e
 
 ### Sur un téléphone Android
 
-1. Téléchargez [`ProVia-1.12.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) depuis la page de version.
+1. Téléchargez [`ProVia-2.0.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) depuis la page de version.
 2. Ouvrez l'APK sur le téléphone. Si Android le demande, autorisez l'application utilisée (Fichiers, navigateur, messagerie…) à **installer des applications inconnues**.
 3. Installez puis ouvrez **ProVia**.
-4. Au premier lancement : choisissez **Je suis nouveau** (prénom, objectif quotidien) ou **J'ai déjà des données** (restauration depuis Telegram ou un fichier local).
+4. Au premier lancement : choisissez **Je suis nouveau** (prénom, objectif quotidien) ou **J'ai déjà des données** (restauration depuis Telegram ou un fichier local). Après le guide de bienvenue illustré, répondez à l'assistant de configuration de **Mon programme** en darija (leçons déjà connues par matière, date de fin) ou passez-le pour le remplir plus tard.
 5. Autorisez les notifications sur Android 13+ et, pour une sauvegarde automatique à heure exacte, autorisez les alarmes exactes dans les réglages système lorsqu'Android le propose. Si vous activez le **Mode concentration**, autorisez l'accès « Ne pas déranger » quand Android ouvre l'écran de réglages dédié.
-6. Facultatif : appuyez longuement sur un espace vide de l'écran d'accueil → **Widgets** → **ProVia**, puis choisissez **ProVia**, **ProVia complet** ou **Mes leçons**.
+6. Facultatif : appuyez longuement sur un espace vide de l'écran d'accueil → **Widgets** → **ProVia**, puis ajoutez **ProVia complet**.
 
 **Mise à jour :** installez le nouvel APK par-dessus la version précédente. Le package et le certificat de signature sont inchangés : les données locales sont conservées. Un nouveau téléphone démarre vide — restaurez une sauvegarde ou conservez-en une avant de changer d'appareil.
 
@@ -106,10 +110,10 @@ node android/build.mjs --install
 
 ## Télécharger l'APK
 
-- **Fichier :** [`ProVia-1.12.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v1.12.0/ProVia-1.12.0.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v1.12.0)
-- **Taille :** 973 029 octets (≈ 0,93 Mo)
-- **SHA-256 :** `14978DA30FA9F9FF26F5CB3CF36A046CF6C591D623363092B6A20EED99686D10`
-- **Version :** `1.12.0` · **versionCode :** `23` · **Package :** `com.provia.app`
+- **Fichier :** [`ProVia-2.0.0.apk`](https://github.com/Ox-abdellah/ProVia/releases/download/v2.0.0/ProVia-2.0.0.apk) sur les [GitHub Releases](https://github.com/Ox-abdellah/ProVia/releases/tag/v2.0.0)
+- **Taille :** 820 850 octets (≈ 0,78 Mo)
+- **SHA-256 :** `D26C9C25C007E25CF581947E43BE13D92D271D5FB9E73D14593A122618810F25`
+- **Version :** `2.0.0` · **versionCode :** `24` · **Package :** `com.provia.app`
 - **Empreinte SHA-256 du certificat :** `07034e87543ec06583a92e55f1804cc1968be40d36bf4fc286d7732b66bae2e8`
 - **Signature :** APK Signature Scheme v2 + v3, vérifiée avec `apksigner`
 
@@ -148,7 +152,7 @@ node android/build.mjs
 
 - `PROVIA_KS_PASS` déverrouille le keystore (`-storepass` / `--ks-pass`).
 - `PROVIA_KEY_PASS` déverrouille la clé privée (`-keypass` / `--key-pass`).
-- Sorties : `dist/ProVia.apk` et `dist/ProVia-1.12.0.apk` (ignorés par Git).
+- Sorties : `dist/ProVia.apk` et `dist/ProVia-2.0.0.apk` (ignorés par Git).
 - Le script copie `www/` dans les assets Android, compile les ressources et le Java, convertit en DEX, aligne, signe et vérifie l'APK.
 
 > **Clé de signature :** le keystore officiel `android/keystore/provia-release.jks` est **privé et non inclus** dans ce dépôt. S'il est absent, le script génère une nouvelle clé locale dans le dossier ignoré `android/keystore/`. Un APK signé avec une autre clé ne peut pas être installé comme mise à jour par-dessus l'application officielle — conservez votre keystore et sauvegardez-le en privé.
@@ -169,7 +173,7 @@ Ouvrez directement `www/index.html` dans un navigateur moderne pour tester l'int
 
 ### Changer de version
 
-Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/js/state.js` et la version native renvoyée par `NativeBridge.java`, puis recompilez. Version actuelle : **1.12.0** (`versionCode` 23).
+Modifiez `VERSION_NAME` et `VERSION_CODE` dans `android/build.mjs`, `APP_VERSION` dans `www/js/state.js`, la version native renvoyée par `NativeBridge.java` et le texte de version dans `www/index.html`, puis recompilez. Version actuelle : **2.0.0** (`versionCode` 24).
 
 ---
 

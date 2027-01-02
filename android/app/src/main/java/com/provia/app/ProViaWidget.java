@@ -13,6 +13,7 @@ import org.json.JSONObject;
 
 public class ProViaWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { update(c); }
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, android.os.Bundle o) { update(c); }
 
     static int accent(Context c) {
         try {
@@ -70,13 +71,74 @@ public class ProViaWidget extends AppWidgetProvider {
             int hit = 0;
             for (long x : v) { sum += x; max = Math.max(max, x); if (x >= goal) hit++; }
 
-            Bitmap bmp = Bitmap.createBitmap(630, 220, Bitmap.Config.ARGB_8888);
+            JSONObject sd = StudyWidget.data(c), col = sd.optJSONObject("c");
+            boolean light = false;
+            int ink = 0xFFFFFFFF;
+            try {
+                if (Color.luminance(Color.parseColor(col.getString("bg"))) > 0.5f) {
+                    light = true;
+                    ink = Color.parseColor(col.getString("ink"));
+                }
+            } catch (Exception ignored) { }
+            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+            Bitmap ring = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
+            Canvas rg = new Canvas(ring);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeWidth(20);
+            p.setColor((0x22000000 | (ink & 0xFFFFFF)));
+            rg.drawArc(14, 14, 186, 186, 0, 360, false, p);
+            p.setColor(v[6] >= goal ? 0xFF7FD19B : acc);
+            rg.drawArc(14, 14, 186, 186, -90, Math.min(360f, 360f * v[6] / goal), false, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(ink);
+            p.setTextSize(48);
+            p.setFakeBoldText(true);
+            rg.drawText((v[6] * 100 / goal) + "%", 100, 117, p);
+
+            boolean run = since > 0;
+            for (int id : m.getAppWidgetIds(new ComponentName(c, Combo.class))) {
+                android.os.Bundle o = m.getAppWidgetOptions(id);
+                int wd = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), ht = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+                if (wd <= 0) wd = 320;
+                if (ht <= 0) ht = 390;
+                int rows = ht < 270 ? 0 : Math.max(1, Math.min(8, (ht - 222) / 62));
+                int listH = rows * 62 + (rows > 0 ? 10 : 0);
+                int chartH = ht - 80 - (rows > 0 ? 32 + listH : 0);
+                int h = Math.max(170, Math.min(800, 630 * chartH / Math.max(1, wd - 28)));
+                float base = h - 50, amp = base - 20;
+                RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.widget_combo);
+                r.setImageViewBitmap(R.id.w_chart, chart(h, base, amp, ink, acc, v, lab, goal, max));
+                r.setInt(R.id.w_root, "setBackgroundResource", light ? R.drawable.widget_bg_light : R.drawable.widget_bg);
+                for (int t : new int[]{R.id.w_chrono, R.id.w_today, R.id.sw_sub, R.id.sw_empty}) r.setTextColor(t, ink);
+                r.setViewVisibility(R.id.w_chrono, run ? View.VISIBLE : View.GONE);
+                r.setViewVisibility(R.id.w_today, run ? View.GONE : View.VISIBLE);
+                r.setChronometer(R.id.w_chrono, SystemClock.elapsedRealtime() - v[6], null, run);
+                r.setTextViewText(R.id.w_today, dur(v[6]));
+                r.setImageViewBitmap(R.id.w_ring, ring);
+                r.setViewVisibility(R.id.sw_sub, rows > 0 ? View.VISIBLE : View.GONE);
+                r.setViewVisibility(R.id.sw_frame, rows > 0 ? View.VISIBLE : View.GONE);
+                if (android.os.Build.VERSION.SDK_INT >= 31 && rows > 0)
+                    r.setViewLayoutHeight(R.id.sw_frame, listH, android.util.TypedValue.COMPLEX_UNIT_DIP);
+                r.setTextViewText(R.id.sw_sub, StudyWidget.weekInfo(sd));
+                StudyWidget.bindList(c, r);
+                r.setOnClickPendingIntent(R.id.w_root, PendingIntent.getActivity(c, 7200,
+                        new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
+                m.updateAppWidget(id, r);
+                m.notifyAppWidgetViewDataChanged(id, R.id.sw_list);
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private static Bitmap chart(int h, float base, float amp, int ink, int acc, long[] v, String[] lab, long goal, long max) {
+        int rgb = acc & 0xFFFFFF;
+            Bitmap bmp = Bitmap.createBitmap(630, h, Bitmap.Config.ARGB_8888);
             Canvas g = new Canvas(bmp);
             Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             float[] xs = new float[7], ys = new float[7];
             for (int i = 0; i < 7; i++) {
                 xs[i] = 30 + i * 95;
-                ys[i] = 170 - 150f * v[i] / max;
+                ys[i] = base - amp * v[i] / max;
             }
             Path line = new Path();
             line.moveTo(xs[0], ys[0]);
@@ -85,17 +147,17 @@ public class ProViaWidget extends AppWidgetProvider {
                 line.cubicTo(mx, ys[i - 1], mx, ys[i], xs[i], ys[i]);
             }
             Path area = new Path(line);
-            area.lineTo(xs[6], 170);
-            area.lineTo(xs[0], 170);
+            area.lineTo(xs[6], base);
+            area.lineTo(xs[0], base);
             area.close();
-            p.setShader(new LinearGradient(0, 20, 0, 170, 0x66000000 | rgb, rgb, Shader.TileMode.CLAMP));
+            p.setShader(new LinearGradient(0, 20, 0, base, 0x66000000 | rgb, rgb, Shader.TileMode.CLAMP));
             g.drawPath(area, p);
             p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(2);
             p.setColor(0xAA7FD19B);
             p.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
-            float gy = 170 - 150f * goal / max;
+            float gy = base - amp * goal / max;
             g.drawLine(xs[0], gy, xs[6], gy, p);
             p.setPathEffect(null);
             p.setStrokeWidth(6);
@@ -106,49 +168,12 @@ public class ProViaWidget extends AppWidgetProvider {
             p.setTextSize(24);
             p.setTextAlign(Paint.Align.CENTER);
             for (int i = 0; i < 7; i++) {
-                p.setColor(i == 6 ? 0xFFFFFFFF : acc);
+                p.setColor(i == 6 ? ink : acc);
                 g.drawCircle(xs[i], ys[i], i == 6 ? 10 : 6, p);
-                p.setColor(i == 6 ? 0xFFFFFFFF : 0x99FFFFFF);
-                g.drawText(lab[i], xs[i], 210, p);
+                p.setColor(i == 6 ? ink : (0x99000000 | (ink & 0xFFFFFF)));
+                g.drawText(lab[i], xs[i], h - 10, p);
             }
 
-            Bitmap ring = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
-            Canvas rg = new Canvas(ring);
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(20);
-            p.setColor(0x22FFFFFF);
-            rg.drawArc(14, 14, 186, 186, 0, 360, false, p);
-            p.setColor(v[6] >= goal ? 0xFF7FD19B : acc);
-            rg.drawArc(14, 14, 186, 186, -90, Math.min(360f, 360f * v[6] / goal), false, p);
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(0xFFFFFFFF);
-            p.setTextSize(48);
-            p.setFakeBoldText(true);
-            rg.drawText((v[6] * 100 / goal) + "%", 100, 117, p);
-
-            boolean run = since > 0;
-            Class<?>[] kinds = {ProViaWidget.class, Combo.class};
-            int[] layouts = {R.layout.widget_provia, R.layout.widget_combo};
-            for (int k = 0; k < kinds.length; k++) {
-                int[] ids = m.getAppWidgetIds(new ComponentName(c, kinds[k]));
-                if (ids.length == 0) continue;
-                RemoteViews r = new RemoteViews(c.getPackageName(), layouts[k]);
-                r.setViewVisibility(R.id.w_chrono, run ? View.VISIBLE : View.GONE);
-                r.setViewVisibility(R.id.w_today, run ? View.GONE : View.VISIBLE);
-                r.setChronometer(R.id.w_chrono, SystemClock.elapsedRealtime() - v[6], null, run);
-                r.setTextViewText(R.id.w_today, dur(v[6]));
-                r.setTextViewText(R.id.w_score, "7 j : " + dur(sum) + " · objectif " + (goal / 3600000) + " h");
-                r.setImageViewBitmap(R.id.w_ring, ring);
-                r.setImageViewBitmap(R.id.w_chart, bmp);
-                r.setOnClickPendingIntent(R.id.w_root, PendingIntent.getActivity(c, 7200,
-                        new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
-                if (k == 1) {
-                    r.setTextViewText(R.id.sw_sub, StudyWidget.weekInfo(StudyWidget.data(c)));
-                    StudyWidget.bindList(c, r);
-                }
-                m.updateAppWidget(ids, r);
-                if (k == 1) m.notifyAppWidgetViewDataChanged(ids, R.id.sw_list);
-            }
-        } catch (Exception ignored) { }
+        return bmp;
     }
 }

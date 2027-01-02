@@ -12,5 +12,5 @@ $("miEvo").onclick=()=>{closeMenu();openEvo()};
 $("miNotif").onclick=()=>{closeMenu();openNotif("hist")};
 $("miBackup").onclick=()=>{closeMenu();openBackup()};
 $("miTheme").onclick=()=>{toggleTheme();if(NATIVE){try{NATIVE.vibrate(8)}catch(e){}}};
-$("miGuide").onclick=()=>{closeMenu();openGuide()};
+
 $("miAbout").onclick=()=>{closeMenu();openAbout()};
