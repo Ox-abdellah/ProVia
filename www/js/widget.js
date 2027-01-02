@@ -2,10 +2,11 @@
 "use strict";
 (function(){
   if(!NATIVE||!NATIVE.setWidget)return;
-  const cv=document.createElement("canvas").getContext("2d");let t=0;
+  const cv=document.createElement("canvas").getContext("2d");let t=0,sent;
   const push=()=>{clearTimeout(t);t=setTimeout(()=>{try{
     cv.fillStyle=getComputedStyle(root).getPropertyValue("--acc").trim();
-    NATIVE.setWidget(JSON.stringify({days:S.data,goalMs:(S.goal||6)*3600000,acc:cv.fillStyle}));
+    const j=JSON.stringify({days:S.data,goalMs:(S.goal||6)*3600000,acc:cv.fillStyle});
+    if(j!==sent){sent=j;NATIVE.setWidget(j)}
   }catch(e){}},250)};
   push();
   go.addEventListener("click",push);

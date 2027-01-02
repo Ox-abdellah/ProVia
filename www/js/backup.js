@@ -579,6 +579,7 @@ function applyBackupObject(obj,source){
   GOAL=S.goal*36e5;
   S.flags=(st.flags&&typeof st.flags==="object")?st.flags:{};
   const nm=normalizeName(st.name);if(nm)S.name=nm;
+  if(st.plan&&Array.isArray(st.plan.q)){S.plan=st.plan;setTimeout(()=>window.dispatchEvent(new Event("pv-plan")),0)}
   S.onboarded=true;S.entryDone=true;S.entryStage="done";S.guideSeen=true;
   S.notif=Object.assign({},DEF_NOTIF,st.notif&&typeof st.notif==="object"?st.notif:{});
   if(!/^\d{2}:\d{2}$/.test(S.notif.reminderTime||""))S.notif.reminderTime="19:00";

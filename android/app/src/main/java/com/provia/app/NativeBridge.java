@@ -16,6 +16,12 @@ import org.json.JSONObject;
 public class NativeBridge {
     private final MainActivity activity;
 
+    @android.webkit.JavascriptInterface
+    public void setStudy(String json) { StudyWidget.setData(activity.getApplicationContext(), json); }
+
+    @android.webkit.JavascriptInterface
+    public String takeStudyOps() { return StudyWidget.takeOps(activity.getApplicationContext()); }
+
     public NativeBridge(MainActivity activity) {
         this.activity = activity;
     }
@@ -24,7 +30,7 @@ public class NativeBridge {
     public String getInfo() {
         JSONObject o = new JSONObject();
         try {
-            o.put("version", "1.11.0");
+            o.put("version", "1.12.0");
             o.put("sdk", Build.VERSION.SDK_INT);
             o.put("firstName", NotificationHelper.firstName(activity));
             o.put("notificationsEnabled", NotificationHelper.canNotify(activity));

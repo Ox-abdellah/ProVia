@@ -23,10 +23,7 @@ public class ProViaWidget extends AppWidgetProvider {
         }
     }
 
-    public static class Number extends ProViaWidget {}
-    public static class Ring extends ProViaWidget {}
-    public static class Bar extends ProViaWidget {}
-    public static class Chart extends ProViaWidget {}
+    public static class Combo extends ProViaWidget {}
 
     static void save(Context c, String json) {
         c.getSharedPreferences("widget", 0).edit().putString("json", json).apply();
@@ -129,18 +126,9 @@ public class ProViaWidget extends AppWidgetProvider {
             p.setFakeBoldText(true);
             rg.drawText((v[6] * 100 / goal) + "%", 100, 117, p);
 
-            Bitmap bar = Bitmap.createBitmap(600, 40, Bitmap.Config.ARGB_8888);
-            Canvas bc = new Canvas(bar);
-            p.setStyle(Paint.Style.FILL);
-            p.setColor(0x22FFFFFF);
-            bc.drawRoundRect(0, 0, 600, 40, 20, 20, p);
-            p.setColor(v[6] >= goal ? 0xFF7FD19B : acc);
-            if (v[6] > 0) bc.drawRoundRect(0, 0, Math.max(40, Math.min(600, 600f * v[6] / goal)), 40, 20, 20, p);
-
             boolean run = since > 0;
-            Class<?>[] kinds = {ProViaWidget.class, Number.class, Ring.class, Bar.class, Chart.class};
-            int[] layouts = {R.layout.widget_provia, R.layout.widget_number, R.layout.widget_ring,
-                    R.layout.widget_bar, R.layout.widget_chart};
+            Class<?>[] kinds = {ProViaWidget.class, Combo.class};
+            int[] layouts = {R.layout.widget_provia, R.layout.widget_combo};
             for (int k = 0; k < kinds.length; k++) {
                 int[] ids = m.getAppWidgetIds(new ComponentName(c, kinds[k]));
                 if (ids.length == 0) continue;
@@ -152,10 +140,14 @@ public class ProViaWidget extends AppWidgetProvider {
                 r.setTextViewText(R.id.w_score, "7 j : " + dur(sum) + " · objectif " + (goal / 3600000) + " h");
                 r.setImageViewBitmap(R.id.w_ring, ring);
                 r.setImageViewBitmap(R.id.w_chart, bmp);
-                r.setImageViewBitmap(R.id.w_bar, bar);
                 r.setOnClickPendingIntent(R.id.w_root, PendingIntent.getActivity(c, 7200,
                         new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
+                if (k == 1) {
+                    r.setTextViewText(R.id.sw_sub, StudyWidget.weekInfo(StudyWidget.data(c)));
+                    StudyWidget.bindList(c, r);
+                }
                 m.updateAppWidget(ids, r);
+                if (k == 1) m.notifyAppWidgetViewDataChanged(ids, R.id.sw_list);
             }
         } catch (Exception ignored) { }
     }

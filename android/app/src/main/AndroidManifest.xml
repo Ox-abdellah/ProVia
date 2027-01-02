@@ -64,26 +64,19 @@
         <service android:name=".TickService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="chrono visible" />
         </service>
+        <receiver android:name=".StudyWidget" android:label="Mes leçons" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/study_info" />
+        </receiver>
+        <service android:name=".StudyWidget$Rows" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
         <receiver android:name=".ProViaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
         <meta-data android:name="com.samsung.android.support.ongoing_activity" android:value="true" />
-        <receiver android:name=".ProViaWidget$Number" android:label="Temps du jour" android:exported="true">
+        <receiver android:name=".ProViaWidget$Combo" android:label="ProVia complet" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_number" />
-        </receiver>
-        <receiver android:name=".ProViaWidget$Ring" android:label="Cercle objectif" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ring" />
-        </receiver>
-        <receiver android:name=".ProViaWidget$Bar" android:label="Barre objectif" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bar" />
-        </receiver>
-        <receiver android:name=".ProViaWidget$Chart" android:label="Courbe 7 jours" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_chart" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_combo" />
         </receiver>
     </application>
 </manifest>

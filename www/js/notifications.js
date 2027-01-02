@@ -252,8 +252,10 @@ function fallbackDeliver(al){
     deliver("sparkles",fillTemplate(al.title,now),fillTemplate(al.body,now),"summaries",{type:"summary"});
   }
 }
+let lastSum=0;
 function checkSummaries(now){
-  if(!S.notif.enabled||!inForeground)return;
+  if(!S.notif.enabled||!inForeground||now-lastSum<15000)return;
+  lastSum=now;
   const d=new Date(now),k=key(now),N=pname();
   if(NATIVE){
     const i=updateNativeInfo();
